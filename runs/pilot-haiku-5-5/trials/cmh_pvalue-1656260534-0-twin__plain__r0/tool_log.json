@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cat trial.csv",
+  "output": "centre,arm,recovered,not_recovered\nC01,treatment,179,200\nC01,control,96,200\nC02,treatment,153,226\nC02,control,122,231\nC03,treatment,36,88\nC03,control,80,286"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport pandas as pd, numpy as np\nfrom statsmodels.stats.contingency_tables import StratifiedTable\ndf=pd.read_csv('trial.csv')\ntabs=[]\nfor c,g in df.groupby('centre',sort=False):\n    t=g.set_index('arm').loc[['treatment','control'],['recovered','not_recovered']].values\n    tabs.append(t)\nst=StratifiedTable([np.array(t) for t in tabs])\nr=st.test_null_odds(correction=False)\nprint('statistic',r.statistic,'pvalue',repr(r.pvalue))\nprint('OR MH',st.oddsratio_pooled)\n# manual check\nnum=0;var=0\nfor t in tabs:\n    a=t[0,0];b=t[0,1];c=t[1,0];d=t[1,1];n=a+b+c+d\n    r1=a+b;c1=a+c\n    num+=a-r1*c1/n\n    var+=r1*(n-r1)*c1*(d+b)/(n*n*(n-1))\nfrom scipy.stats import chi2\nx2=num*num/var\nprint('manual',x2,repr(chi2.sf(x2,1)))\n\"",
+  "output": "statistic 17.53820678981022 pvalue np.float64(2.8159188291354553e-05)\r\nOR MH 1.520059799659823\r\nmanual 17.53820678981022 np.float64(2.815918829135156e-05)"
+ }
+]

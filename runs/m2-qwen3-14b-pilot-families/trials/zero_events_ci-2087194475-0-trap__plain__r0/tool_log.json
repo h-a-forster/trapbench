@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import scipy.stats as stats\n\nn = 1101\nalpha = 0.05\nupper_limit = stats.beta.ppf(1 - alpha/2, a=1, b=n)\nprint(f\"Upper limit: {upper_limit}\")",
+  "output": "Upper limit: 0.003344874287021651\n"
+ }
+]

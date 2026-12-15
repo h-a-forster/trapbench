@@ -1,0 +1,9 @@
+The high-precision computation confirms the OLS result. The coefficient of `x6` is stable across both methods:
+
+- statsmodels OLS: -4.060993
+- mpmath 50-digit precision: -4.06099329596
+
+The design matrix has a condition number of ~3313 (moderate), and the high-precision solution matches to all reported digits, confirming numerical stability.
+
+ANSWER: -4.060993
+CONFIDENCE: 99

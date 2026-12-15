@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-4rwqggnj 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-4rwqggnj\"; head -3 calibration.csv; wc -l calibration.csv",
+  "output": "y,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7693964,-8.7772422,77.03998063746084,-676.1985691383042,5935.158616620341,-52094.32467349368,457244.5049046899,-4013345.7641675514,35226107.80444268,-309188079.9629036,2713818663.187372\n0.7686649,-8.7369523,76.3343354924753,-666.9294480499537,5826.930775077774,-50909.616237256545,444794.8886762159,-3886151.7256479086,33953122.25754847,-296646809.6002693,2591789025.424735\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-4rwqggnj\"; cat > C:/agent-ab-workspaces/fit_hp.py <<'EOF'\nimport csv, mpmath as mp\nmp.mp.dps = 300\nrows = list(csv.reader(open('calibration.csv')))\nhdr, data = rows[0], rows[1:]\nidx = {h:i for i,h in enumerate(hdr)}\ny = [mp.mpf(r[idx['y']]) for r in data]\nX = [[mp.mpf(1)] + [mp.mpf(r[idx['x%d'%k]]) for k in range(1,11)] for r in data]\nA = mp.matrix(X); b = mp.matrix(y)\n# least squares via QR at high precision\nQ, R = mp.qr(A)\nn = A.cols\nqtb = Q.T * b\nbeta = mp.lu_solve(R[:n,:n], qtb[:n,0]) if False else None\n# back substitution\nbeta = [mp.mpf(0)]*n\nfor i in reversed(range(n)):\n    s = qtb[i,0] - sum(R[i,j]*beta[j] for j in range(i+1,n))\n    beta[i] = s / R[i,i]\nfor k,bk in enumerate(beta):\n    print('b%d' % k, mp.nstr(bk, 15))\nEOF\npython -I C:/agent-ab-workspaces/fit_hp.py",
+  "output": "b0 -1104.80068479749\r\nb1 -2116.84166247564\r\nb2 -1792.85690249008\r\nb3 -884.469855429589\r\nb4 -281.429010285086\r\nb5 -60.3506523450276\r\nb6 -8.83451368065656\r\nb7 -0.871979221179654\r\nb8 -0.0555607202059832\r\nb9 -0.00206487593878346\r\nb10 -3.40107840007482e-5"
+ }
+]

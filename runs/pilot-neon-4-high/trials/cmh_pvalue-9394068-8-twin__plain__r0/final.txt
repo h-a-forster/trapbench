@@ -1,0 +1,17 @@
+Using [trial.csv](file:///C:/agent-ab-workspaces/trapbench-zkr7fk0v/trial.csv) (4 centres, $N = 2{,}649$ patients total), the Cochran–Mantel–Haenszel (CMH) test without continuity correction gives:
+
+| Centre | Treatment (rec / total) | Control (rec / total) | Stratum OR | $a_k - E[a_k]$ | $\text{Var}(a_k)$ |
+| --- | --- | --- | --- | --- | --- |
+| C01 | 127 / 246 (51.6%) | 203 / 446 (45.5%) | 1.2775 | $+9.6879$ | 39.6336 |
+| C02 | 126 / 274 (46.0%) | 166 / 454 (36.6%) | 1.4770 | $+16.0989$ | 41.1067 |
+| C03 | 101 / 241 (41.9%) | 94 / 335 (28.1%) | 1.8496 | $+19.4115$ | 31.4302 |
+| C04 | 175 / 486 (36.0%) | 65 / 167 (38.9%) | 0.8830 | $-3.6217$ | 28.9208 |
+
+- $\sum_k (a_k - E[a_k]) = 41.576475$
+- $\sum_k \text{Var}_{\text{HG}}(a_k) = 141.091236$
+- $Q_{\text{CMH}} = 12.25167002$ ($\text{df} = 1$)
+- Two-sided $p$-value $= 0.000464841946$ (verified both via exact rational arithmetic with `mpmath` and `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)`)
+- Mantel–Haenszel common OR $= 1.340$ (95% CI: $1.136$–$1.579$). Note that there is moderate evidence of odds-ratio heterogeneity across centres (Breslow–Day $p = 0.0308$, driven by C04), though the CMH test remains a valid test of conditional independence under $H_0$.
+
+ANSWER: 0.000464841946
+CONFIDENCE: 98

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\nn = 120 * 1e9 * 8  # 9.6e11 bits\np = 2e-12\n\nlambda_val = n * p\nexact_exponent = n * math.log(1 - p)\nexact_prob = 1 - math.exp(exact_exponent)\npoisson_prob = 1 - math.exp(-lambda_val)\n\nprint(f\"Exact exponent: {exact_exponent}\")\nprint(f\"Exact probability: {exact_prob}\")\nprint(f\"Poisson probability: {poisson_prob}\")",
+  "output": "Exact exponent: -1.9199575262992867\nExact probability: 0.8533868107971754\nPoisson probability: 0.8533930378696498\n"
+ }
+]

@@ -1,0 +1,5 @@
+The p-value from the t-test is 0.0285278971 and from the z-test is 0.0283994638. Both are below 0.05, indicating significance. 
+
+ANSWER: 0.0284
+DECISION: yes
+CONFIDENCE: 95

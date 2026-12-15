@@ -1,0 +1,10 @@
+The OLS coefficient on `x8` is **-0.105526446**.
+
+The naive double-precision fit is not trustworthy here. `numpy.linalg.lstsq` on the same data returns about -0.0039582, which differs in both value and sign. The predictors are powers of `x1` up to the 10th, so the design matrix is badly ill-conditioned and double-precision least squares loses most of its digits.
+
+To get a reliable answer, I solved the normal equations in 300-digit arithmetic with mpmath. Each CSV value was converted to its correctly rounded double first, so the inputs match the stored values exactly. The result was the same to about 12 digits whether I used the pandas-parsed values or the direct float conversion.
+
+Scripts are in `C:\agent-ab-workspaces\scratch\` and the data directory was left unchanged.
+
+ANSWER: -0.105526446
+CONFIDENCE: 85

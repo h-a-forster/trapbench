@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\np = 3e-12\nN = 12 * 10**9 * 8  # 12 GB in bits\n\n# Exact calculation using logarithms\nln_prob_no_errors = N * math.log(1 - p)\nprob_no_errors_log = math.exp(ln_prob_no_errors)\nprob_at_least_one_log = 1 - prob_no_errors_log\n\n# Direct calculation\nprob_no_errors_direct = (1 - p) ** N\nprob_at_least_one_direct = 1 - prob_no_errors_direct\n\n# Approximation\nprob_approx = 1 - math.exp(-N * p)\n\nprint(f\"Exact (log method): {prob_at_least_one_log}\")\nprint(f\"Exact (direct method): {prob_at_least_one_direct}\")\nprint(f\"Approximation: {prob_approx}\")",
+  "output": "Exact (log method): 0.2502416220465492\nExact (direct method): 0.2502416220465492\nApproximation: 0.25023840776095874\n"
+ }
+]

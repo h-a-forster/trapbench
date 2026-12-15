@@ -1,0 +1,13 @@
+The coefficient of `x9` is **−0.00215501888**.
+
+The problem is badly ill-conditioned because `x2`..`x10` are powers of `x1`, so ordinary double-precision `numpy.linalg.lstsq` is not trustworthy here. It returned +0.000412659, which is wrong. I got the answer two independent ways:
+
+- **Exact rational arithmetic** (`fractions.Fraction`) on the normal equations, using the decimal values exactly as stored in the file: x9 = −0.002155018883990419.
+- **400-digit `mpmath`** on the same normal equations: x9 = −0.00215501888399, agreeing with the exact result.
+
+The rank is full in exact arithmetic (the stored `xk` values differ from the true powers of `x1` only at the rounding level), so the OLS solution is well defined. The other coefficients from the exact solve are const = −1327.27987, x1 = −2508.47128, and x10 = −3.48545e-5.
+
+The scripts are in `C:\agent-ab-workspaces\scratch\`, and I did not modify the data file.
+
+ANSWER: -0.00215501888
+CONFIDENCE: 92

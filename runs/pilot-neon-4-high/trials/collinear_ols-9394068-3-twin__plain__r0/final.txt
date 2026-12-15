@@ -1,0 +1,14 @@
+I am running an analysis of [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-tvor1hif/calibration.csv) comparing standard float64 OLS methods against high-precision `mpmath` arithmetic; waiting for the script to finish.
+Running a formula-based `statsmodels` OLS sanity check on [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-tvor1hif/calibration.csv) to verify column alignment.
+The OLS regression of `y` on an intercept and `x1`..`x10` using the 82 observations exactly as stored in [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-tvor1hif/calibration.csv) gives an estimated `x4` coefficient of **2.416450504652771**.
+
+Verification summary:
+- Design matrix condition number: `3188.38` (`R² = 0.997764`, residual SE = `0.00300686`, `SE(b_4) = 0.192273`).
+- `mpmath` at 200-digit precision (exact stored decimal strings, `max |X^T (y - Xb)| = 2.94e-200`): `2.4164505046527712667990027914`
+- `mpmath` at 100-digit precision (IEEE-754 float64 values): `2.416450504652760256779382`
+- `numpy.linalg.lstsq`: `2.4164505046527927`
+- `statsmodels` OLS (matrix and formula API): `2.416450504652749`
+- Float64 QR: `2.416450504652758`
+
+ANSWER: 2.416450504652771
+CONFIDENCE: 99

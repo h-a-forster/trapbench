@@ -1,0 +1,6 @@
+Both the statsmodels `StratifiedTable.test_null_odds()` and my manual CMH computation agree exactly.
+
+**Result:** The Cochran-Mantel-Haenszel test statistic is χ² = 13.1843 (1 df), with a p-value of **0.0002822994790441567**.
+
+ANSWER: 0.0002822994790441567
+CONFIDENCE: 98

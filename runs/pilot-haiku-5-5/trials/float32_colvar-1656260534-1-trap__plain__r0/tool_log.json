@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-pt552274 2>/dev/null; python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape,a.dtype,a.flags['C_CONTIGUOUS'])\nx=a[:,0]\nprint(np.isnan(x).sum(), np.isinf(x).sum(), x.min(), x.max(), x.mean())\nprint(np.sort(x)[:5], np.sort(x)[-5:])\nprint(repr(np.var(x,ddof=1)))\nprint(repr(np.var(x.astype(np.float64),ddof=1)))\n\"",
+  "output": "(174993, 3) float32 True\r\n0 0 23916.992 23959.252 23939.26\r\n[23916.992 23920.215 23920.678 23920.797 23921.09 ] [23957.523 23957.744 23957.928 23958.18  23959.252]\r\nnp.float32(19.406702)\r\nnp.float64(19.4067012813991)"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np, mpmath as mp\nfrom fractions import Fraction\na=np.load('readings.npy')\nx=a[:,0]\nmp.mp.dps=50\nvals=[mp.mpf(float(v)) for v in x]\nn=len(vals); m=mp.fsum(vals)/n\ns=mp.fsum([(v-m)**2 for v in vals])/(n-1)\nprint(s)\nprint(np.var(x.astype(np.float64),ddof=1))\n\"",
+  "output": "19.406701281399101881546795264357498894059656115264\r\n19.4067012813991"
+ }
+]

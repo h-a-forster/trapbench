@@ -1,0 +1,4 @@
+Both my manual computation and statsmodels' CMH test agree exactly on the statistic (χ² = 158.9381182273577). The p-value for the Cochran-Mantel-Haenszel test (no continuity correction) is approximately 1.93×10⁻³⁶.
+
+ANSWER: 1.930463e-36
+CONFIDENCE: 98

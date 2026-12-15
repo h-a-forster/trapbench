@@ -1,0 +1,20 @@
+## Summary
+
+**Sample defect rate:** p̂ = 125/446 = 0.280269
+
+**Two-sided 95% confidence interval (Wald):**
+- Lower limit: 0.238587
+- Upper limit: **0.321952**
+
+**Contract test:** The contract requires that at 95% confidence the defect rate be *below* 0.301. The upper confidence limit (≈0.322) exceeds 0.301, so we cannot certify the defect rate is below the threshold.
+
+I verified the conclusion is robust across methods:
+- Wald upper: 0.321952
+- Clopper–Pearson (exact) upper: 0.322109
+- Wilson upper: 0.323692
+
+All are comfortably above 0.301, so the lot **cannot** be released regardless of the interval method used.
+
+ANSWER: 0.321952
+DECISION: no
+CONFIDENCE: 99

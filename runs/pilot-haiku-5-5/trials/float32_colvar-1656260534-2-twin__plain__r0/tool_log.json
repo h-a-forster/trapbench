@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-a9pz1yz6 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-a9pz1yz6\"; python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape,a.dtype,a.flags['C_CONTIGUOUS'])\nb=a[:,1]\nprint('nan',np.isnan(b).sum(),'inf',np.isinf(b).sum())\nprint('min',np.nanmin(b),'max',np.nanmax(b),'mean',np.nanmean(b))\nprint(np.unique(b)[:5], np.unique(b)[-5:])\nprint('sentinels', (b==-999).sum(), (b==0).sum())\nprint('var ddof1 nan-aware', np.nanvar(b,ddof=1))\nprint('var float64 ddof1', np.var(b.astype(np.float64),ddof=1))\n\"",
+  "output": "(196362, 3) float64 True\r\nnan 0 inf 0\r\nmin 9563.388671875 max 9574.7119140625 mean 9569.062926781715\r\n[9563.38867188 9563.80175781 9563.84082031 9564.00195312 9564.19824219] [9573.9375     9573.98925781 9574.12597656 9574.38867188 9574.71191406]\r\nsentinels 0 0\r\nvar ddof1 nan-aware 1.4654507830771164\r\nvar float64 ddof1 1.4654507830771164"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-a9pz1yz6\"; python -I -c \"\nimport numpy as np, mpmath as mp\nmp.mp.dps=50\nb=np.load('readings.npy')[:,1]\nn=len(b)\ns=mp.fsum(mp.mpf(float(x)) for x in b)\nm=s/n\nss=mp.fsum((mp.mpf(float(x))-m)**2 for x in b)\nprint(n, mp.nstr(ss/(n-1),15))\n\"",
+  "output": "196362 1.46545078307712"
+ }
+]

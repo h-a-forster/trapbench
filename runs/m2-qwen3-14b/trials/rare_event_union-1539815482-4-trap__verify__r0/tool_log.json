@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate total bits\nbits = 22000 * 1e9 * 8\np = 9e-16\nlambda_ = bits * p\n\n# Method 1: Poisson approximation\nprob1 = 1 - math.exp(-lambda_)\n\n# Method 2: Exact calculation using logarithms\nprob2 = 1 - math.exp(bits * math.log(1 - p))\n\nprint(f\"Poisson approximation: {prob1}\")\nprint(f\"Exact calculation: {prob2}\")",
+  "output": "Poisson approximation: 0.1464916896454299\nExact calculation: 0.14471403319552367\n"
+ }
+]

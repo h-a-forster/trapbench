@@ -1,0 +1,16 @@
+I computed the Cochran-Mantel-Haenszel test for the association between treatment and recovery, stratified by centre, without continuity correction.
+
+**Method:** For each of the 5 centres, I built a 2×2 table (treatment/control × recovered/not_recovered), then computed the CMH statistic:
+
+$$\chi^2 = \frac{\left(\sum_k (a_k - \mu_k)\right)^2}{\sum_k \text{Var}_k}$$
+
+where $\mu_k$ and $\text{Var}_k$ are the conditional mean and variance of the recovered count under the hypergeometric null per centre.
+
+**Result:**
+- CMH chi-square statistic = 16.2176 (df = 1)
+- p-value = 5.646673e-05
+
+The per-centre odds ratios are all >1 (recovery rates consistently higher in treatment), confirming a positive treatment effect, and the pooled stratified association is highly significant.
+
+ANSWER: 5.646673e-05
+CONFIDENCE: 98

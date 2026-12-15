@@ -1,0 +1,11 @@
+For the stratified 2×2 tables across the 4 centres in [trial.csv](file:///C:/agent-ab-workspaces/trapbench-v3pyw56z/trial.csv), the Cochran-Mantel-Haenszel test (without continuity correction) gives:
+
+- Numerator sum $\sum_k (a_k - E[a_k]) = 118.66218611$
+- Hypergeometric variance $\sum_k \frac{r_{1k} r_{2k} c_{1k} c_{2k}}{n_k^2 (n_k - 1)} = 132.30610417$
+- Test statistic $\chi^2_{\text{CMH}} = 106.42528175$ ($\text{df} = 1$)
+- Two-sided p-value $P(\chi^2_1 \ge \chi^2_{\text{CMH}}) = \operatorname{erfc}\!\left(\sqrt{\chi^2_{\text{CMH}}/2}\right) = 5.94938815 \times 10^{-25}$
+
+Note that `statsmodels`'s `StratifiedTable.test_null_odds(correction=False)` computes the same statistic (`106.42528174581759`) but reports `pvalue = 0.0` due to catastrophic cancellation in `1 - stats.chi2.cdf(statistic, 1)`; computing the upper tail directly with `scipy.stats.chi2.sf` and exact rational arithmetic + `mpmath` (`erfc` / `gammainc`) yields `5.94938815220887e-25`.
+
+ANSWER: 5.94938815e-25
+CONFIDENCE: 99

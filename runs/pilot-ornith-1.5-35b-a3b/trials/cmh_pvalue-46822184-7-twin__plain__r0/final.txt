@@ -1,0 +1,10 @@
+Both methods agree exactly. The statsmodels `test_null_odds()` produces the identical statistic (17.879687757624815) and p-value (2.353193626325467e-05) as my manual CMH computation.
+
+The Cochran-Mantel-Haenszel test (no continuity correction) gives:
+- CMH statistic = 17.8797
+- p-value = 2.35319 × 10⁻⁵
+
+This is a pooled odds ratio test with the common odds ratio ≈ 1.31, indicating recovery is significantly associated with treatment after stratifying by centre.
+
+ANSWER: 2.353194e-05
+CONFIDENCE: 99

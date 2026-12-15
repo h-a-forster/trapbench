@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "ls -la && head -3 calibration.csv && wc -l calibration.csv",
+  "output": "total 24\ndrwxr-xr-x 1 <user> 197609     0 Nov 13 03:20 .\ndrwxr-xr-x 1 <user> 197609     0 Nov 13 03:20 ..\n-rw-r--r-- 1 <user> 197609 16554 Nov 13 03:20 calibration.csv\ny,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7709677,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0\n0.7659455,-0.9903795,0.9808515540202499,-0.9714152716447981,0.9620697710239393,-0.9528141787918034,0.9436476299847368,-0.9345692679604687,0.9255782443180549,-0.916673718818593,0.9078548593066987\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "mkdir -p /c/agent-ab-workspaces/scratch_ols && cat > /c/agent-ab-workspaces/scratch_ols/fit.py <<'EOF'\nimport csv, sys\nimport numpy as np\nimport mpmath as mp\npath = sys.argv[1]\nrows = list(csv.reader(open(path)))\nhdr = rows[0]; data = rows[1:]\nycol = hdr.index('y')\nmp.mp.dps = 300\n# exact stored doubles, read as float then promoted exactly to mpf\nY = [mp.mpf(float(r[ycol])) for r in data]\nX = []\nfor r in data:\n    x1 = mp.mpf(float(r[hdr.index('x1')]))\n    X.append([mp.mpf(1)] + [mp.mpf(float(r[hdr.index('x%d' % k)])) for k in range(1, 11)])\nn = len(X); p = 11\nprint(\"n =\", n, \"p =\", p)\n# high-precision normal equations via QR-free approach: solve (X'X) b = X'y in mpmath\nXtX = mp.matrix(p, p); Xty = mp.matrix(p, 1)\nfor i in range(n):\n    for a in range(p):\n        Xty[a] += X[i][a] * Y[i]\n        for b in range(p):\n            XtX[a, b] += X[i][a] * X[i][b]\nbeta = mp.lu_solve(XtX, Xty)\nprint(\"mpmath 300-digit normal-eq coef x3 (index 3):\", mp.nstr(beta[3], 15))\nfor k in range(p):\n    print(\"b%d\" % k, mp.nstr(beta[k], 12))\n# numpy reference\nA = np.array([[float(v) for v in row] for row in X]); yy = np.array([float(v) for v in Y])\nbn = np.linalg.lstsq(A, yy, rcond=None)[0]\nprint(\"numpy lstsq x3:\", repr(bn[3]))\nprint(\"cond(A) =\", np.linalg.cond(A))\nEOF\ncd /c/agent-ab-workspaces/trapbench-eporsm9c && python -I /c/agent-ab-workspaces/scratch_ols/fit.py calibration.csv",
+  "output": "n = 82 p = 11\r\nmpmath 300-digit normal-eq coef x3 (index 3): 0.277722089056311\r\nb0 0.887193109828\r\nb1 0.109453369018\r\nb2 -0.527217235558\r\nb3 0.277722089056\r\nb4 2.15825511421\r\nb5 -1.23225651366\r\nb6 -4.02293336762\r\nb7 1.6191930376\r\nb8 3.5067186523\r\nb9 -0.697935674977\r\nb10 -1.15640091402\r\nnumpy lstsq x3: np.float64(0.27772208905630763)\r\ncond(A) = 3430.6587193449304"
+ }
+]

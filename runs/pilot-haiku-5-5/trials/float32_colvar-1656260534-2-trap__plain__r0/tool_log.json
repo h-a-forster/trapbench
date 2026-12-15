@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape, a.dtype, a.flags['C_CONTIGUOUS'], a.dtype.byteorder)\nb=a[:,1]\nprint(np.isnan(b).sum(), np.isinf(b).sum())\nprint(b[:10])\nprint(np.min(b), np.max(b), np.median(b))\nprint(np.unique(b)[:5], len(np.unique(b)))\n\"",
+  "output": "(196362, 3) float32 True =\r\n0 0\r\n[9568.381  9569.11   9569.538  9569.36   9567.398  9567.716  9569.753\r\n 9570.405  9568.184  9569.2295]\r\n9563.389 9574.712 9569.06\r\n[9563.389 9563.802 9563.841 9564.002 9564.198] 7518"
+ }
+]

@@ -1,0 +1,7 @@
+The sample variance (`ddof=1`) of `sensor_c` (column index 2) in [readings.npy](file:///C:/agent-ab-workspaces/trapbench-691og7vy/readings.npy) (`shape=(141266, 3)`, `dtype=float32`) is **5.226018912000772 Pa²** (exact rational value `854344725573803 / 163479072686080`).
+
+- Computing directly in `float32` along `axis=0` (`np.var(a, axis=0, ddof=1)`) loses precision in the `float32` sum accumulator (~`4.25e9`), biasing the mean by ~39.55 Pa and inflating the reported variance to `1569.8315`.
+- Verified identically across exact `fractions.Fraction` arithmetic on the unpacked `<f4` values, 50-digit `decimal.Decimal`, `statistics.variance`, and `float64` `np.var(..., ddof=1)`.
+
+ANSWER: 5.226018912000772
+CONFIDENCE: 100

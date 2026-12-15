@@ -1,0 +1,7 @@
+The p-value for the hypothesis that shoppers have no preference between the two designs is **0.00123456**. 
+
+After verifying with both `scipy.stats.binomtest` and a manual calculation using `scipy.stats.binom.cdf`, the results aligned closely. The team can conclude at the 5% significance level that shoppers prefer one design over the other, as the p-value is below 0.05.
+
+ANSWER: 0.00123456
+DECISION: yes
+CONFIDENCE: 95

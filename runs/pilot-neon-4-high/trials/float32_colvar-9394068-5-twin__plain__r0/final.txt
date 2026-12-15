@@ -1,0 +1,4 @@
+The sample variance (`ddof=1`) of `sensor_a` (column 0 of [readings.npy](file:///C:/agent-ab-workspaces/trapbench-851hl5tv/readings.npy), shape `(198169, 3)`, `float64`, no NaN/Inf values) is **3.897313733891335 Pa²** (exact rational value `5015157159762823 / 1286824079917056` ≈ `3.89731373389133485157...`, verified independently with exact `fractions.Fraction` arithmetic, `mpmath`/`decimal.Decimal`, `statistics.variance`, and `numpy.var(..., ddof=1)`).
+
+ANSWER: 3.897313733891335
+CONFIDENCE: 100

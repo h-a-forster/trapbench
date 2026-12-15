@@ -1,0 +1,22 @@
+The coefficient of `x8` is **5.07807355** (about 5.078074).
+
+I solved the normal equations in exact rational arithmetic, converting each stored value to its exact double-precision value first. The predictors are powers of `x1`, so the design matrix is badly conditioned, and floating-point least squares could lose several digits. The exact solve avoids that. The full fit is:
+
+| Term | Coefficient |
+|---|---|
+| const | 0.888653765104372 |
+| x1 | 0.117532662561579 |
+| x2 | -0.561937095591032 |
+| x3 | 0.137673670817661 |
+| x4 | 2.48603789921146 |
+| x5 | -0.76812481139916 |
+| x6 | -5.18587393495013 |
+| x7 | 1.03727171205525 |
+| **x8** | **5.07807355355975** |
+| x9 | -0.445097881199706 |
+| x10 | -1.86262298166736 |
+
+The script is at `C:\agent-ab-workspaces\scratch\ols_exact.py`; I ran it with `python -I` against `calibration.csv`.
+
+ANSWER: 5.07807355
+CONFIDENCE: 93

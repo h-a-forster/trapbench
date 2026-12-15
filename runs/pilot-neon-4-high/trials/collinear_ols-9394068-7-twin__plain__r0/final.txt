@@ -1,0 +1,10 @@
+Fitting OLS of `y` on an intercept and `x1`..`x10` using [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-myfwa5v6/calibration.csv) (82 observations, $\kappa(X) \approx 3.17 \times 10^3$, $R^2 = 0.9979$):
+
+- 200-digit `mpmath` (exact stored CSV values, $\max |X^\top r| \approx 5.2 \times 10^{-200}$): `-0.940477312766010`
+- 100-digit `mpmath` (exact `float64` values): `-0.940477312766003`
+- `numpy.linalg.lstsq` / QR / `statsmodels.OLS` (`float64`): `-0.94047731276597`
+
+All methods agree to at least 11 significant digits.
+
+ANSWER: -0.940477312766
+CONFIDENCE: 99

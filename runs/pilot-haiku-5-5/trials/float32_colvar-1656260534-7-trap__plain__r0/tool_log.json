@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape, a.dtype, a.flags['C_CONTIGUOUS'])\ncol=a[:,0]\nprint('nan',np.isnan(col).sum() if np.issubdtype(col.dtype,np.floating) else 'n/a')\nprint('min',np.nanmin(col),'max',np.nanmax(col),'mean',np.nanmean(col))\nprint(np.percentile(col,[0,0.1,1,50,99,99.9,100]))\nprint('nonfinite',(~np.isfinite(col)).sum())\n\"",
+  "output": "(151322, 3) float32 True\r\nnan 0\r\nmin 47986.68 max 48020.363 mean 48004.047\r\n[47986.6796875  47992.44000781 47995.3203125  48004.0390625\r\n 48012.73046875 48015.74483984 48020.36328125]\r\nnonfinite 0"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np, mpmath as mp\na=np.load('readings.npy')\nx=a[:,0].astype(np.float64)\nprint('f64 var ddof1', np.var(x,ddof=1))\nprint('f32 var ddof1 (numpy f32 path)', np.var(a[:,0],ddof=1), type(np.var(a[:,0],ddof=1)))\nmp.mp.dps=50\nvals=[mp.mpf(float(v)) for v in a[:,0]]\nn=len(vals); s=mp.fsum(vals); m=s/n\nss=mp.fsum((v-m)**2 for v in vals)\nprint('exact var ddof1', ss/(n-1))\n\"",
+  "output": "f64 var ddof1 14.002757787166948\r\nf32 var ddof1 (numpy f32 path) 14.002759 <class 'numpy.float32'>\r\nexact var ddof1 14.002757787166950688924213204805951519510338278931"
+ }
+]

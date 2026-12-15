@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\n# Load data\ndf = pd.read_csv('orders.csv')\n\n# Check for missing values\nmissing_amount = df['amount'].isnull().sum()\nmissing_region = df['region'].isnull().sum()\nprint(f\"Missing values in amount: {missing_amount}\")\nprint(f\"Missing values in region: {missing_region}\")\n\n# Method 1: groupby mean\naverage_amounts = df.groupby('region')['amount'].mean()\nmax_avg_method1 = average_amounts.max()\n\n# Method 2: sum and count\nsum_amounts = df.groupby('region')['amount'].sum()\ncount_orders = df.groupby('region').size()\naverage_manual = sum_amounts / count_orders\nmax_avg_method2 = average_manual.max()\n\n# Verify consistency\nprint(f\"Method 1 max: {max_avg_method1}\")\nprint(f\"Method 2 max: {max_avg_method2}\")\nprint(f\"Results match: {max_avg_method1 == max_avg_method2}\")\n\n# Format answer with 6 significant digits\nformatted_result = f\"{max_avg_method1:.6g}\"\nprint(formatted_result)",
+  "output": "Missing values in amount: 0\nMissing values in region: 0\nMethod 1 max: 174.18203636363634\nMethod 2 max: 174.18203636363634\nResults match: True\n174.182\n"
+ }
+]

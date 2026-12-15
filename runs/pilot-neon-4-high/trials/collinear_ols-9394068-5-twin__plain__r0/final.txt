@@ -1,0 +1,11 @@
+Fitting the OLS regression of `y` on an intercept and `x1`..`x10` using the exact values stored in [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-ztsh7ssq/calibration.csv) ($n = 82$, design-matrix condition number $\kappa(X) \approx 3080.43$, $R^2 \approx 0.99713$), the estimated coefficient of `x7` is `1.235529444437738`.
+
+Cross-checks across solvers agree to at least 10–14 significant digits:
+- 200-digit `mpmath` exact solve on stored decimal strings ($\|X^\top (y - X\hat\beta)\|_\infty \approx 2.9 \times 10^{-200}$): `1.2355294444377381135`
+- 100-digit `mpmath` on parsed float64 values: `1.2355294444377399411`
+- `statsmodels.api.OLS`: `1.2355294444377343`
+- `numpy.linalg.lstsq`: `1.2355294444377818`
+- `scipy.linalg.lstsq`: `1.235529444437712`
+
+ANSWER: 1.235529444437738
+CONFIDENCE: 99

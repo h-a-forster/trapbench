@@ -1,0 +1,6 @@
+The sample variance of sensor_b is 6.26930742 Pa², computed from the stored values.
+
+I checked three ways. A float64 computation and an exact high-precision (50-digit mpmath) computation agree to about 9 significant figures: 6.2693074157 and 6.2693074157. A direct float32 `np.var` gives 6.2693076, which differs only in the 7th significant figure. The column has no NaN or infinite values, and its range is about 17485–17508 Pa, so I used the exact value.
+
+ANSWER: 6.26930742
+CONFIDENCE: 97

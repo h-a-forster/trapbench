@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -c \"from scipy.stats import beta; import mpmath as mp; n=1049; print(repr(beta.ppf(0.975,1,n))); print(mp.mpf(1)-mp.power(mp.mpf('0.025'),mp.mpf(1)/n)); from statsmodels.stats.proportion import proportion_confint as p; print(p(0,n,alpha=0.05,method='beta'))\"",
+  "output": "np.float64(0.003510391757206785)\r\n0.0035103917572068\r\n(0.0, 0.003510391757206786)"
+ }
+]

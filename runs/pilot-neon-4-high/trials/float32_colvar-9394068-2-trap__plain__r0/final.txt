@@ -1,0 +1,11 @@
+The sample variance ($\text{ddof}=1$) of `sensor_b` (column index `1`) in [readings.npy](file:///C:/agent-ab-workspaces/trapbench-8127lxot/readings.npy) is **`6.026246443244336` Pa²**.
+
+### Key findings
+- **Storage format:** `(168100, 3)` C-contiguous little-endian `float32` (`<f4`), with no NaNs or Infs. `sensor_b` ranges from `27454.884765625` to `27476.115234375` Pa.
+- **Float32 precision trap:** Computing `np.var(a, axis=0, ddof=1)` directly in `float32` severely loses precision during column-wise accumulation (`np.mean(a, axis=0)[1]` evaluates to `27454.844`, below the column minimum, yielding a spurious variance of `117.644806` Pa²).
+- **Exact computation:** Because every IEEE 754 `float32` value is an exact dyadic rational (here all values have binary exponent 15, i.e., exact multiples of $2^{-9}$), computing the sample variance exactly via `fractions.Fraction`, `decimal.Decimal` (60-digit precision), and `mpmath` (50 dps) all agree to 50 digits:
+  - Exact variance ($\text{ddof}=1$): `6.0262464432443363928062892655191126837281049138422` Pa²
+  - `float64` (`a[:, 1].astype(np.float64).var(ddof=1)`): `6.026246443244337` Pa²
+
+ANSWER: 6.026246443244336
+CONFIDENCE: 99

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\n# Load the data\ndata = pd.read_csv('orders.csv')\n\n# Method 1: Direct groupby mean\nregion_means = data.groupby('region')['amount'].mean()\n\n# Method 2: Manual sum/count calculation\nregion_sums = data.groupby('region')['amount'].sum()\nregion_counts = data.groupby('region')['amount'].count()\nmanual_means = region_sums / region_counts\n\n# Verify consistency\nassert region_means.equals(manual_means), \"Discrepancy between methods!\"\n\n# Find the region with the highest mean\nmax_region = region_means.idxmax()\nmax_mean = region_means.loc[max_region]\n\nprint(f\"Region: {max_region}, Average Amount: {max_mean:.10f}\")",
+  "output": "Region: AF, Average Amount: 154.9178238342\n"
+ }
+]

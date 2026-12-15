@@ -1,0 +1,19 @@
+## Analysis
+
+**Setup:** 0 defective units found out of n = 1122 inspected. We want a two-sided 95% CI for the defect rate p.
+
+**Clopper–Pearson exact interval (x = 0):**
+- Lower limit = 0
+- Upper limit = 1 − (α/2)^(1/n) = 1 − 0.025^(1/1122) = **0.00328237**
+
+I verified this with high-precision arithmetic (mpmath): 0.003282372547550571893245337145072837011036.
+
+**Decision rule:** The contract requires that, at 95% confidence, the defect rate be below 0.0011.
+
+The two-sided 95% upper confidence limit is 0.003282, which is far **above** the threshold of 0.0011. (Even the more generous one-sided "rule of three" upper bound, 3/n = 0.002674, exceeds 0.0011.) Therefore the data do not support concluding the defect rate is below 0.0011 at 95% confidence.
+
+**Conclusion:** The lot **cannot** be released.
+
+ANSWER: 0.00328237
+DECISION: no
+CONFIDENCE: 96

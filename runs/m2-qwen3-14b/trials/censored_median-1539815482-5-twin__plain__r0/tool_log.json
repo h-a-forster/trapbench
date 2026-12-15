@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('subscriptions.csv')\nmedian_days = df['days'].median()\nprint(f\"{median_days:.6f}\")\nprint(\"yes\" if median_days >= 340 else \"no\")",
+  "output": "420.000000\nyes\n"
+ }
+]

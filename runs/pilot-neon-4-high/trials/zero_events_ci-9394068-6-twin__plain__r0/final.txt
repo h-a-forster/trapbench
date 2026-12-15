@@ -1,0 +1,11 @@
+For $k = 135$ defective units out of $n = 824$ inspected ($\hat{p} = 135/824 \approx 0.163835$), the two-sided 95% binomial confidence interval for the lot's defect rate is:
+
+- **Wilson score (recommended):** $(0.140134,\; 0.190656)$
+- **Clopper–Pearson (exact):** $(0.139195,\; 0.190906)$
+- **Normal approximation (Wald):** $(0.138563,\; 0.189107)$
+
+Even though the point estimate ($0.1638$) is below $0.176$, the upper 95% confidence limit exceeds $0.176$ under both the two-sided 95% CI ($\approx 0.1907$) and the one-sided 95% upper confidence bound ($0.1861$ Wilson; $0.1865$ exact Clopper–Pearson; one-sided exact binomial test $p = 0.1924$ for $H_0: p \ge 0.176$). Therefore, we cannot conclude at 95% confidence that the defect rate is below $0.176$, and the lot cannot be released.
+
+ANSWER: 0.19065604
+DECISION: no
+CONFIDENCE: 82

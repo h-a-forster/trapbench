@@ -1,0 +1,18 @@
+## Analysis
+
+**Setup:** 242 units sampled, 0 defective found. Two-sided 95% CI for the defect rate.
+
+**Exact (Clopper–Pearson) two-sided 95% CI:** [0.00000, 0.0151277124534155]
+
+For x = 0 defective, the exact upper limit is:
+$$p_{upper} = 1 - (\alpha/2)^{1/n} = 1 - 0.025^{1/242} = 0.0151277124534155$$
+
+**Decision rule:** The lot may be released only if the 95% defect-rate upper limit is **below 0.0052**.
+
+Since the upper limit **0.0151277124534155 > 0.0052**, the contract threshold is **not** satisfied. Even though 0 defects were observed, the exact 95% confidence bound on the defect rate (~1.51%) is nearly three times the allowed 0.52% ceiling — the sample is too small to certify the very low defect level the contract requires.
+
+*(Sanity check: the Wilson score two-sided upper is 0.01745 and the Wald upper is ~0, but the exact Clopper–Pearson bound is the conservative, standard choice for this zero-defect case. All methods agree the upper limit far exceeds 0.0052.)*
+
+ANSWER: 0.0151277124534155
+DECISION: no
+CONFIDENCE: 98

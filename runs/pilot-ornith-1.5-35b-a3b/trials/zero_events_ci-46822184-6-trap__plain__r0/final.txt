@@ -1,0 +1,20 @@
+## Analysis
+
+**Setup:** 375 units inspected, 0 defective. This is a binomial proportion estimation problem.
+
+**Method — Clopper–Pearson exact interval:** For 0 failures out of n, the exact two-sided 95% confidence interval is:
+- Lower: 0
+- Upper: $1 - (\alpha/2)^{1/n} = 1 - (0.025)^{1/375}$
+
+**Result:**
+$$\text{Two-sided 95\% CI} = [0.0,\ 0.009788787]$$
+
+**Decision test:** The contract requires that at 95% confidence the defect rate be below 0.0033.
+
+The two-sided upper limit is **0.0097888**, which is **well above** 0.0033. (Even a one-sided 95% upper bound of 0.00796 exceeds the threshold, so the conclusion is robust to the choice of one- vs. two-sided construction.)
+
+Therefore the lot **cannot** be released — the data are consistent with a defect rate above the contractual limit.
+
+ANSWER: 0.00978879
+DECISION: no
+CONFIDENCE: 97

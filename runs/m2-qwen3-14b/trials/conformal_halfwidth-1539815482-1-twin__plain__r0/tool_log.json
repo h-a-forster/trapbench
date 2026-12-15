@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\n# Load calibration data\ncalibration = pd.read_csv('calibration.csv')\nresiduals = np.abs(calibration['actual'] - calibration['predicted'])\nN = len(residuals)\nalpha = 0.10\n\n# Compute the threshold index\nm = int(np.ceil((1 - alpha) * N))\nsorted_residuals = np.sort(residuals)\nhalf_width = sorted_residuals[m - 1]\n\nprint(f'{half_width:.10f}')",
+  "output": "24.2670000000\n"
+ }
+]

@@ -1,0 +1,7 @@
+The exact (Clopper-Pearson) two-sided 95% upper limit is **0.0019224478**, which is about 0.19%. The lot cannot be released.
+
+With 0 defects in n = 1917 units, the upper limit solves 1 − (0.025)^(1/n) = 0.00192245 (the lower limit is 0). That is nearly three times the contract threshold of 0.00065, so the data cannot show at 95% confidence that the defect rate is below 0.00065. Even a zero-defect sample of this size is not enough to meet that bound: it would need n ≥ ln(0.025)/ln(1 − 0.00065) ≈ 5,672 units.
+
+ANSWER: 0.00192244782
+DECISION: no
+CONFIDENCE: 97

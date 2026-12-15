@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\np = 3e-16\nN = 280000 * 1e9 * 8\nprob = 1 - math.exp(-p * N)\nprint(prob)",
+  "output": "0.4893138166338121\n"
+ }
+]

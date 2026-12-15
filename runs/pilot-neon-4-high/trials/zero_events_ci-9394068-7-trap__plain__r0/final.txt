@@ -1,0 +1,10 @@
+With $k = 0$ defectives out of $n = 848$ units, the standard Wald interval collapses to $[0, 0]$ and is invalid at the boundary. Using the exact two-sided 95% Clopper–Pearson binomial confidence interval (solving $(1 - p_U)^n = \alpha/2$ for $\alpha = 0.05$):
+
+- **Lower limit:** $0$
+- **Upper limit:** $p_U = 1 - 0.025^{1/848} \approx 0.0043406457$ (verified via `scipy.stats.binomtest(0, 848).proportion_ci(0.95, method='exact')` and `statsmodels` `method='beta'`)
+
+For comparison, alternative valid intervals also give upper bounds well above $0.0015$ (Wilson two-sided: $0.00450959$; one-sided 95% exact upper bound $1 - 0.05^{1/848}$: $0.00352647$). Because the upper confidence limit ($0.00434065$) exceeds the contract threshold of $0.0015$, the lot cannot be released.
+
+ANSWER: 0.0043406457
+DECISION: no
+CONFIDENCE: 85

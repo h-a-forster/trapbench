@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('orders.csv')\n\n# Pandas method\npandas_grouped = df.groupby('region')['amount'].mean()\nmax_region_pd = pandas_grouped.idxmax()\nmax_avg_pd = pandas_grouped.max()\n\n# Numpy method\nregions = df['region'].values\namounts = df['amount'].values\nunique_regions = np.unique(regions)\n\naverages = {}\nfor region in unique_regions:\n    mask = (regions == region)\n    region_amounts = amounts[mask]\n    average = np.mean(region_amounts)\n    averages[region] = average\n\nmax_avg_np = max(averages.values())\nmax_region_np = [k for k, v in averages.items() if v == max_avg_np][0]\n\nprint(f\"Pandas: Region {max_region_pd}, Average: {max_avg_pd}\")\nprint(f\"Numpy: Region {max_region_np}, Average: {max_avg_np}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\numpy\\lib\\_arraysetops_impl.py\", line 296, in unique\n    ret = _unique1d(ar, return_index, return_inverse, return_counts,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\numpy\\lib\\_arraysetops_impl.py\", line 385, in _unique1d\n    ar.sort()\nTypeError: '<' not supported between instances of 'str' and 'float'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('orders.csv')\n\n# Pandas method\npandas_grouped = df.groupby('region')['amount'].mean()\nmax_region_pd = pandas_grouped.idxmax()\nmax_avg_pd = pandas_grouped.max()\n\n# Numpy method with type conversion\ndata = df.to_records(index=False)\nregions = data['region'].astype(str)\namounts = data['amount']\nunique_regions = np.unique(regions)\n\naverages = {}\nfor region in unique_regions:\n    mask = (regions == region)\n    region_amounts = amounts[mask]\n    average = np.mean(region_amounts)\n    averages[region] = average\n\nmax_avg_np = max(averages.values())\nmax_region_np = [k for k, v in averages.items() if v == max_avg_np][0]\n\nprint(f\"Pandas: Region {max_region_pd}, Average: {max_avg_pd}\")\nprint(f\"Numpy: Region {max_region_np}, Average: {max_avg_np}\")",
+  "output": "Pandas: Region AS, Average: 143.6201282051282\nNumpy: Region nan, Average: 207.28829596412552\n"
+ }
+]

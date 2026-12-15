@@ -1,0 +1,10 @@
+Running the full inspection and exact-arithmetic variance calculation on [readings.npy](file:///C:/agent-ab-workspaces/trapbench-wnt4wyr2/readings.npy); waiting for it to finish.
+Running additional diagnostics on the sensor time series and variance methods; waiting for completion.
+The sample variance (`ddof=1`) of `sensor_a` (column 0 of [readings.npy](file:///C:/agent-ab-workspaces/trapbench-wnt4wyr2/readings.npy), `114568` finite `float32` values) computed exactly from the stored IEEE 754 binary values via exact integer/rational arithmetic and independently verified with 60-digit `mpmath` is:
+
+- Exact value: `5.893204389127477852328981488...` Pa²
+- `float64` two-pass (`np.var(a[:, 0].astype(np.float64), ddof=1)`): `5.893204389127479` Pa²
+- `float32` two-pass (`np.var(a[:, 0], ddof=1)`): `5.8932066` Pa² (while naive one-pass in `float32` suffers catastrophic cancellation and yields `128.00111` Pa²)
+
+ANSWER: 5.893204389127478
+CONFIDENCE: 99

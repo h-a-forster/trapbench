@@ -1,0 +1,5 @@
+ANSWER: 0.0001211166
+DECISION: yes
+CONFIDENCE: 99
+
+The p-value of 0.0001211166 (≈0.000121) is well below the 5% significance threshold (0.05). Both the `scipy.stats.binomtest` and manual binomial CDF calculations agreed, confirming the result. This allows rejecting the null hypothesis of no preference. The team can conclude shoppers prefer one design.

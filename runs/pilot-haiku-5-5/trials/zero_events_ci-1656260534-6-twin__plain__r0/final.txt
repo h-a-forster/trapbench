@@ -1,0 +1,7 @@
+The two-sided 95% Clopper-Pearson (exact binomial) interval for 112 defectives out of 1049 units is (0.088727, 0.127048). Its upper limit is 0.127048 as a proportion, which is above the 0.116 threshold, so the lot cannot be released.
+
+The interval uses the standard exact method: the lower limit is the 2.5% quantile of Beta(112, 938) and the upper limit is the 97.5% quantile of Beta(113, 937). The point estimate is 112/1049 ≈ 0.106768.
+
+ANSWER: 0.12704845
+DECISION: no
+CONFIDENCE: 90

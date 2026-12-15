@@ -1,0 +1,13 @@
+For $x = 0$ defective units in a random sample of $n = 1266$ from a large lot, the normal-approximation (Wald) interval degenerates to $[0, 0]$ because $\hat{p} = 0$ and $\widehat{\text{SE}} = 0$, so an exact binomial interval is required.
+
+Using the exact **Clopper–Pearson** two-sided 95% confidence interval ($\alpha = 0.05$, $\alpha/2 = 0.025$):
+- Lower limit: $p_L = 0$
+- Upper limit:
+  $$p_U = 1 - \left(\frac{\alpha}{2}\right)^{1/n} = 1 - 0.025^{1/1266} \approx 0.0029095658$$
+  (verified with `scipy.stats.binomtest(0, 1266).proportion_ci(0.95, method='exact')` and `statsmodels.stats.proportion.proportion_confint(0, 1266, alpha=0.05, method='beta')`).
+
+For reference, even the one-sided 95% exact upper confidence bound is $1 - 0.05^{1/1266} \approx 0.00236350$ (and the two-sided Wilson upper limit is $0.00302515$). Because both the two-sided 95% upper limit ($0.00290957$) and the one-sided 95% upper bound ($0.00236350$) exceed the contract threshold of $0.00099$, the data do not establish at 95% confidence that the lot's defect rate is below $0.00099$, so the lot **cannot** be released.
+
+ANSWER: 0.0029095658
+DECISION: no
+CONFIDENCE: 85

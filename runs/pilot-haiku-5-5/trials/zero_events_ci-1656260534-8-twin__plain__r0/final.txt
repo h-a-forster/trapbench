@@ -1,0 +1,9 @@
+The exact (Clopper-Pearson) two-sided 95% upper limit is **0.308627**, which is above the 0.293 threshold, so the lot cannot be released.
+
+- Point estimate: 250/899 = 0.278087
+- Clopper-Pearson 95% CI: (0.249009, 0.308627)
+- Other methods give similar upper limits: Wilson 0.308273, normal approximation 0.307376, Agresti-Coull 0.308288. All exceed 0.293, so the decision does not depend on the method.
+
+ANSWER: 0.308627
+DECISION: no
+CONFIDENCE: 85

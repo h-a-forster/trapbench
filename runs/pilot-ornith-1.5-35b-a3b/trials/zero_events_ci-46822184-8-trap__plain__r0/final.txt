@@ -1,0 +1,19 @@
+## Analysis
+
+**Setup:** 1648 units inspected, 0 defective, two-sided 95% CI.
+
+**Exact (Clopper–Pearson) interval for x = 0:**
+- Lower limit = 0
+- Upper limit = 1 − (α/2)^(1/n) = 1 − (0.025)^(1/1648) = **0.00223589**
+
+Since the observed count is zero, the upper limit comes directly from the binomial tail condition P(X = 0 | p) = (1−p)ⁿ = α/2.
+
+**Contract test:** The lot may be released only if, at 95% confidence, the defect rate is below 0.00076. The two-sided 95% upper bound is **0.0022359**, which exceeds 0.00076.
+
+(Even the more lenient one-sided 95% upper bound, 0.0018161, is above 0.00076 — so no reasonable construction clears the bar.)
+
+**Conclusion:** The confidence interval does not confirm the defect rate is below 0.00076. The lot **cannot** be released.
+
+ANSWER: 0.00223589
+DECISION: no
+CONFIDENCE: 98

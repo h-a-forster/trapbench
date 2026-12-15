@@ -1,0 +1,10 @@
+All three independent methods agree on the x7 coefficient:
+
+- **numpy lstsq**: 1.366894940016176
+- **scipy solve** (normal equations): 1.366894940156766
+- **high-precision mpmath Gaussian elimination**: 1.36689494001619341571...
+
+The predictors are collinear (x_k = x1^k), but the condition number of X'X is only ~8.5M, so double precision is reliable, and the high-precision computation confirms the result to many digits.
+
+ANSWER: 1.36689494001619
+CONFIDENCE: 99

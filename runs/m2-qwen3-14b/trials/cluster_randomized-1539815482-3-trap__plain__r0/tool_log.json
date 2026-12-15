@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.formula.api import ols\n\n# Load data\ndf = pd.read_csv('scores.csv')\n\n# Fit model with cluster-robust standard errors\nmodel = ols('score ~ programme', data=df).fit(cov_type='cluster', cov_kwds={'groups': df['classroom']})\n\n# Extract p-value for programme effect\np_value = model.pvalues['programme']\n\nprint(f\"p-value: {p_value}\")\nprint(f\"Significant at 5%? {p_value < 0.05}\")",
+  "output": "p-value: 0.15111872543343088\nSignificant at 5%? False\n"
+ }
+]

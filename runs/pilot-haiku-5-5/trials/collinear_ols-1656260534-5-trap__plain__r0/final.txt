@@ -1,0 +1,6 @@
+The OLS coefficient of `x4` is **−252.631792456195**.
+
+I fit the model two ways, both using the stored decimal values from the file as exact inputs. A 400-digit QR least-squares solve and an exact rational solve of the normal equations agree to all 15 digits shown. The predictors are nearly collinear, since they are powers of `x1`, so ordinary double-precision solvers can lose many digits here. That is why I worked at high precision.
+
+ANSWER: -252.631792456195
+CONFIDENCE: 97

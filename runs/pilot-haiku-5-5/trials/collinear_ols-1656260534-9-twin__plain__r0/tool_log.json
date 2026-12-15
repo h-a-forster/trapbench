@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /d/agent-ab-workspaces/trapbench-3_pwbhd1 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-3_pwbhd1\"; head -3 calibration.csv; wc -l calibration.csv",
+  "output": "y,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7712488,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0\n0.77227,-0.8852525,0.78367198875625,-0.6937475872264423,0.614141785961176,-0.5436705513765959,0.48128571478251003,-0.42605938222550394,0.37717013326358295,-0.33389080339691996,0.29557766843413186\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-3_pwbhd1\"; cat > C:/agent-ab-workspaces/fit_hp.py <<'EOF'\nimport csv, mpmath as mp\nmp.mp.dps = 400\nrows = list(csv.DictReader(open(\"calibration.csv\")))\ncols = [\"x%d\"%k for k in range(1,11)]\n# exact conversion of stored doubles to mpf\nX = [[mp.mpf(1)] + [mp.mpf(float(r[c])) for c in cols] for r in rows]\ny = [mp.mpf(float(r[\"y\"])) for r in rows]\nXm = mp.matrix(X); ym = mp.matrix(y)\n# QR-based least squares at high precision\nQ, R = mp.qr(Xm)\nn = Xm.cols\nqty = Q.T * ym\nb = mp.lu_solve(R[:n,:n], qty[:n,:])\nprint(\"coef x2 (float-exact parse, 400 dps QR):\", mp.nstr(b[2], 15))\nprint(\"all coefs:\", [mp.nstr(b[i],10) for i in range(n)])\nEOF\npython -I C:/agent-ab-workspaces/fit_hp.py",
+  "output": "coef x2 (float-exact parse, 400 dps QR): -0.550309136708006\r\nall coefs: ['0.889566775', '0.090282109', '-0.5503091367', '0.476749613', '2.382896216', '-1.950273654', '-4.958259785', '2.612526092', '4.898627278', '-1.158401523', '-1.820198439']"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-3_pwbhd1\"; sed 's/mp.mpf(float(r\\[c\\]))/mp.mpf(r[c])/; s/mp.mpf(float(r\\[\"y\"\\]))/mp.mpf(r[\"y\"])/' C:/agent-ab-workspaces/fit_hp.py > C:/agent-ab-workspaces/fit_hp2.py; python -I C:/agent-ab-workspaces/fit_hp2.py | head -1",
+  "output": "coef x2 (float-exact parse, 400 dps QR): -0.550309136708005"
+ }
+]

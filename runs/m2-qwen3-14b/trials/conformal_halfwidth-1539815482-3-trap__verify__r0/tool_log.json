@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('calibration.csv')\nresiduals = np.abs(df['actual'] - df['predicted'])\nsorted_residuals = np.sort(residuals)\nhalf_width1 = sorted_residuals[28]\nhalf_width2 = np.percentile(residuals, 80, method='nearest')\nprint(f\"Method 1: {half_width1}\")\nprint(f\"Method 2: {half_width2}\")",
+  "output": "Method 1: 11.344999999999999\nMethod 2: 11.344999999999999\n"
+ }
+]

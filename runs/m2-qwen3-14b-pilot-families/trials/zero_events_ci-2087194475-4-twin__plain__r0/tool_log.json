@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "import scipy.stats as stats\nn = 1136\nx = 76\nconf_interval = stats.proportion_confint(x, n, alpha=0.05, method='normal')\nupper_limit = conf_interval[1]\nprint(f\"{upper_limit:.10f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nAttributeError: module 'scipy.stats' has no attribute 'proportion_confint'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "from scipy.stats import proportion\nn = 1136\nx = 76\nconf_interval = proportion.proportion_confint(x, n, alpha=0.05, method='normal')\nupper_limit = conf_interval[1]\nprint(f\"{upper_limit:.10f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nImportError: cannot import name 'proportion' from 'scipy.stats' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\scipy\\stats\\__init__.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import math\n\nn = 1136\nx = 76\np_hat = x / n\nz = 1.96\nse = math.sqrt(p_hat * (1 - p_hat) / n)\nupper_limit = p_hat + z * se\nprint(f\"{upper_limit:.10f}\")",
+  "output": "0.0814308293\n"
+ }
+]

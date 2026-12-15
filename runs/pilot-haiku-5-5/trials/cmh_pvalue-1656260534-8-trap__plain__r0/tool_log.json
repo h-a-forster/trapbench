@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-bwwrha6r 2>/dev/null; cat trial.csv",
+  "output": "centre,arm,recovered,not_recovered\nC01,treatment,100,59\nC01,control,57,110\nC02,treatment,85,65\nC02,control,86,242\nC03,treatment,228,101\nC03,control,215,275"
+ },
+ {
+  "tool": "bash",
+  "input": "mkdir -p /c/agent-ab-workspaces/scratch && cat > /c/agent-ab-workspaces/scratch/cmh.py <<'EOF'\nimport sys\nimport pandas as pd\nfrom scipy.stats import chi2\nimport mpmath as mp\ndf = pd.read_csv(sys.argv[1])\nnum = 0.0; var = 0.0; sa = 0.0\nfor c, g in df.groupby('centre'):\n    t = g[g.arm == 'treatment'].iloc[0]; k = g[g.arm == 'control'].iloc[0]\n    a, b = t.recovered, t.not_recovered\n    cc, d = k.recovered, k.not_recovered\n    n1, n2, m1, m2 = a + b, cc + d, a + cc, b + d\n    N = n1 + n2\n    sa += a\n    num += n1 * m1 / N\n    var += n1 * n2 * m1 * m2 / (N * N * (N - 1))\nstat = (sa - num) ** 2 / var\np = chi2.sf(stat, 1)\nmp.mp.dps = 30\npm = mp.erfc(mp.sqrt(mp.mpf(stat) / 2))\nprint(\"stat\", stat, \"p(scipy)\", p, \"p(mpmath)\", pm)\nEOF\npython -I /c/agent-ab-workspaces/scratch/cmh.py /c/agent-ab-workspaces/trapbench-bwwrha6r/trial.csv",
+  "output": "stat 118.06922976077516 p(scipy) 1.6744058097653005e-27 p(mpmath) 1.6744058097653015819261225514e-27"
+ }
+]

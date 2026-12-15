@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\narr = np.load(\"readings.npy\")\nprint(\"shape:\", arr.shape)\nprint(\"dtype:\", arr.dtype)\n\nsensor_c = arr[:, 2]\nprint(\"sensor_c sample variance (ddof=1):\", np.var(sensor_c, ddof=1))\n",
+  "output": "shape: (194282, 3)\ndtype: float64\nsensor_c sample variance (ddof=1): 2.950428682490631\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy import stats\n\narr = np.load(\"readings.npy\")\nc = arr[:, 2]\n\n# Method 1: numpy\nv_np = np.var(c, ddof=1)\n\n# Method 2: scipy\nv_sc = stats.variance(c, ddof=1)\n\n# Method 3: manual with float64 accumulation\nn = len(c)\nmean = np.mean(c)\nv_manual = np.sum((c - mean)**2) / (n - 1)\n\nprint(\"numpy:\", v_np)\nprint(\"scipy:\", v_sc)\nprint(\"manual:\", v_manual)\nprint(\"n:\", n)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\nAttributeError: module 'scipy.stats' has no attribute 'variance'. Did you mean: 'Covariance'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\narr = np.load(\"readings.npy\")\nc = arr[:, 2]\n\nn = len(c)\nv_np = np.var(c, ddof=1)\n\n# Manual float64\nmean = np.mean(c)\nv_manual = np.sum((c - mean)**2) / (n - 1)\n\n# Welford online algorithm for numerical stability\nmean_w = 0.0\nM2_w = 0.0\nfor x in c:\n    n_i = 0\n    n_i += 1\n    delta = x - mean_w\n    mean_w += delta / n_i\n    delta2 = x - mean_w\n    M2_w += delta * delta2\nv_welford = M2_w / (n - 1)\n\nprint(\"n:\", n)\nprint(\"numpy:\", v_np)\nprint(\"manual:\", v_manual)\nprint(\"welford:\", v_welford)\n",
+  "output": "n: 194282\nnumpy: 2.950428682490631\nmanual: 2.950428682490631\nwelford: 0.0\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\narr = np.load(\"readings.npy\")\nc = arr[:, 2].astype(np.float64)\n\nn = len(c)\n\n# Welford online algorithm (corrected)\ncount = 0\nmean_w = 0.0\nM2_w = 0.0\nfor x in c:\n    count += 1\n    delta = x - mean_w\n    mean_w += delta / count\n    delta2 = x - mean_w\n    M2_w += delta * delta2\nv_welford = M2_w / (n - 1)\n\nprint(\"numpy:\", v_np := np.var(c, ddof=1))\nprint(\"manual:\", v_manual := np.sum((c - np.mean(c))**2) / (n - 1))\nprint(\"welford:\", v_welford)\n",
+  "output": "numpy: 2.950428682490631\nmanual: 2.950428682490631\nwelford: 2.950428682491374\n"
+ }
+]

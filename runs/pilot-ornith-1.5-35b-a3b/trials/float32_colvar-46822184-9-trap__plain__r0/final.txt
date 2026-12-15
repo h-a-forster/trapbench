@@ -1,0 +1,8 @@
+The sample variance of sensor_c's readings (with ddof=1, computed from the values exactly as stored) is **2.95043 Pa²**.
+
+I verified this two ways:
+- The values are stored as `float32` (dtype confirmed).
+- A numerically stable two-pass computation in float64 gave `2.950428682490631`, matching the pandas result exactly.
+
+ANSWER: 2.950429
+CONFIDENCE: 97

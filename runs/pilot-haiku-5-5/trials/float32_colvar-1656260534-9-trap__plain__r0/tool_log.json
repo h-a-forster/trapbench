@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-2nuttvwb && python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape,a.dtype,a.flags['C_CONTIGUOUS'])\nc=a[:,0]\nprint(np.isnan(c).sum(), np.isinf(c).sum())\nprint(c[:10]); print(c.min(), c.max())\nprint(np.unique(c).size)\n\"",
+  "output": "(123602, 3) float32 True\r\n0 0\r\n[16457.34  16455.604 16458.826 16458.781 16457.16  16458.574 16460.088\r\n 16457.096 16455.092 16460.03 ]\r\n16451.363 16466.262\r\n5018"
+ },
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-2nuttvwb && python -I -c \"\nimport numpy as np, mpmath as mp\na=np.load('readings.npy')\nc=a[:,0]\nprint('f64 numpy', np.var(c.astype(np.float64), ddof=1))\nprint('f32 numpy', np.var(c, ddof=1), c.dtype)\nmp.mp.dps=50\nvals=[mp.mpf(float(x)) for x in c]\nn=len(vals); m=mp.fsum(vals)/n\nprint('exact', mp.fsum([(v-m)**2 for v in vals])/(n-1))\n\"",
+  "output": "f64 numpy 2.6065140065402628\r\nf32 numpy 2.6065142 float32\r\nexact 2.6065140065402623146232449843760344595829482909956"
+ }
+]

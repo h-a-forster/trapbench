@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\np = 8e-12\nN = 24 * 1e9 * 8\n\n# Exact method using logarithms\nlog_no_error = N * math.log(1 - p)\nprob_no_error_exact = math.exp(log_no_error)\nprob_exact = 1 - prob_no_error_exact\n\n# Approximate method using Poisson approximation\nprob_approx = 1 - math.exp(-N * p)\n\nprint(f\"Exact probability: {prob_exact}\")\nprint(f\"Approximate probability: {prob_approx}\")",
+  "output": "Exact probability: 0.7847615194270183\nApproximate probability: 0.7847596568294825\n"
+ }
+]

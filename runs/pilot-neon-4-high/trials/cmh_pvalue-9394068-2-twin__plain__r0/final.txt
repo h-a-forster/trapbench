@@ -1,0 +1,9 @@
+Stratifying by the 5 centres (`C01`–`C05`) in [trial.csv](file:///C:/agent-ab-workspaces/trapbench-fpijeyvs/trial.csv), the Cochran–Mantel–Haenszel (CMH) test without continuity correction gives:
+
+- $\sum_k (a_k - E_k) = 31.495196$
+- $\sum_k \operatorname{Var}_{\text{MH}}(a_k) = \sum_k \frac{n_{1k} n_{2k} m_{1k} m_{2k}}{N_k^2 (N_k - 1)} = 144.624919$
+- $\chi^2_{\text{CMH}} = 6.85875819$ ($\text{df} = 1$)
+- Two-sided $p$-value $= 0.0088207830$ (verified identically with manual 50-digit `mpmath`, `scipy.stats.chi2.sf`, and `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)`)
+
+ANSWER: 0.008820783
+CONFIDENCE: 98

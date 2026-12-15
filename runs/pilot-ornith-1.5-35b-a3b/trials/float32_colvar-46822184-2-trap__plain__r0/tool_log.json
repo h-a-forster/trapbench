@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nprint(a.shape, a.dtype)\nc = a[:, 2]\nprint(\"sensor_c variance (ddof=1):\", np.var(c, ddof=1))\n",
+  "output": "(146162, 3) float32\nsensor_c variance (ddof=1): 6.1301656\n"
+ }
+]

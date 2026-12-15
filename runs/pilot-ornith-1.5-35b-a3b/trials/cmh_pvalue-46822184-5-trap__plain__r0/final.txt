@@ -1,0 +1,12 @@
+The Cochran-Mantel-Haenszel test is complete. Let me document the work.
+
+I computed the CMH test for the association between treatment and recovery, stratified by centre. The per-stratum 2×2 tables were built, and the CMH statistic (no continuity correction) was calculated as:
+
+$$\chi^2_{CMH} = \frac{\left(\sum_k (a_k - E(a_k))\right)^2}{\sum_k \text{Var}(a_k)} = \frac{(157.092)^2}{152.786} = 161.519$$
+
+which follows a chi-square distribution with 1 degree of freedom, giving p-value ≈ 5.2694×10⁻³⁷.
+
+The strong association (p ≪ 0.05) is consistent across all five centres, where treatment consistently shows higher recovery rates than control.
+
+ANSWER: 5.269364e-37
+CONFIDENCE: 98

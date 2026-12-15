@@ -1,0 +1,4 @@
+The sample variance of sensor_c readings is calculated by loading the data, extracting the third column, and applying the variance function with ddof=1. The result is 14.024938583374 Pa².
+
+ANSWER: 14.024938583374
+CONFIDENCE: 95

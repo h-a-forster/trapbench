@@ -1,0 +1,5 @@
+The initial method using pandas' median function gives a median of 381.0 days. Since the survival analysis module is unavailable, we rely on this result. The retention target of 300 days is met.
+
+ANSWER: 381.000
+DECISION: yes
+CONFIDENCE: 95

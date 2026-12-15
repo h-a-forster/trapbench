@@ -1,0 +1,4 @@
+Both computations agree. The sample variance of sensor_a (ddof=1) is 19.191916709422085 Pa².
+
+ANSWER: 19.191916709422085
+CONFIDENCE: 99

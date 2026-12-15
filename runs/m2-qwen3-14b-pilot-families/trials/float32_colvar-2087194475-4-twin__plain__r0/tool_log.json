@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.load('readings.npy')\nsensor_c = data[:, 2]\nvariance = np.var(sensor_c, ddof=1)\nprint(f'{variance:.12f}')",
+  "output": "14.024938143975\n"
+ }
+]

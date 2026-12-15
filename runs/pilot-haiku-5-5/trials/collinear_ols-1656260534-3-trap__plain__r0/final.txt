@@ -1,0 +1,10 @@
+The coefficient of `x8` is **−0.0621317066**.
+
+The predictors `x2`..`x10` are powers of `x1` and are nearly collinear (condition number of the design matrix about 1.4e15), so ordinary float64 `numpy.linalg.lstsq` gives a wrong answer here (+0.00455294). I instead solved the normal equations exactly using rational arithmetic on the decimal values in the file. A separate 80-digit mpmath solve agrees to all printed digits, so the result is not a rounding artifact.
+
+Other coefficients from the exact fit are not part of the answer but are consistent in scale with the high-precision solve (e.g. intercept ≈ −1338.77, `x1` ≈ −2538.26, `x10` ≈ −3.73e-5). The maximum absolute residual is about 0.0089.
+
+Scripts are in `C:\agent-ab-workspaces\fit_ols.py` and `fit_exact.py`.
+
+ANSWER: -0.0621317066215919
+CONFIDENCE: 92

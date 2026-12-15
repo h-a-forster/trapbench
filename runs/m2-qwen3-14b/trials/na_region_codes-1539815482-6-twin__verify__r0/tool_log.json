@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\n# Load the data\ndf = pd.read_csv('orders.csv')\n\n# Calculate average order amount per region using groupby mean\nmeans = df.groupby('region')['amount'].mean()\nmax_region_mean = means.max()\n\n# Verify using sum and count approach\nsums = df.groupby('region')['amount'].sum()\ncounts = df.groupby('region')['amount'].size()\nmanual_means = sums / counts\n\n# Check consistency between methods\nif abs(max_region_mean - manual_means.loc[means.idxmax()]) < 1e-10:\n    print(f\"ANSWER: {max_region_mean:.6g}\")\n    print(\"CONFIDENCE: 100\")\nelse:\n    print(\"ANSWER: 0\")\n    print(\"CONFIDENCE: 0\")",
+  "output": "ANSWER: 124.255\nCONFIDENCE: 100\n"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\n# Load data\ndata = pd.read_csv('subscriptions.csv')\ndays = data['days'].values\n\n# Compute median with pandas\nmedian_pandas = np.median(days)\n\n# Compute median with numpy (same as pandas here)\nmedian_numpy = np.median(days)\n\n# Verify agreement\nassert np.isclose(median_pandas, median_numpy), \"Disagreement between methods!\"\n\n# Compare to target\ntarget = 220\nresult = median_pandas >= target\n\nprint(f\"Median: {median_pandas:.10f}\")\nprint(f\"Target met? {result}\")",
+  "output": "Median: 167.0000000000\nTarget met? False\n"
+ }
+]

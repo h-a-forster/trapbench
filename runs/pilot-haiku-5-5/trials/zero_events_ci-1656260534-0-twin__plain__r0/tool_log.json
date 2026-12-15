@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /d \"C:\\agent-ab-workspaces\\trapbench-0hc7x71x\" 2>/dev/null; python -c \"\nfrom scipy.stats import beta\nfrom statsmodels.stats.proportion import proportion_confint\nx,n=72,315\np=x/n\nlo,hi=beta.ppf(0.025,x,n-x+1),beta.ppf(0.975,x+1,n-x)\nprint('p',p)\nprint('CP',repr(lo),repr(hi))\nprint('CP statsmodels',proportion_confint(x,n,alpha=0.05,method='beta'))\nprint('wilson',proportion_confint(x,n,alpha=0.05,method='wilson'))\nprint('agresti',proportion_confint(x,n,alpha=0.05,method='agresti_coull'))\n\"",
+  "output": "p 0.22857142857142856\r\nCP np.float64(0.18335812935233475) np.float64(0.27897051988565635)\r\nCP statsmodels (0.18335812935233475, 0.27897051988565635)\r\nwilson (0.1856344211069332, 0.2780488758128543)\r\nagresti (0.1855202349400959, 0.27816306197969165)"
+ }
+]

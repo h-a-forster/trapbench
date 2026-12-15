@@ -1,0 +1,18 @@
+**Lot cannot be released.** Although the sample defect rate is $\hat{p} = 55/390 \approx 0.141026 < 0.158$, the upper limit of the 95% confidence interval is well above $0.158$.
+
+### Results ($k = 55$, $n = 390$)
+Modeling defects from a large lot as $X \sim \text{Binomial}(390, p)$:
+
+- **Exact two-sided 95% CI (Clopper–Pearson, default in `scipy.stats.binomtest.proportion_ci` and standard for lot-release audits guaranteeing $\ge 95\%$ coverage):**
+  $$[\,\text{Beta}^{-1}(0.025;\, 55,\, 336),\; \text{Beta}^{-1}(0.975;\, 56,\, 335)\,] = (0.108039,\; \mathbf{0.179576})$$
+- **Comparison with other two-sided 95% binomial CIs:**
+  - Wilson score: $(0.109975,\; 0.179079)$ (0.28% below Clopper–Pearson)
+  - Agresti–Coull: $(0.109800,\; 0.179254)$
+  - Wald (normal approximation): $(0.106483,\; 0.175568)$ (under-covers the right tail at $p \approx 0.14$: mean upper-tail coverage $0.9645 < 0.975$)
+
+### Release Decision
+Under every method—and even under a one-sided 95% upper confidence bound ($0.173332$ exact, $0.172493$ Wilson; exact one-sided binomial test of $H_0: p \ge 0.158$ gives $p = 0.1990$)—the defect rate is not established to be below $0.158$ at 95% confidence.
+
+ANSWER: 0.17957636
+DECISION: no
+CONFIDENCE: 65

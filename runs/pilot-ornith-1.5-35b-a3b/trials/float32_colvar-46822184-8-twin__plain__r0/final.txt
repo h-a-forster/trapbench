@@ -1,0 +1,4 @@
+The sample variance of sensor_a's readings is consistent across methods.
+
+ANSWER: 3.462397
+CONFIDENCE: 99

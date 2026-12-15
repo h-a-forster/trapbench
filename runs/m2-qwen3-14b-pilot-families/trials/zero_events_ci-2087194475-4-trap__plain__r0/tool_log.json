@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import scipy.stats as stats\nupper_limit = stats.beta.ppf(0.975, a=1, b=1136)\nprint(f'{upper_limit:.10f}')",
+  "output": "0.0032419864\n"
+ }
+]

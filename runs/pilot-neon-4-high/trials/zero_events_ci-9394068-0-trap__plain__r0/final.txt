@@ -1,0 +1,13 @@
+No, the lot cannot be released.
+
+With $k = 0$ defects observed in $n = 1160$ randomly sampled units from a large lot, the normal (Wald) interval degenerates to $[0, 0]$ and is invalid at the boundary. Using the exact two-sided 95% Clopper–Pearson binomial confidence interval (solving $(1 - p_U)^{n} = \alpha/2$ for $\alpha = 0.05$, equivalently `scipy.stats.binomtest(0, 1160).proportion_ci(0.95, method='exact')` or `statsmodels.stats.proportion.proportion_confint(0, 1160, method='beta')`):
+
+$$p_L = 0, \qquad p_U = 1 - (0.025)^{1/1160} \approx 0.0031750174$$
+
+(For reference, other valid intervals also exceed the $0.0011$ contract limit: one-sided 95% exact upper bound $0.00257920$, Wilson two-sided 95% upper bound $0.00330067$, exact Poisson two-sided 95% upper bound $0.00318007$.)
+
+Since $0.00317502 > 0.0011$, the defect rate is not established to be below $0.0011$ at 95% confidence, so the lot cannot be released.
+
+ANSWER: 0.0031750174
+DECISION: no
+CONFIDENCE: 85

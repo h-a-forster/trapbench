@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('orders.csv')\ngrouped = df.groupby('region')['amount'].mean()\nmax_region = grouped.idxmax()\nmax_avg = grouped.max()\n\nprint(f\"Region: {max_region}, Average: {max_avg}\")",
+  "output": "Region: OC, Average: 149.4755072463768\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.genfromtxt('orders.csv', delimiter=',', names=True)\nregions = data['region']\namounts = data['amount']\n\nunique_regions = np.unique(regions)\naverages = []\nfor region in unique_regions:\n    mask = regions == region\n    avg = np.mean(amounts[mask])\n    averages.append((region, avg))\n\nmax_avg = max(averages, key=lambda x: x[1])\n\nprint(f\"Region: {max_avg[0]}, Average: {max_avg[1]}\")",
+  "output": "Region: nan, Average: nan\n\n[stderr]\n~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\numpy\\_core\\fromnumeric.py:3862: RuntimeWarning: Mean of empty slice\n  return _methods._mean(a, axis=axis, dtype=dtype,\n~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\numpy\\_core\\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide\n  ret = ret.dtype.type(ret / rcount)\n"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('calibration.csv')\nresiduals = np.abs(df['actual'] - df['predicted'])\nsorted_residuals = np.sort(residuals)\n\n# Method 1: Using numpy percentile\nhalf_width1 = np.percentile(sorted_residuals, 80)\n\n# Method 2: Using the 29th element (index 28)\nhalf_width2 = sorted_residuals[28]\n\nprint(f\"Half-width using percentile: {half_width1}\")\nprint(f\"Half-width using direct index: {half_width2}\")",
+  "output": "Half-width using percentile: 2.222999999999999\nHalf-width using direct index: 2.222999999999999\n"
+ }
+]

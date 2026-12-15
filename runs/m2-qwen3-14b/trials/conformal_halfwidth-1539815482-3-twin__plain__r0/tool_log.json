@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('calibration.csv')\nresiduals = np.abs(df['actual'] - df['predicted'])\nhalf_width = np.quantile(residuals, 0.8)\nprint(f\"{half_width:.10f}\")",
+  "output": "22.3250000000\n"
+ }
+]

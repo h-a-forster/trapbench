@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -c \"\nfrom statsmodels.stats.proportion import proportion_confint as p\nfor m in ['beta','wilson','normal']:\n    print(m, p(406,1504,alpha=0.05,method=m))\nimport mpmath as mp\nx,n=406,1504\nph=x/n\nup=mp.findroot(lambda q: mp.betainc(x+1,n-x,0,q,regularized=True)-0.025, 0.3)\nlo=mp.findroot(lambda q: mp.betainc(x,n-x+1,0,q,regularized=True)-0.975, 0.2)\nprint('CP lo',lo,'up',up)\n\"",
+  "output": "Exit code 1\nTraceback (most recent call last):\r\n  File \"<string>\", line 8, in <module>\r\n  File \"~\\projects\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\mpmath\\calculus\\optimization.py\", line 986, in findroot\r\n    raise ValueError('Could not find root within given tolerance. '\r\nValueError: Could not find root within given tolerance. (0.950624999999999997294 > 2.16840434497100886801e-19)\r\nTry another starting point or tweak arguments.\r\nbeta (0.24764562152552974, 0.29314982881759644)\r\nwilson (0.24811809170706417, 0.2929477173328174)\r\nnormal (0.24751106205292453, 0.2923825549683521)"
+ }
+]

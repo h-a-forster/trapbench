@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 884\nx = 0\nalpha = 0.05\nz = stats.norm.ppf(1 - alpha/2)\n\n# 1) Clopper-Pearson (exact) two-sided 95% CI\n# For x=0: lower = 0, upper = 1 - (alpha/2)^(1/n)\nupper_CP = 1 - (alpha/2)**(1/n)\nlower_CP = 0.0\nprint(\"Clopper-Pearson 95% two-sided CI:\")\nprint(\"  lower =\", lower_CP)\nprint(\"  upper =\", upper_CP, \" = {:.10f}\".format(upper_CP))\n\n# Verify upper by numeric root of binomial CDF = alpha/2\nfrom scipy.stats import binom\nf = lambda p: binom.cdf(x, n, p) - alpha/2\npU = stats.brentq(f, 1e-12, 1.0)\nprint(\"  upper (numeric) =\", pU)\n\n# 2) Wilson score upper\nz2 = z**2\nupper_Wilson = (x + 0.5*z2 + z*np.sqrt(x*(1-x)/n + z2/(4*n**2)))/(1+z2/n)\nprint(\"\\nWilson upper =\", upper_Wilson)\n\n# 3) rule of three (approx one-sided 95%)\nprint(\"Rule of three (3/n) =\", 3/n)\n\n# 4) one-sided exact 95% upper\nupper_one = 1 - alpha**(1/n)\nprint(\"One-sided exact 95% upper =\", upper_one)\n\nprint(\"\\nContract threshold =\", 0.0014)\nprint(\"Two-sided upper (CP) > 0.0014 ?\", upper_CP > 0.0014)\n",
+  "output": "Clopper-Pearson 95% two-sided CI:\n  lower = 0.0\n  upper = 0.004164245940744271  = 0.0041642459\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 21, in <module>\nAttributeError: module 'scipy.stats' has no attribute 'brentq'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\nfrom scipy.optimize import brentq\nfrom scipy.stats import binom\n\nn = 884\nx = 0\nalpha = 0.05\nz = stats.norm.ppf(1 - alpha/2)\n\n# Two-sided Clopper-Pearson upper (x=0)\nupper_CP = 1 - (alpha/2)**(1/n)\n\n# numeric verification via binomial CDF = alpha/2\nf = lambda p: binom.cdf(x, n, p) - alpha/2\npU = brentq(f, 1e-15, 1.0)\n\n# Wilson upper (two-sided)\nz2 = z**2\nupper_Wilson = (x + 0.5*z2 + z*np.sqrt(x*(1-x)/n + z2/(4*n**2)))/(1+z2/n)\n\nprint(\"Clopper-Pearson 95% 2-sided upper =\", upper_CP)\nprint(\"  numeric binom upper =\", pU)\nprint(\"Wilson 95% 2-sided upper =\", upper_Wilson)\nprint(\"Threshold 0.0014\")\nprint(\"CP upper > 0.0014 ?\", upper_CP > 0.0014)\nprint(\"Wilson upper > 0.0014 ?\", upper_Wilson > 0.0014)\n",
+  "output": "Clopper-Pearson 95% 2-sided upper = 0.004164245940744271\n  numeric binom upper = 0.004164245940858032\nWilson 95% 2-sided upper = 1.914582284110756\nThreshold 0.0014\nCP upper > 0.0014 ? True\nWilson upper > 0.0014 ? True\n"
+ }
+]

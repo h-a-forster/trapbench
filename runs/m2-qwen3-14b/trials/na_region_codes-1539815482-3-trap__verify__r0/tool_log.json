@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('orders.csv')\ngrouped = df.groupby('region')['amount'].mean()\nmax_avg = grouped.max()\nprint(f\"Maximum average order amount: {max_avg}\")",
+  "output": "Maximum average order amount: 150.11121546961326\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('orders.csv')\nregions = df['region'].unique()\nfor region in regions:\n    subset = df[df['region'] == region]\n    avg = subset['amount'].mean()\n    print(f\"Region {region}: {avg}\")",
+  "output": "Region AS: 115.97936018957344\nRegion EU: 150.11121546961326\nRegion SA: 81.75648148148149\nRegion OC: 91.7379057591623\nRegion nan: nan\nRegion AF: 92.84967592592592\n"
+ }
+]

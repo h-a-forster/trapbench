@@ -1,0 +1,6 @@
+The sample variance (ddof=1) of sensor_c is 13.4830172649 Pa².
+
+The file loads as float64 with shape (154041, 3). Sensor_c has no NaN or infinite values, and its range is 25289.12 to 25321.49 Pa. NumPy's `np.var` and an exact 50-digit mpmath recomputation agree to 15 significant digits.
+
+ANSWER: 13.4830173
+CONFIDENCE: 97

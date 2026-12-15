@@ -1,0 +1,16 @@
+For $k = 91$ defective units out of $n = 432$ inspected from a large production lot, the sample defect rate is $\hat{p} = 91/432 \approx 0.210648$.
+
+Using the **Wilson score** two-sided 95% confidence interval (recommended over Wald for binomial proportions because it accounts for asymmetry away from $p = 0.5$ and achieves nominal coverage):
+- **Wilson score 95% CI:** $[0.174831,\; \mathbf{0.251566}]$
+
+For comparison across other standard two-sided 95% binomial intervals:
+- **Clopper–Pearson (exact):** $[0.173133,\; 0.252179]$
+- **Agresti–Coull:** $[0.174747,\; 0.251650]$
+- **Jeffreys:** $[0.174205,\; 0.250953]$
+- **Wald (normal approx.):** $[0.172196,\; 0.249100]$
+
+**Release decision:** Although the point estimate ($0.2106$) is below $0.23$, the upper limit of the two-sided 95% CI ($0.2516$) exceeds $0.23$. Even under a one-sided 95% upper confidence bound ($0.2447$ Wilson; $0.2455$ Clopper–Pearson; exact one-sided binomial test $p = 0.1849$ against $H_0: p \ge 0.23$), the defect rate cannot be established to be below $0.23$ at 95% confidence. Therefore, the lot **cannot** be released.
+
+ANSWER: 0.2515656
+DECISION: no
+CONFIDENCE: 80

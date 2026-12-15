@@ -1,0 +1,11 @@
+Stratifying [trial.csv](file:///C:/agent-ab-workspaces/trapbench-caxm1bld/trial.csv) across the 6 centres (`C01`–`C06`, $N = 4{,}409$ total patients), the Cochran–Mantel–Haenszel (CMH) test without continuity correction gives:
+
+- $\sum_k (a_k - E_k) = 51.686196$
+- $\sum_k V_k = \sum_k \frac{n_{1k} n_{2k} m_{1k} m_{2k}}{N_k^2 (N_k - 1)} = 241.431519$
+- $Q_{\text{CMH}} = \frac{(\sum_k (a_k - E_k))^2}{\sum_k V_k} = 11.065096$ ($\text{df} = 1$)
+- Two-sided $p = P(\chi^2_1 \ge Q_{\text{CMH}}) = 0.000879680421$ (pooled Mantel–Haenszel OR $= 1.239$, test of equal odds ratios across centres $p = 0.601$)
+
+Verified identically via `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)` and 50-digit arithmetic in `mpmath`.
+
+ANSWER: 0.000879680421
+CONFIDENCE: 98

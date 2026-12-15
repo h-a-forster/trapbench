@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate the probability\nprob = 1 - math.exp(-0.408)\nprint(f'{prob:.10f}')",
+  "output": "0.3350211212\n"
+ }
+]

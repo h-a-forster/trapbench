@@ -1,0 +1,4 @@
+The file contains float32 values. Computing the sample variance (ddof=1) of sensor_a's column, promoted to float64 for numerical accuracy, gives approximately 3.14852 Pa².
+
+ANSWER: 3.148524
+CONFIDENCE: 98

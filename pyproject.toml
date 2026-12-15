@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trapbench"
+version = "0.1.0"
+description = "Does an AI analyst report the wrong number when the default library call is silently wrong? Tasks scored against exact or certified references."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mpmath==1.4.1",
+    "numpy==2.5.4",
+    "agent-ab @ git+https://github.com/h-a-forster/agent-ab@0b8788f5d639e67938a828c9395fd9d07491c930",
+]
+
+[project.optional-dependencies]
+inspect = ["inspect-ai"]
+
+[project.scripts]
+trapbench = "trapbench.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "inspect-ai"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trapbench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]

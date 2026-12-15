@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.formula.api as smf\n\ndata = pd.read_csv('calibration.csv')\nmodel = smf.ols('y ~ x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 + x10', data=data).fit()\nprint(f\"{model.params['x6']:.12f}\")",
+  "output": "-0.015400069439\n\n[stderr]\n<stdin>:5: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.\n"
+ }
+]

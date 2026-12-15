@@ -1,0 +1,9 @@
+From [trial.csv](file:///C:/agent-ab-workspaces/trapbench-8h3zj6va/trial.csv) (6 centres, $N = 3811$ total patients), the Cochran–Mantel–Haenszel test without continuity correction gives:
+
+- $\sum_k (a_k - E[a_k]) = 56.989077$
+- $\sum_k \operatorname{Var}(a_k) = 197.895345$
+- $\chi^2_{\text{CMH}} = 16.411477$ ($\text{df} = 1$)
+- Two-sided $p$-value $= 5.09756402 \times 10^{-5}$ (verified both by exact rational/`mpmath` calculation and `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)`).
+
+ANSWER: 5.09756402e-05
+CONFIDENCE: 99

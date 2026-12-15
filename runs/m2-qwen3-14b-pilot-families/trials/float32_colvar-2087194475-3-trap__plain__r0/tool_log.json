@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\n# Load the data from the file\nreadings = np.load('readings.npy')\n\n# Extract sensor_b column (second column, index 1)\nsensor_b = readings[:, 1]\n\n# Compute sample variance with ddof=1\nvariance = np.var(sensor_b, ddof=1)\n\n# Print with sufficient precision\nprint(f'{variance:.10f}')",
+  "output": "3.8624560833\n"
+ }
+]

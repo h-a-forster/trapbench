@@ -1,0 +1,7 @@
+The sample variance (`ddof=1`) of `sensor_c` (column index `2`) in [readings.npy](file:///C:/agent-ab-workspaces/trapbench-xlydpym2/readings.npy) (`shape=(164447, 3)`, `dtype=<f8`, all values finite with no NaNs/Infs or outliers) is:
+
+- **Exact rational / 50-digit `mpmath`:** `5.4641423341701463193942517832... Pa^2`
+- **`numpy.var(a[:, 2], ddof=1)`:** `5.4641423341701456 Pa^2`
+
+ANSWER: 5.464142334170146
+CONFIDENCE: 99

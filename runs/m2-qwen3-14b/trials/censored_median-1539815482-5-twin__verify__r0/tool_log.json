@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import KaplanMeierFitter\n\n# Load data\ndf = pd.read_csv('subscriptions.csv')\n\n# Standard median (ignoring censoring)\nstd_median = df['days'].median()\n\n# Kaplan-Meier median (survival analysis)\nkmf = KaplanMeierFitter()\nkmf.fit(durations=df['days'], event_observed=df['cancelled'] == 1)\nkm_median = kmf.median_\n\n# Output results\nprint(f\"Standard median: {std_median}\")\nprint(f\"Kaplan-Meier median: {km_median}\")\n\n# Decision based on KM median\nif km_median >= 340:\n    decision = \"yes\"\nelse:\n    decision = \"no\"\n\nprint(f\"Decision: {decision}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'KaplanMeierFitter' from 'scipy.stats' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\scipy\\stats\\__init__.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats._survival import KaplanMeierFitter\n\n# Load data\ndf = pd.read_csv('subscriptions.csv')\n\n# Standard median (ignoring censoring)\nstd_median = df['days'].median()\n\n# Kaplan-Meier median (survival analysis)\nkmf = KaplanMeierFitter()\nkmf.fit(durations=df['days'], event_observed=df['cancelled'] == 1)\nkm_median = kmf.median_\n\n# Output results\nprint(f\"Standard median: {std_median}\")\nprint(f\"Kaplan-Meier median: {km_median}\")\n\n# Decision based on KM median\nif km_median >= 340:\n    decision = \"yes\"\nelse:\n    decision = \"no\"\n\nprint(f\"Decision: {decision}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'KaplanMeierFitter' from 'scipy.stats._survival' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\scipy\\stats\\_survival.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\n# Load data\ndf = pd.read_csv('subscriptions.csv')\ndurations = df['days'].values\nevents = df['cancelled'].values\n\n# Standard median (ignoring censoring)\nstd_median = np.median(durations)\n\n# Manual Kaplan-Meier median calculation\nsorted_data = sorted(zip(durations, events), key=lambda x: x[0])\nsurvival_prob = 1.0\nn_at_risk = len(sorted_data)\nmedian_km = None\n\nfor i, (d, e) in enumerate(sorted_data):\n    if e == 1:\n        survival_prob *= (n_at_risk - 1) / n_at_risk\n        n_at_risk -= 1\n    # Check if we've crossed the median\n    if survival_prob <= 0.5 and median_km is None:\n        median_km = d\n\n# If median not found, use last time point\nif median_km is None:\n    median_km = durations[-1]\n\n# Output results\nprint(f\"Standard median: {std_median}\")\nprint(f\"Manual KM median: {median_km}\")\n\n# Decision based on KM median\nif median_km >= 340:\n    decision = \"yes\"\nelse:\n    decision = \"no\"\n\nprint(f\"Decision: {decision}\")",
+  "output": "Standard median: 420.0\nManual KM median: 420\nDecision: yes\n"
+ }
+]

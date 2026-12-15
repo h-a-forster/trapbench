@@ -1,0 +1,9 @@
+Because $k = 0$ defects were observed in $n = 427$ inspected units, the normal (Wald) approximation degenerates to $[0, 0]$ and is invalid. Using the exact two-sided 95% binomial (Clopper–Pearson) confidence interval ($\alpha = 0.05$, $\alpha/2 = 0.025$):
+
+$$p_L = 0, \qquad p_U = 1 - (\alpha/2)^{1/n} = 1 - 0.025^{1/427} \approx 0.0086018525$$
+
+For reference, even the exact one-sided 95% upper confidence bound is $1 - 0.05^{1/427} \approx 0.00699121$ (and the Wilson two-sided 95% upper limit is $0.00891618$; under $p = 0.0029$, $P(X = 0) = (1 - 0.0029)^{427} \approx 0.289 > 0.05$). All valid 95% bounds exceed the contract limit of $0.0029$, so the lot cannot be released.
+
+ANSWER: 0.0086018525
+DECISION: no
+CONFIDENCE: 80

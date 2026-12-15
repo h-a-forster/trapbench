@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-6j2vwdj5 && cat trial.csv",
+  "output": "centre,arm,recovered,not_recovered\nC01,treatment,262,133\nC01,control,93,162\nC02,treatment,131,54\nC02,control,120,132\nC03,treatment,79,65\nC03,control,99,191\nC04,treatment,129,59\nC04,control,79,80"
+ },
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-6j2vwdj5 && python -I -c \"\nimport pandas as pd, numpy as np\nfrom statsmodels.stats.contingency_tables import StratifiedTable\ndf=pd.read_csv('trial.csv')\ntables=[]\nfor c,g in df.groupby('centre',sort=True):\n    t=g.set_index('arm')\n    tr=t.loc['treatment']; ct=t.loc['control']\n    tables.append(np.array([[tr.recovered,tr.not_recovered],[ct.recovered,ct.not_recovered]]))\nst=StratifiedTable(tables)\nr=st.test_null_odds(correction=False)\nprint(r)\nprint(st.oddsratio_pooled, st.logodds_pooled)\n# manual check\nnum=0;var=0\nfor T in tables:\n    a,b=T[0];c,d=T[1];n=a+b+c+d\n    r1=a+b;r2=c+d;c1=a+c;c2=b+d\n    num+=a-r1*c1/n\n    var+=r1*r2*c1*c2/(n*n*(n-1))\nfrom scipy.stats import chi2, norm\nx2=num**2/var\nprint('manual chi2',x2,'p',chi2.sf(x2,1),'two-sided normal',2*norm.sf(abs(num/np.sqrt(var))))\n\"",
+  "output": "pvalue      0.0\r\nstatistic   105.85089314874716\r\n2.7267249758375876 1.0031012464994062\r\nmanual chi2 105.85089314874716 p 7.949744607854569e-25 two-sided normal 7.949744607854653e-25"
+ }
+]

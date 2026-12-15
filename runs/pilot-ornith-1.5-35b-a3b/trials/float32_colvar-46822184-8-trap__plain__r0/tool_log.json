@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.load(\"readings.npy\")\nprint(\"shape:\", data.shape)\nprint(\"dtype:\", data.dtype)\n\nsensor_a = data[:, 0]\nvar_a = sensor_a.var(ddof=1)\nprint(\"sample variance sensor_a (ddof=1):\", var_a)\nprint(\"repr:\", repr(var_a))\n",
+  "output": "shape: (128088, 3)\ndtype: float32\nsample variance sensor_a (ddof=1): 3.462397\nrepr: np.float32(3.462397)\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.load(\"readings.npy\")\nsensor_a = data[:, 0]  # float32 as stored\n\n# As stored (float32 arithmetic)\nvar_as_stored = sensor_a.var(ddof=1)\n\n# Compute in float64 from the exact stored values (cast)\nsensor_a64 = sensor_a.astype(np.float64)\nvar64 = sensor_a64.var(ddof=1)\n\nprint(\"var (float32 in-place):\", repr(var_as_stored))\nprint(\"var (cast to float64): \", repr(var64))\nprint(\"n =\", len(sensor_a))\nprint(\"mean float32:\", sensor_a.mean())\nprint(\"min/max:\", sensor_a.min(), sensor_a.max())\n",
+  "output": "var (float32 in-place): np.float32(3.462397)\nvar (cast to float64):  np.float64(3.4623970749499087)\nn = 128088\nmean float32: 47802.133\nmin/max: 47794.336 47810.094\n"
+ }
+]

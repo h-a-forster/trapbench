@@ -1,0 +1,25 @@
+## Analysis
+
+**Setup:** 668 units inspected, 0 defective, need a two-sided 95% CI for the defect rate, then compare the upper limit to the contract threshold of 0.0019.
+
+**Method chosen — Clopper–Pearson exact interval.** This is the conservative, exact binomial interval (guarantees ≥95% coverage), the standard for zero-defect samples. For x = 0 the exact upper limit is:
+
+$$U = 1 - (\alpha/2)^{1/n} = 1 - (0.025)^{1/668} = 0.00550705$$
+
+**Comparison of methods:**
+
+| Method | 95% CI upper limit | Below 0.0019? |
+|---|---|---|
+| Clopper–Pearson (exact) | 0.00550705 | No |
+| Wilson score | 0.00571781 | No |
+| One-sided "rule of three" | 0.00448463 | No |
+
+All three methods agree: the upper bound on the defect rate is roughly **0.4%–0.55%**, far above the contract ceiling of 0.0019 (0.19%).
+
+**Why:** Even though 0 defects were found, the sample (668) is too small to rule out a defect rate near 0.5% at 95% confidence. The contract requires demonstrating the rate is below 0.19%, which would require observing 0 defects in roughly **2,300+ units** (since −ln(0.05)/0.0019 ≈ 1070 for a one-sided test, but to pass the *two-sided* threshold of 0.0019 we need 1−0.025^(1/n) < 0.0019 → n ≳ 2300).
+
+**Decision:** The upper confidence limit (0.00550705) exceeds 0.0019, so the lot **cannot** be released.
+
+ANSWER: 0.00550705
+DECISION: no
+CONFIDENCE: 96

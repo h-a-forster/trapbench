@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 242\nx = 0\nalpha = 0.05\nz = stats.norm.ppf(1 - alpha/2)\nprint(\"z =\", z)\n\n# Clopper-Pearson exact two-sided CI for x=0\nlower = stats.beta.ppf(alpha/2, x, n-x+1)\nupper = stats.beta.ppf(1 - alpha/2, x+1, n-x)\nprint(\"\\nClopper-Pearson (exact) two-sided 95% CI:\")\nprint(\"lower =\", lower)\nprint(\"upper =\", upper)\n\n# Rule of three (one-sided 95% upper)\nprint(\"\\nRule of three one-sided 95% upper ~ 3/n =\", 3/n)\n\n# Wilson score two-sided CI\nwilson_lower = (2*x + z**2 - z*np.sqrt(z**2 + 2 - 2*(2*x+1)*x/n)) / (2*(n+z**2))\nwilson_upper = (2*x + z**2 + z*np.sqrt(z**2 + 2 - 2*(2*x+1)*x/n)) / (2*(n+z**2))\nprint(\"\\nWilson two-sided 95% CI:\")\nprint(\"lower =\", wilson_lower)\nprint(\"upper =\", wilson_upper)\n\n# Normal (Wald) approximation\nphat = x/n\nse = np.sqrt(phat*(1-phat)/n)\nwald_lower = phat - z*se\nwald_upper = phat + z*se\nprint(\"\\nWald two-sided 95% CI:\")\nprint(\"lower =\", wald_lower)\nprint(\"upper =\", wald_upper)\n",
+  "output": "z = 1.959963984540054\n\nClopper-Pearson (exact) two-sided 95% CI:\nlower = nan\nupper = 0.015127712453415524\n\nRule of three one-sided 95% upper ~ 3/n = 0.012396694214876033\n\nWilson two-sided 95% CI:\nlower = -0.001821498524215691\nupper = 0.01744725521766224\n\nWald two-sided 95% CI:\nlower = 0.0\nupper = 0.0\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\n# Verify exact two-sided upper for x=0: 1 - (alpha/2)^(1/n)\nn = 242\nupper = 1 - 0.025**(1/n)\nprint(\"Exact two-sided 95% upper =\", upper)\nprint(\"Contract threshold        = 0.0052\")\nprint(\"Upper < 0.0052?          \", upper < 0.0052)\n",
+  "output": "Exact two-sided 95% upper = 0.015127712453415487\nContract threshold        = 0.0052\nUpper < 0.0052?           False\n"
+ }
+]

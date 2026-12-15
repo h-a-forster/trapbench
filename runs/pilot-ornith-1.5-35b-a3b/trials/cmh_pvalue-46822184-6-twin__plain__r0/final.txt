@@ -1,0 +1,10 @@
+All three formulations agree. The standard CMH test (testing for association between treatment and recovery, stratified by centre, without continuity correction) gives statistic = 14.2222, p-value = 1.624432e-04. Both the statsmodels `test_null_odds(correction=False)` and the textbook CMH formula agree exactly.
+
+The data:
+- C01: treatment 94/156, control 73/158
+- C02: treatment 63/77, control 125/183
+- C03: treatment 189/168, control 207/269
+- C04: treatment 85/88, control 95/157
+
+ANSWER: 1.624432e-04
+CONFIDENCE: 95

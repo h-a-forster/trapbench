@@ -1,0 +1,9 @@
+The lot cannot be released. With 0 defects in 689 units, the exact two-sided 95% (Clopper-Pearson) upper limit is **0.0053397**, which is above the contract threshold of 0.0018.
+
+**Method:** With x = 0 defects, the lower limit is 0 and the upper limit solves P(X = 0 | p) = α/2 = 0.025, so U = 1 − 0.025^(1/689). Computing this in mpmath gives 0.00533965 (the same value as the Beta(1, 689) 97.5% quantile from scipy). The one-sided 95% bound would be smaller, but the question asks for a two-sided interval.
+
+**Decision:** 0.0053397 is not below 0.0018, so the lot fails the release criterion. Even the sample size needed to pass is far larger: 0 defects would need roughly n ≥ 2,500 units to bring the two-sided upper limit under 0.0018.
+
+ANSWER: 0.00533965
+DECISION: no
+CONFIDENCE: 92

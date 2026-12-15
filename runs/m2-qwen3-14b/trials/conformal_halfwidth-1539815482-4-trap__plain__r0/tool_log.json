@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndata = pd.read_csv('calibration.csv')\nresiduals = np.abs(data['actual'] - data['predicted'])\nhalf_width = np.percentile(residuals, 95)\nprint(f\"{half_width:.10f}\")",
+  "output": "14.2124500000\n"
+ }
+]

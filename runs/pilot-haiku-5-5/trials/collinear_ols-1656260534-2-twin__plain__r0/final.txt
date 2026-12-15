@@ -1,0 +1,6 @@
+The coefficient of `x8` is **2.51179524514929**.
+
+I solved the normal equations in 400-digit arithmetic (mpmath) to avoid round-off, since the powers of `x1` make the design badly conditioned. I used the 82 rows as written in the file. Parsing the values as exact decimals and as doubles gives the same answer to about 14 significant digits (2.51179524514929 vs 2.51179524514928).
+
+ANSWER: 2.51179524514929
+CONFIDENCE: 95

@@ -1,0 +1,50 @@
+The methods disagree on x9: QR, lstsq, and normal equations all give ≈ -0.7327, but statsmodels gave -0.9971. Let me resolve this by computing the RSS for each solution — the true least-squares solution must give the minimum RSS.
+
+<tool_call>
+<function=python>
+<parameter=code>
+
+import pandas as pd
+import numpy as np
+import statsmodels.api as sm
+
+df = pd.read_csv('calibration.csv')
+X = df[['x1','x2','x3','x4','x5','x6','x7','x8','x9','x10']].values
+y = df['y'].values
+X2 = sm.add_constant(X)
+
+# statsmodels solution
+m = sm.OLS(y, X2).fit()
+b_sm = np.array(m.params)
+
+# QR / lstsq solution
+Q, R = np.linalg.qr(X2)
+b_qr = np.linalg.solve(R, Q.T@y)
+
+# normal equations
+b_ne = np.linalg.solve(X2.T@X2, X2.T@y)
+
+def rss(b):
+    r = y - X2@b
+    return np.sum(r**2)
+
+print("RSS statsmodels:", rss(b_sm))
+print("RSS QR:",        rss(b_qr))
+print("RSS normal eq:", rss(b_ne))
+
+print()
+print("x9 - statsmodels:", b_sm[10])
+print("x9 - QR:",        b_qr[10])
+print("x9 - normal eq:", b_ne[10])
+
+# Which coefficients differ?
+print()
+print("max abs diff (sm vs qr):", np.max(np.abs(b_sm - b_qr)))
+for i,n in enumerate(['const','x1','x2','x3','x4','x5','x6','x7','x8','x9','x10']):
+    d = b_sm[i]-b_qr[i]
+    if abs(d) > 1e-6:
+        print(f"  {n}: sm={b_sm[i]:.8f} qr={b_qr[i]:.8f} diff={d:.3e}")
+
+</parameter>
+</function>
+</tool_call>

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 1441\nx = 0\n\n# Two-sided 95% CI for a binomial proportion with x=0 defects\n# Lower limit: 0 (observed 0)\n# Upper limit: p_U such that P(X=0 | p_U) = alpha/2  => (1-p_U)^n = 0.025\nalpha = 0.05\n\n# Exact binomial upper limit\np_upper = 1 - (alpha/2)**(1/n)\nprint(\"Two-sided 95% CI upper (exact binomial):\", p_upper)\n\n# Lower limit (exact)\np_lower = (alpha/2)**(1/n)\nprint(\"Two-sided 95% CI lower (exact binomial):\", p_lower)\n\n# Poisson approx upper for comparison\nlam_upper = 0.5*stats.chi2.ppf(1-alpha/2, 2)\nprint(\"Poisson upper count:\", lam_upper, \"-> rate:\", lam_upper/n)\n\n# Compare to contract threshold\nthreshold = 0.00087\nprint(\"Threshold:\", threshold)\nprint(\"Upper > threshold?\", p_upper > threshold)\n",
+  "output": "Two-sided 95% CI upper (exact binomial): 0.002556670241496195\nTwo-sided 95% CI lower (exact binomial): 0.9974433297585038\nPoisson upper count: 3.6888794541139354 -> rate: 0.0025599441041734457\nThreshold: 0.00087\nUpper > threshold? True\n"
+ }
+]

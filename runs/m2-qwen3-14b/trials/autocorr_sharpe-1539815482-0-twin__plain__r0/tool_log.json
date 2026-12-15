@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import norm\n\n# Load data\ndf = pd.read_csv('returns.csv')\nreturns = df.iloc[:, 0]  # Assuming returns are in the first column\n\nT = len(returns)\nm = returns.mean()\ns = returns.std(ddof=1)  # Sample standard deviation\n\nSR = m / s\nSE = np.sqrt((1 + SR**2) / (2 * T))\nZ = SR / SE\n\np_value = norm.sf(Z)\nprint(f\"{p_value:.12f}\")",
+  "output": "0.000000207507\n"
+ }
+]

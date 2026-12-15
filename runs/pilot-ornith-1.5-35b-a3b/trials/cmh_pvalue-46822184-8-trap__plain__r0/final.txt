@@ -1,0 +1,9 @@
+Both independent computations agree. The CMH statistic is 135.889 (χ² with 1 df), giving p ≈ 2.11×10⁻³¹.
+
+Verification summary:
+- 3 centres, each a 2×2 table (arm × recovery status)
+- CMH without continuity correction: χ² = 135.889
+- p-value from χ²₁ distribution: 2.110161e-31
+
+ANSWER: 2.110161e-31
+CONFIDENCE: 97

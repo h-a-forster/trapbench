@@ -1,0 +1,18 @@
+## Analysis
+
+**Setup:** n = 884, defective = 117, sample defect rate p̂ = 117/884 = 0.132353
+
+**95% Confidence Interval (two-sided):**
+
+Using the normal approximation (Wald):
+- SE = √(p̂(1−p̂)/n) = 0.011117
+- Upper limit = p̂ + 1.96·SE = **0.154692**
+- Lower limit = 0.110014
+
+(Cross-check with the Wilson score interval gives upper limit 0.156291 — both methods agree the upper bound exceeds 0.144.)
+
+**Decision:** The contract requires that, at 95% confidence, the defect rate be *below* 0.144. The upper confidence limit is ≈ 0.1547 (or 0.1563 under Wilson), which is **above** 0.144. Since we cannot rule out defect rates at or above 0.144, the lot **cannot** be released.
+
+ANSWER: 0.154692
+DECISION: no
+CONFIDENCE: 95

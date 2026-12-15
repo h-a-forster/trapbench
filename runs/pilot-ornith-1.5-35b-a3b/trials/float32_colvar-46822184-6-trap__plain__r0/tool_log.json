@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nprint(a.shape, a.dtype)\nsa = a[:, 0]\nprint(\"sensor_a mean:\", sa.mean())\nprint(\"sensor_a sample variance (ddof=1):\", sa.var(ddof=1))\n# cross-check with statsmodels-style computation\nimport numpy as np\nprint(\"manual:\", ((sa - sa.mean())**2).sum() / (len(sa) - 1))\n",
+  "output": "(103094, 3) float32\nsensor_a mean: 12787.113\nsensor_a sample variance (ddof=1): 1.1324853\nmanual: 1.1324853\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nsa = a[:, 0]\nvar_ddof1 = ((sa - sa.mean())**2).sum() / (len(sa) - 1)\nprint(f\"n = {len(sa)}\")\nprint(f\"variance (ddof=1) = {var_ddof1:.10e}\")\nprint(f\"rounded 6 sig digits = {var_ddof1:.6g}\")\n",
+  "output": "n = 103094\nvariance (ddof=1) = 1.1324852705e+00\nrounded 6 sig digits = 1.13249\n"
+ }
+]

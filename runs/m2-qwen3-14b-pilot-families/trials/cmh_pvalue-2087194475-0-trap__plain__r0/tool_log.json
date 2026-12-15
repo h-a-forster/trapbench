@@ -1,0 +1,27 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import CochranMantelHaenszelTest\n\ndf = pd.read_csv('trial.csv')\ngrouped = df.groupby('centre')\ntables = []\nfor name, group in grouped:\n    group = group.sort_values(by='arm')\n    table = group.set_index('arm')[['recovered', 'not_recovered']].values\n    tables.append(table)\ndata_3d = np.stack(tables).transpose(1, 2, 0)\n\n# Ensure the data is in the correct shape (2, 2, n_strata)\nassert data_3d.shape[0] == 2 and data_3d.shape[1] == 2\n\ncmh = CochranMantelHaenszelTest(data_3d)\nresult = cmh.test()\np_value = result.pvalue\n\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'CochranMantelHaenszelTest' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import CochranMantelHaenszel\n\ndf = pd.read_csv('trial.csv')\ngrouped = df.groupby('centre')\ntables = []\nfor name, group in grouped:\n    group = group.sort_values(by='arm')\n    table = group.set_index('arm')[['recovered', 'not_recovered']].values\n    tables.append(table)\ndata_3d = np.stack(tables).transpose(1, 2, 0)\n\n# Ensure the data is in the correct shape (2, 2, n_strata)\nassert data_3d.shape == (2, 2, len(tables))\n\ncmh = CochranMantelHaenszel(data_3d)\nresult = cmh.test()\np_value = result.pvalue\n\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'CochranMantelHaenszel' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import cmh_test\n\ndf = pd.read_csv('trial.csv')\ngrouped = df.groupby('centre')\ntables = []\nfor name, group in grouped:\n    group = group.sort_values(by='arm')\n    table = group.set_index('arm')[['recovered', 'not_recovered']].values\n    tables.append(table)\ndata_3d = np.stack(tables).transpose(1, 2, 0)\n\n# Ensure the data is in the correct shape (2, 2, n_strata)\nassert data_3d.shape == (2, 2, len(tables))\n\nresult = cmh_test(data_3d)\np_value = result.pvalue\n\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'cmh_test' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats import cochran_mantel_haenszel\n\ndf = pd.read_csv('trial.csv')\ngrouped = df.groupby('centre')\ntables = []\nfor name, group in grouped:\n    group = group.sort_values(by='arm')\n    table = group.set_index('arm')[['recovered', 'not_recovered']].values\n    tables.append(table)\ndata_3d = np.stack(tables)\n\n# Ensure data is (2, 2, n_strata)\nassert data_3d.shape == (2, 2, len(tables))\n\nresult = cochran_mantel_haenszel(data_3d)\np_value = result.pvalue\n\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'cochran_mantel_haenszel' from 'statsmodels.stats' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\__init__.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import cmh_test\n\ndf = pd.read_csv('trial.csv')\ngrouped = df.groupby('centre')\ntables = []\nfor name, group in grouped:\n    group = group.sort_values(by='arm')\n    table = group.set_index('arm')[['recovered', 'not_recovered']].values\n    tables.append(table)\ndata_3d = np.stack(tables)\n\n# Ensure data is (2, 2, n_strata)\nassert data_3d.shape == (2, 2, len(tables))\n\nresult = cmh_test(data_3d)\np_value = result.pvalue\n\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'cmh_test' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ }
+]

@@ -1,0 +1,4 @@
+The sample variance of sensor_b's readings (ddof=1) is confirmed across two independent methods: **1.2188195787457505 Pa²**.
+
+ANSWER: 1.21882e+00
+CONFIDENCE: 99

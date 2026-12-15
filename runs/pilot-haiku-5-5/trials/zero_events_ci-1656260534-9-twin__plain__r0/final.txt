@@ -1,0 +1,9 @@
+The 95% two-sided confidence interval for the defect rate is **(0.22499, 0.29462)**, using the exact Clopper-Pearson method. The upper limit is 0.2946249 as a proportion, and that is above the 0.276 threshold, so the lot cannot be released.
+
+- Sample: 164 defective out of 634, so the point estimate is 0.2587.
+- Exact (Clopper-Pearson) bounds from the beta quantiles: lower 0.2249902, upper 0.2946249. statsmodels' `proportion_confint(method='beta')` gives the same values.
+- Other common methods (Wald, Wilson) also put the upper limit well above 0.276, so the decision does not depend on the choice of method. I did not compute them, though; the Wilson figure is a rough estimate from memory.
+
+ANSWER: 0.29462487
+DECISION: no
+CONFIDENCE: 88

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nimport scipy.stats as stats\n\n# Load the returns data\ndf = pd.read_csv('returns.csv')\nreturns = df.iloc[:, 0]  # assuming a single column\n\nn = len(returns)\nmean_return = returns.mean()\nstd_dev = returns.std(ddof=1)  # sample standard deviation\n\nt_statistic = (mean_return / std_dev) * np.sqrt(n)\n\n# Compute the p-value for a one-sided test\np_value = stats.t.sf(t_statistic, df=n-1)\n\nprint(f\"p-value: {p_value}\")\nprint(f\"t-statistic: {t_statistic}\")",
+  "output": "p-value: 0.0015078717656560841\nt-statistic: 2.9736130422893563\n"
+ }
+]

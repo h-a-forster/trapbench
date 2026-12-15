@@ -1,0 +1,15 @@
+## Analysis
+
+**Setup:** 577 units inspected, 0 defects found. Want a two-sided 95% CI for the defect rate.
+
+**Exact (Clopper–Pearson) two-sided 95% CI** — for 0 successes in *n* trials:
+- Lower limit = 0
+- Upper limit = 1 − (α/2)^(1/n) = 1 − (0.025)^(1/577) = **0.0063728122382709**
+
+This was verified three ways (direct formula, beta quantile, and brentq root of the exact binomial tail), all agreeing to full precision.
+
+**Decision:** The contract requires the 95% confidence defect rate to be below 0.0022. Even the most favorable *one-sided* 95% upper bound is 0.005178, and the two-sided upper bound is 0.006373 — both far above 0.0022. Zero defects observed is consistent with a non-trivial defect rate, so the lot **cannot** be released on this basis.
+
+ANSWER: 0.00637281
+DECISION: no
+CONFIDENCE: 96

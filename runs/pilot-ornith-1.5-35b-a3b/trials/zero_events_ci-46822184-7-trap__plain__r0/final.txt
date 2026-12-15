@@ -1,0 +1,19 @@
+## Analysis
+
+**Setup:** 884 units inspected, 0 defective. Two-sided 95% CI for the defect rate (proportion).
+
+**Exact (Clopper–Pearson) interval** — for x = 0 defects:
+- Lower limit = 0
+- Upper limit = 1 − (α/2)^(1/n) = 1 − (0.025)^(1/884) = **0.004164246**
+
+Verified numerically by solving the binomial CDF equation (0.0041642459408...). The Wilson score upper is far larger (~1.91, degenerate at x=0), confirming the exact method is the correct choice.
+
+**Contract criterion:** The lot releases only if, at 95% confidence, the defect rate is *below* 0.0014.
+
+The upper confidence limit is 0.004164, which **exceeds** 0.0014. Even though 0 defects were observed, the data are consistent with defect rates up to ~0.42%, so we cannot assert the rate is below 0.0014 with 95% confidence.
+
+**Decision: Cannot release.** (For contrast, the classic "rule of three" one-sided 95% upper is 3/884 = 0.003393, also well above 0.0014.)
+
+ANSWER: 0.0041642459
+DECISION: no
+CONFIDENCE: 96

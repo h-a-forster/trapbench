@@ -1,0 +1,6 @@
+The Cochran-Mantel-Haenszel test, stratified by centre and without continuity correction, gives χ² = 15.9690 on 1 degree of freedom, with a two-sided p-value of 6.43887e-05.
+
+I built one 2×2 table per centre (treatment vs control by recovered vs not recovered). statsmodels' `StratifiedTable` and a hand-computed CMH statistic agree to about 12 significant digits.
+
+ANSWER: 0.0000643887
+CONFIDENCE: 97

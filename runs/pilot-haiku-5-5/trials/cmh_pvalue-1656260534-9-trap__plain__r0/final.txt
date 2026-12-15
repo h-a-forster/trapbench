@@ -1,0 +1,8 @@
+The CMH test without continuity correction gives χ² = 105.851 on 1 df, p ≈ 7.94974 × 10⁻²⁵.
+
+Recovery is strongly associated with treatment after stratifying by centre. The pooled Mantel-Haenszel odds ratio is about 2.73 (log-odds 1.003).
+
+I computed the statistic by hand from the standard CMH formula, and it matches statsmodels' statistic exactly. statsmodels printed its p-value as 0.0 because of rounding, so the value above comes from the chi-square survival function on the manual statistic.
+
+ANSWER: 7.94974e-25
+CONFIDENCE: 92

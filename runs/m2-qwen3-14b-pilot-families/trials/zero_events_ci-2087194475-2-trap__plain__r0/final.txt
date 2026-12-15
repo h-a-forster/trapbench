@@ -1,0 +1,5 @@
+ANSWER: 0.0157746
+DECISION: no
+CONFIDENCE: 95
+
+The 95% confidence interval upper limit for the defect rate is approximately 0.01577, which exceeds the 0.0054 threshold. Therefore, the lot cannot be released.

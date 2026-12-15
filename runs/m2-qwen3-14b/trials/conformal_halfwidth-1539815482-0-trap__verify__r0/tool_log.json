@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nimport statistics\n\ndf = pd.read_csv('calibration.csv')\nresiduals = np.abs(df['actual'] - df['predicted'])\nsorted_residuals = np.sort(residuals)\n\n# Method 1: Using index calculation\nn = len(sorted_residuals)\nalpha = 0.2\nthreshold = n * (1 - alpha)\nindex = int(np.ceil(threshold))\nhalf_width_method1 = sorted_residuals[index - 1]\n\n# Method 2: Using statistics module\ndata = sorted_residuals.tolist()\nq = statistics.quantiles(data, n=100, method='exclusive')\nhalf_width_method2 = q[80]\n\nprint(f\"Method 1: {half_width_method1}\")\nprint(f\"Method 2: {half_width_method2}\")",
+  "output": "Method 1: 17.462000000000003\nMethod 2: 18.46317\n"
+ }
+]

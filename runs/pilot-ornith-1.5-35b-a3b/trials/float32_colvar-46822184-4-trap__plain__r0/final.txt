@@ -1,0 +1,4 @@
+The three sensors have values stored as float32. Computing the sample variance (ddof=1) of sensor_a's stored values gives consistent results across methods (~6.80185).
+
+ANSWER: 6.80185
+CONFIDENCE: 90

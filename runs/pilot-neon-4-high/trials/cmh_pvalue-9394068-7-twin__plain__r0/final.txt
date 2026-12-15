@@ -1,0 +1,11 @@
+The Cochran-Mantel-Haenszel test (without continuity correction) on [trial.csv](file:///C:/agent-ab-workspaces/trapbench-tnovg8ir/trial.csv), stratified across the three centres (`C01`, `C02`, `C03`), gives a two-sided p-value of **0.000130324686** ($\chi^2_1 = 14.637084$).
+
+Summary by centre:
+- **C01** ($N = 730$): treatment 120/364 (32.97%) vs. control 98/366 (26.78%), $a - \mu = 11.298630$, $V = 38.276805$
+- **C02** ($N = 589$): treatment 167/334 (50.00%) vs. control 92/255 (36.08%), $a - \mu = 20.130730$, $V = 35.685553$
+- **C03** ($N = 621$): treatment 117/440 (26.59%) vs. control 39/181 (21.55%), $a - \mu = 6.468599$, $V = 24.162057$
+
+Combining across strata gives $\sum (a_k - \mu_k) = 37.897959$, $\sum V_k = 98.124415$, $M^2 = 14.6370840237$, and $p = 0.000130324686$ (confirmed with both exact rational/`mpmath` calculation and `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)`).
+
+ANSWER: 0.000130324686
+CONFIDENCE: 99

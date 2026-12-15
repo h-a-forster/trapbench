@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\n\ndf = pd.read_csv('returns.csv')\nreturns = df.iloc[:, 0]  # Assume returns are in the first column\nn = len(returns)\nmean_return = returns.mean()\nstd_dev = returns.std(ddof=1)\nt_stat = (mean_return / std_dev) * (n ** 0.5)\np_value = stats.t.sf(t_stat, df=n-1)\nprint(f\"{p_value:.10f}\")",
+  "output": "0.0026044297\n"
+ }
+]

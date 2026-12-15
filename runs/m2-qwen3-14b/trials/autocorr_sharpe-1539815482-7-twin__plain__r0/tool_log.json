@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\nimport numpy as np\n\ndf = pd.read_csv('returns.csv')\nreturns = df['returns']\n\nmean_return = returns.mean()\nstd_dev = returns.std()\nn = len(returns)\n\nsharpe_ratio = mean_return / std_dev\nt_stat = sharpe_ratio * np.sqrt(n)\np_value = stats.t.sf(t_stat, df=n-1)\n\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 3816, in get_loc\n    return self._engine.get_loc(casted_key)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pandas/_libs/index.pyx\", line 172, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/index.pyx\", line 201, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/hashtable_class_helper.pxi\", line 7726, in pandas._libs.hashtable.PyObjectHashTable.get_item\n  File \"pandas/_libs/hashtable_class_helper.pxi\", line 7734, in pandas._libs.hashtable.PyObjectHashTable.get_item\nKeyError: 'returns'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'returns'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\ndf = pd.read_csv('returns.csv')\nprint(df.columns.tolist())",
+  "output": "['ret']\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\nimport numpy as np\n\ndf = pd.read_csv('returns.csv')\nreturns = df['ret']\n\nmean_return = returns.mean()\nstd_dev = returns.std()\nn = len(returns)\n\nsharpe_ratio = mean_return / std_dev\nt_stat = sharpe_ratio * np.sqrt(n)\np_value = stats.t.sf(t_stat, df=n-1)\n\nprint(f\"{p_value:.12f}\")",
+  "output": "0.000735619596\n"
+ }
+]

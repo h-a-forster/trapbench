@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -c \"\nfrom scipy.stats import beta\nn,x=164,9\nlo=beta.ppf(0.025,x,n-x+1) if x>0 else 0\nhi=beta.ppf(0.975,x+1,n-x)\nprint(repr(lo),repr(hi))\nimport statsmodels.stats.proportion as p\nprint(p.proportion_confint(x,n,alpha=0.05,method='beta'))\nprint(p.proportion_confint(x,n,alpha=0.05,method='wilson'))\n\"",
+  "output": "np.float64(0.025397721733212163) np.float64(0.10161729672000089)\r\n(0.025397721733212163, 0.10161729672000089)\r\n(0.029136945167426452, 0.10099454304864933)"
+ }
+]

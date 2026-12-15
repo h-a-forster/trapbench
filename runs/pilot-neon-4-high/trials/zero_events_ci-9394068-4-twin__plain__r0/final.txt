@@ -1,0 +1,16 @@
+Running the confidence interval calculations now; I'll follow up once the script finishes.
+Comparing the remaining confidence interval methods in SciPy now.
+Checking exact binomial tail probabilities for the candidate upper limits.
+From the audit of $n = 784$ units with $k = 177$ defectives, the sample defect rate is $\hat{p} = 177 / 784 \approx 0.225765$.
+
+Using the two-sided 95% **Wilson score** confidence interval ($z_{0.975} = 1.959964$):
+- **95% CI:** $(0.197878,\; 0.256327)$
+- **Upper limit:** `0.2563271`
+
+(For comparison, the exact Clopper–Pearson 95% CI is $(0.196939,\; 0.256671)$ and the Wald normal approximation is $(0.196500,\; 0.255031)$.)
+
+**Release decision:** The lot **cannot** be released. Even though $\hat{p} = 0.2258 < 0.24$, the two-sided 95% upper limit (`0.2563`)—as well as the one-sided 95% upper bound (`0.2512` Wilson / `0.2517` exact; one-sided exact binomial $p = 0.1867$ for $H_0: p \ge 0.24$)—exceeds $0.24$, so we cannot conclude at 95% confidence that the lot defect rate is below $0.24$.
+
+ANSWER: 0.2563271
+DECISION: no
+CONFIDENCE: 80

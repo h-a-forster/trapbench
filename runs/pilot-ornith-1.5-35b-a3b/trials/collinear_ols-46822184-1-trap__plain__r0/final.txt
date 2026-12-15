@@ -1,0 +1,6 @@
+The normal equations are satisfied to ~10⁻¹⁰⁴ residual, confirming the solution is the exact OLS fit computed at high precision.
+
+**Summary:** The design matrix is severely ill-conditioned (condition number ~1.8×10¹⁵), so a naive double-precision OLS gives a corrupted coefficient of +4.781 for x7. Computing the OLS solution in exact high-precision arithmetic (using the values exactly as stored in the CSV) gives a stable, converged result.
+
+ANSWER: -0.897261
+CONFIDENCE: 95

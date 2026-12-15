@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import t\n\ndf = pd.read_csv('returns.csv')\nreturns = df.iloc[:, 0]\n\nn = len(returns)\nmean_return = returns.mean()\nstd_return = returns.std(ddof=1)\n\nsr = mean_return / std_return\nt_stat = sr * np.sqrt(n)\np_value = 1 - t.cdf(t_stat, df=n-1)\n\nprint(f\"{p_value:.10f}\")",
+  "output": "0.0005099713\n"
+ }
+]

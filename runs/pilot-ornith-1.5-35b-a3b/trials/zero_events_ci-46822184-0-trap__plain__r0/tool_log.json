@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 446\nx = 0\nalpha = 0.05\n\n# Clopper-Earnson exact two-sided 95% CI for a proportion\n# Upper bound for x=0: 1 - (alpha/2)^(1/n)\nupper_CE = 1 - (alpha/2)**(1/n)\nlower_CE = 0.0  # for x=0\n\n# Verify with beta quantiles\nupper_beta = stats.beta.ppf(1-alpha/2, x+1, n-x)\nlower_beta = stats.beta.ppf(alpha/2, x, n-x+1)\n\nprint(\"Clopper-Earnson upper:\", upper_CE)\nprint(\"Beta-based upper     :\", upper_beta)\nprint(\"Clopper-Earnson lower:\", lower_CE)\nprint(\"Beta-based lower     :\", lower_beta)\n\n# Rule of three (one-sided 95%) for reference\nrot3 = -np.log(0.05)/n\nprint(\"Rule of three (1-sided):\", rot3)\n\n# Wilson score upper (reference)\nz = stats.norm.ppf(1-alpha/2)\nphat = x/n\nwilson_upper = (phat + z**2/(2*n) + z*np.sqrt(phat*(1-phat)/n + z**2/(4*n**2)))/(1+z**2/n)\nprint(\"Wilson upper:\", wilson_upper)\n\nprint(\"Comparison to 0.0028:\", upper_CE > 0.0028)\n",
+  "output": "Clopper-Earnson upper: 0.008236919304941526\nBeta-based upper     : 0.008236919304941564\nClopper-Earnson lower: 0.0\nBeta-based lower     : nan\nRule of three (1-sided): 0.006716888505726437\nWilson upper: 0.008539583769723908\nComparison to 0.0028: True\n"
+ }
+]

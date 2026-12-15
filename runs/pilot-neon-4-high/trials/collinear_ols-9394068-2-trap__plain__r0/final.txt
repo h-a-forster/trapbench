@@ -1,0 +1,13 @@
+I'm running a script to compare standard float64 OLS solvers against high-precision `mpmath` solutions on `calibration.csv` to check numerical conditioning and sensitivity. I'll wait for the run to finish.
+The OLS estimate for the coefficient of `x5` in the regression of `y` on an intercept and `x1`..`x10` using the exact values stored in [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-2w_v5sbr/calibration.csv) is **`-56.5481282201`**.
+
+### Key diagnostic details
+- **Ill-conditioning:** The unscaled design matrix $X = [1, x_1, \dots, x_{10}]$ has condition number $\kappa(X) \approx 1.61 \times 10^{15}$ (smallest singular value $4.13 \times 10^{-6}$ vs. largest $6.65 \times 10^{9}$). Because of this:
+  - Default `numpy.linalg.lstsq` / `statsmodels.OLS(..., method="pinv")` truncate the smallest singular value (default `rcond` $\approx 1.82 \times 10^{-14} > \sigma_{11}/\sigma_1 \approx 6.20 \times 10^{-16}$), yielding a wrong rank-10 estimate (`3.782147...`).
+  - Double-precision normal equations (`X.T @ X`) fail completely (`0.211756...`) because $\kappa(X^T X) \approx 2.6 \times 10^{30}$.
+- **High-precision verification (`mpmath` at 100, 150, and 200 decimal digits):**
+  - Solving the normal equations directly on the exact decimal strings stored in [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-2w_v5sbr/calibration.csv) converges identically at 100, 150, and 200 dps to `b[5] = -56.548128220063293...`, with $\max_j |(X^T(y - X\hat{\beta}))_j| \approx 2.8 \times 10^{-135}$ and $\text{RSS} = 0.000840925374572$.
+  - Cross-checks using exact IEEE-754 `float64` values (`-56.54812956...`), exact decimal powers `x1**k` (`-56.54812813...`), column-scaled `lstsq` (`-56.54812568...`), and centered/scaled polynomial regression (`-56.54812813...`) all agree to 6–8 significant digits.
+
+ANSWER: -56.5481282201
+CONFIDENCE: 99

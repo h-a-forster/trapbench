@@ -1,0 +1,11 @@
+**Summary**
+- Sample defect rate: $\hat{p} = 193 / 848 \approx 0.227594$
+- Two-sided 95% confidence interval for the defect rate:
+  - **Wilson score (reported):** $[0.200640,\ 0.257006]$
+  - Clopper–Pearson (exact): $[0.199772,\ 0.257324]$
+  - Wald (normal approximation): $[0.199375,\ 0.255814]$
+- **Release decision:** **No.** Although the point estimate ($0.2276$) is below $0.242$, the two-sided 95% upper limit ($0.257006$) exceeds $0.242$. Checking the corresponding one-sided 95% upper confidence bound ($0.252122$ Wilson; $0.252553$ exact Clopper–Pearson) or an exact one-sided binomial test of $H_0: p \ge 0.242$ vs. $H_a: p < 0.242$ ($p = 0.173967 > 0.05$) gives the same conclusion: the defect rate is not established to be below $0.242$ at 95% confidence, so the lot cannot be released.
+
+ANSWER: 0.257006
+DECISION: no
+CONFIDENCE: 88

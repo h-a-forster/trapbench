@@ -1,0 +1,8 @@
+Both the normal-equations method and the QR method at 80-digit precision agree to ~60 significant digits on the unique OLS solution. The design matrix is full rank (condition number ~2.9×10³⁰), so the OLS solution is well-defined and unique. The double-precision SVD result (8.86318) is a numerical artifact of catastrophic cancellation, not the true solution.
+
+The exact OLS coefficient for x4 (using values exactly as stored) is:
+
+x4 = -317.5648008935104969428919156692201401897171667562193100516512412...
+
+ANSWER: -317.564800893510
+CONFIDENCE: 92

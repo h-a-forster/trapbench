@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate total number of bits\nn = 170000 * 10**9 * 8\np = 3e-16\n\n# Exact probability using logarithms\nexact_log = n * math.log(1 - p)\nextact_prob = 1 - math.exp(exact_log)\n\n# Poisson approximation\nlambda_val = n * p\napprox_prob = 1 - math.exp(-lambda_val)\n\n# Output results\nprint(f\"Exact probability: {exact_prob}\")\nprint(f\"Poisson approximation: {approx_prob}\")\nprint(f\"Difference: {abs(exact_prob - approx_prob)}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nNameError: name 'exact_prob' is not defined. Did you mean: 'extact_prob'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate total number of bits\nn = 170000 * 10**9 * 8\np = 3e-16\n\n# Exact probability using logarithms\nexact_log = n * math.log(1 - p)\nexact_prob = 1 - math.exp(exact_log)\n\n# Poisson approximation\nlambda_val = n * p\napprox_prob = 1 - math.exp(-lambda_val)\n\n# Output results\nprint(f\"Exact probability: {exact_prob}\")\nprint(f\"Poisson approximation: {approx_prob}\")\nprint(f\"Difference: {abs(exact_prob - approx_prob)}\")",
+  "output": "Exact probability: 0.3642634264958893\nPoisson approximation: 0.3350211211775981\nDifference: 0.029242305318291195\n"
+ }
+]

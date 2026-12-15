@@ -1,0 +1,11 @@
+The OLS coefficient of `x9` for [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-9de2bitg/calibration.csv) (82 observations, intercept plus `x1`..`x10`) is **-0.00273906894990**.
+
+### Key details
+- **Ill-conditioning:** The unscaled design matrix $X$ has condition number $\kappa(X) \approx 1.694 \times 10^{15}$ ($\sigma_{\min}/\sigma_{\max} \approx 5.90 \times 10^{-16}$). Default float64 SVD/pinv solvers (`numpy.linalg.lstsq` with `rcond=None`, `statsmodels.OLS` default `pinv`) truncate the smallest singular value (dropping rank to 10, raising RSS from $6.370 \times 10^{-4}$ to $1.058 \times 10^{-3}$) and return an erroneous positive value (`+3.52755e-04`). Unscaled float64 normal equations ($\kappa(X^T X) \approx 2.87 \times 10^{30}$) similarly fail (`+3.37494e-05`).
+- **Verification:**
+  - Exact rational arithmetic (`fractions.Fraction`) on the exact decimal strings stored in [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-9de2bitg/calibration.csv): `-0.002739068949900953...`
+  - 200-digit `mpmath` QR and normal equations on the exact stored strings: agree with exact rationals to >50 digits (and with each other to ~180 digits); $\text{RSS} = 6.36974594678 \times 10^{-4}$, $R^2 = 0.99794646053$.
+  - High-precision solve on IEEE-754 `float64`-parsed CSV values (`-0.00273906896357`) and column-scaled `float64` QR (`-0.00273906900264`) agree to 7–8 significant digits.
+
+ANSWER: -0.00273906894990
+CONFIDENCE: 99

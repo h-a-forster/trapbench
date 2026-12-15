@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -c \"\nfrom scipy.stats import beta\nimport mpmath as mp\nn=689\nprint(beta.ppf(0.975,1,n) if False else beta.ppf(0.975,0+1,n-0))\nmp.mp.dps=30\nprint(1-mp.power(mp.mpf('0.025'),mp.mpf(1)/n))\nprint(mp.mpf(1)-mp.power(mp.mpf('0.025'),mp.mpf(1)/n) < mp.mpf('0.0018'))\n\"",
+  "output": "0.005339654564407246\r\n0.0053396545644072481768964615031\r\nFalse"
+ }
+]

@@ -1,0 +1,7 @@
+The two-sided 95% Clopper-Pearson (exact) interval for 189 defectives out of 689 is (0.241297, 0.309271). The point estimate is 0.274311.
+
+The upper limit, 0.309271, is above the contract threshold of 0.291. The interval does not rule out a defect rate of 0.291 or higher, so the lot cannot be released under the stated criterion.
+
+ANSWER: 0.3092705
+DECISION: no
+CONFIDENCE: 95

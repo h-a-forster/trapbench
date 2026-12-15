@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate the probability using the approximation\np = 3e-16\nN = 770000 * 10**9 * 8\nlambda_val = p * N\nprobability = 1 - math.exp(-lambda_val)\nprint(f'{probability:.12f}')",
+  "output": "0.842448044670\n"
+ }
+]

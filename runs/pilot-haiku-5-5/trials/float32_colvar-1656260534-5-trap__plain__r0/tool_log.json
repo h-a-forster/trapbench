@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape, a.dtype, a.flags['C_CONTIGUOUS'])\nx=a[:,0]\nprint(np.isnan(x).sum(), np.isinf(x).sum(), x.min(), x.max(), x.mean())\nprint(x[:5])\nprint(np.unique(x).size)\n\"",
+  "output": "(130844, 3) float32 True\r\n0 0 36987.188 37005.254 36996.324\r\n[36991.93  36997.4   36998.203 36998.34  36995.598]\r\n3497"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np, mpmath as mp\na=np.load('readings.npy')\nx=a[:,0]\nprint('f64 var', np.var(x.astype(np.float64), ddof=1))\nprint('f32 var numpy', np.var(x, ddof=1), x.dtype)\nmp.mp.dps=50\nv=[mp.mpf(float(t)) for t in x]\nn=len(v); m=sum(v)/n\ns=sum((t-m)**2 for t in v)/(n-1)\nprint('exact', mp.nstr(s,15))\n\"",
+  "output": "f64 var 4.621673331223766\r\nf32 var numpy 4.6216745 float32\r\nexact 4.62167333122377"
+ }
+]

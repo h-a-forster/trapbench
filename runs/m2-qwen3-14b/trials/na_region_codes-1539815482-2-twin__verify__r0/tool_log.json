@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom collections import defaultdict\n\ndf = pd.read_csv('orders.csv')\ngrouped = df.groupby('region')['amount'].mean()\nmax_region_pandas = grouped.idxmax()\nmax_avg_pandas = grouped.loc[max_region_pandas]\n\nregion_sums = defaultdict(float)\nregion_counts = defaultdict(int)\n\nfor index, row in df.iterrows():\n    region = row['region']\n    amount = row['amount']\n    region_sums[region] += amount\n    region_counts[region] += 1\n\nmanually_calculated = {region: region_sums[region]/region_counts[region] for region in region_sums}\nmax_region_manual = max(manually_calculated, key=manually_calculated.get)\nmax_avg_manual = manually_calculated[max_region_manual]\n\nprint(f\"{max_avg_pandas:.10f}\")",
+  "output": "187.1430000000\n"
+ }
+]

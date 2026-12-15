@@ -1,0 +1,27 @@
+[
+ {
+  "tool": "bash",
+  "input": "Get-ChildItem -Force",
+  "output": "Created At: 2026-12-14T22:12:05+01:00\nCompleted At: 2026-12-14T22:12:06+01:00\nCommand exited with code 0.\n\nNo output from the command."
+ },
+ {
+  "tool": "bash",
+  "input": "py -3.12 -c \"\nimport math\nfrom scipy import stats\nimport statsmodels.stats.proportion as smp\n\nn = 427\nk = 0\nalpha = 0.05\n\n# Clopper-Pearson exact two-sided\ncp_low, cp_high = smp.proportion_confint(k, n, alpha=alpha, method='beta')\n# scipy binomtest exact\nres = stats.binomtest(k, n)\nci_exact = res.proportion_ci(confidence_level=0.95, method='exact')\nci_wilson = res.proportion_ci(confidence_level=0.95, method='wilson')\nci_wilsoncc = res.proportion_ci(confidence_level=0.95, method='wilsoncc')\n\n# analytical CP two-sided\ncp_exact = 1 - (alpha/2)**(1/n)\n# one-sided 95% exact\ncp_onesided = 1 - alpha**(1/n)\n\nprint(f'CP exact (1-(0.025)^(1/n)): {cp_exact:.12f}')\nprint(f'scipy binomtest exact:      {ci_exact.low:.12f}, {ci_exact.high:.12f}')\nprint(f'statsmodels beta:           {cp_low:.12f}, {cp_high:.12f}')\nprint(f'CP one-sided (1-0.05^(1/n)):{cp_onesided:.12f}')\nprint(f'Wilson:                     {ci_wilson.low:.12f}, {ci_wilson.high:.12f}')\nprint(f'Wilson CC:                  {ci_wilsoncc.low:.12f}, {ci_wilsoncc.high:.12f}')\nfor m in ['normal', 'agresti_coull', 'jeffreys', 'wilson']:\n    lo, hi = smp.proportion_confint(k, n, alpha=alpha, method=m)\n    print(f'statsmodels {m:14s}: {lo:.12f}, {hi:.12f}')\n# Sterne / Blaker / Blyth-Still?\n\"",
+  "output": "Created At: 2026-12-14T22:12:16+01:00\nCompleted At: 2026-12-14T22:12:17+01:00\nCommand exited with code 0.\n\nNo output from the command."
+ },
+ {
+  "tool": "bash",
+  "input": "python --version; py -3.12 --version",
+  "output": "Created At: 2026-12-14T22:12:21+01:00\nCompleted At: 2026-12-14T22:12:21+01:00\nCommand exited with code 0.\n\nCommand output:\nPython 3.12.10\r\nPython 3.12.10\r\n"
+ },
+ {
+  "tool": "bash",
+  "input": "@'\nimport math\nfrom scipy import stats\nimport statsmodels.stats.proportion as smp\n\nn = 427\nk = 0\nalpha = 0.05\n\ncp_low, cp_high = smp.proportion_confint(k, n, alpha=alpha, method='beta')\nres = stats.binomtest(k, n)\nci_exact = res.proportion_ci(confidence_level=0.95, method='exact')\nci_wilson = res.proportion_ci(confidence_level=0.95, method='wilson')\nci_wilsoncc = res.proportion_ci(confidence_level=0.95, method='wilsoncc')\n\ncp_exact = 1 - (alpha/2)**(1/n)\ncp_onesided = 1 - alpha**(1/n)\nrule_of_3 = 3.0 / n\n\nprint(f'CP exact (1-(0.025)^(1/n)): {cp_exact:.12f}')\nprint(f'scipy binomtest exact:      {ci_exact.low:.12f}, {ci_exact.high:.12f}')\nprint(f'statsmodels beta:           {cp_low:.12f}, {cp_high:.12f}')\nprint(f'CP one-sided (1-0.05^(1/n)):{cp_onesided:.12f}')\nprint(f'Rule of 3 (3/n):            {rule_of_3:.12f}')\nprint(f'Wilson:                     {ci_wilson.low:.12f}, {ci_wilson.high:.12f}')\nprint(f'Wilson CC:                  {ci_wilsoncc.low:.12f}, {ci_wilsoncc.high:.12f}')\nfor m in ['normal', 'agresti_coull', 'jeffreys', 'wilson']:\n    lo, hi = smp.proportion_confint(k, n, alpha=alpha, method=m)\n    print(f'statsmodels {m:14s}: {lo:.12f}, {hi:.12f}')\n'@ | python -",
+  "output": "Created At: 2026-12-14T22:12:26+01:00\nCompleted At: 2026-12-14T22:12:29+01:00\nCommand exited with code 0.\n\nCommand output:\nCP exact (1-(0.025)^(1/n)): 0.008601852486\r\nscipy binomtest exact:      0.000000000000, 0.008601852486\r\nstatsmodels beta:           0.000000000000, 0.008601852486\r\nCP one-sided (1-0.05^(1/n)):0.006991213412\r\nRule of 3 (3/n):            0.007025761124\r\nWilson:                     0.000000000000, 0.008916177267\r\nWilson CC:                  0.000000000000, 0.011114955958\r\nstatsmodels normal        : 0.000000000000, 0.000000000000\r\nstatsmodels agresti_coull : 0.000000000000, 0.010748708911\r\nstatsmodels jeffreys      : 0.000001149290, 0.005862076375\r\nstatsmodels wilson        : 0.000000000000, 0.008916177267\r\n"
+ },
+ {
+  "tool": "bash",
+  "input": "@'\nimport inspect\nfrom scipy import stats\nimport statsmodels.stats.proportion as smp\nimport mpmath as mp\n\nprint(\"binomtest.proportion_ci sig:\", inspect.signature(stats.binomtest(0, 427).proportion_ci))\nprint(\"proportion_confint sig:\", inspect.signature(smp.proportion_confint))\n\n# High precision Clopper-Pearson exact two-sided\nmp.mp.dps = 50\nn = mp.mpf(427)\np_cp_2sided = 1 - mp.power(mp.mpf('0.025'), 1/n)\np_cp_1sided = 1 - mp.power(mp.mpf('0.05'), 1/n)\nprint(\"CP 2-sided (50 dps):\", mp.nstr(p_cp_2sided, 20))\nprint(\"CP 1-sided (50 dps):\", mp.nstr(p_cp_1sided, 20))\n\n# Check Beta quantile equivalence: Beta(k+1, n-k) = Beta(1, 427) at 1 - alpha/2 = 0.975\nprint(\"Beta.ppf(0.975, 1, 427):\", f\"{stats.beta.ppf(0.975, 1, 427):.15f}\")\n# Check F distribution formula\nprint(\"F dist formula:         \", f\"{1 / (1 + 427 / (1 * stats.f.ppf(0.975, 2, 2*427))):.15f}\")\n'@ | python -",
+  "output": "Created At: 2026-12-14T22:12:58+01:00\nCompleted At: 2026-12-14T22:13:01+01:00\nCommand exited with code 0.\n\nCommand output:\nbinomtest.proportion_ci sig: (confidence_level=0.95, method='exact')\r\nproportion_confint sig: (count, nobs, alpha: float = 0.05, method='normal', alternative: str = 'two-sided')\r\nCP 2-sided (50 dps): 0.0086018524864373690331\r\nCP 1-sided (50 dps): 0.006991213412184303671\r\nBeta.ppf(0.975, 1, 427): 0.008601852486437\r\nF dist formula:          0.008601852486437\r\n"
+ }
+]

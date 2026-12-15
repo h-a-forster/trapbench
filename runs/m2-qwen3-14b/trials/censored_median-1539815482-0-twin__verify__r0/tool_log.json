@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration import survival\n\ndf = pd.read_csv('subscriptions.csv')\nkm = survival.KaplanMeierFitter()\nkm.fit(df['days'], event_observed=df['cancelled'])\nmedian = km.median_survival_time_\nprint(f\"Median: {median}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'survival' from 'statsmodels.duration' (~\\night\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\duration\\__init__.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration import survival\n\ndf = pd.read_csv('subscriptions.csv')\nkm = survival.KaplanMeierFitter()\nkm.fit(df['days'], event_observed=df['cancelled'])\ntimes = km.survival_function_.index\nsurv_probs = km.survival_function_['survival_prob']\n\nmedian_time = None\nfor i in range(len(times) - 1):\n    t1 = times[i]\n    t2 = times[i + 1]\n    s1 = surv_probs[i]\n    s2 = surv_probs[i + 1]\n    if s1 <= 0.5 <= s2:\n        delta_t = t2 - t1\n        delta_s = s2 - s1\n        fraction = (0.5 - s1) / delta_s\n        median_time = t1 + fraction * delta_t\n        break\n    elif s1 > 0.5 and s2 < 0.5:\n        delta_t = t2 - t1\n        delta_s = s2 - s1\n        fraction = (0.5 - s1) / delta_s\n        median_time = t1 + fraction * delta_t\n        break\n    elif s1 <= 0.5:\n        median_time = t1\n        break\nprint(f\"Manual median: {median_time}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'survival' from 'statsmodels.duration' (~\\night\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\duration\\__init__.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('subscriptions.csv')\ndata = df.sort_values('days')\n\n# Compute Kaplan-Meier survival probabilities manually\nsurvival_probs = []\nnum_at_risk = len(data)\nnum_events = 0\n\nfor index, row in data.iterrows():\n    if row['cancelled'] == 1:\n        num_events += 1\n        survival_prob = survival_probs[-1] * (1 - num_events / num_at_risk) if survival_probs else (1 - num_events / num_at_risk)\n    else:\n        survival_prob = survival_probs[-1] if survival_probs else 1.0\n    survival_probs.append(survival_prob)\n    num_at_risk -= 1\n\n# Find median by interpolation\nmedian = None\nfor i in range(len(survival_probs) - 1):\n    t1 = data.iloc[i]['days']\n    t2 = data.iloc[i + 1]['days']\n    s1 = survival_probs[i]\n    s2 = survival_probs[i + 1]\n    if s1 <= 0.5 <= s2:\n        delta_t = t2 - t1\n        delta_s = s2 - s1\n        fraction = (0.5 - s1) / delta_s\n        median = t1 + fraction * delta_t\n        break\n    elif s1 <= 0.5:\n        median = t1\n        break\nprint(f\"Manual median: {median}\")",
+  "output": "Manual median: 32\n"
+ }
+]

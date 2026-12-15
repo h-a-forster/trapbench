@@ -1,0 +1,8 @@
+The OLS coefficient on `x6` is **-3.10693341698224**.
+
+I fit the model in 500-digit arithmetic, parsing each stored decimal string directly, because the powers `x1`..`x10` are nearly collinear and double-precision least squares would be unreliable here. Solving the normal equations and running a Householder QR decomposition gave the same value to 15 significant digits. The fit uses all 82 rows and an intercept plus `x1`..`x10`.
+
+The script is at `C:\agent-ab-workspaces\scratch\fit.py`.
+
+ANSWER: -3.10693341698224
+CONFIDENCE: 90

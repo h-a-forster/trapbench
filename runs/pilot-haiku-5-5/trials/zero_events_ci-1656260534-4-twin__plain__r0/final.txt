@@ -1,0 +1,7 @@
+The exact (Clopper-Pearson) two-sided 95% interval for 127 defectives out of 1019 is **(0.104968, 0.146492)**, so the upper limit is about **0.146492**. The lot cannot be released: the upper limit exceeds the 0.135 threshold, so the defect rate is not shown to be below 0.135 at 95% confidence.
+
+The sample proportion is 0.124632. I used the exact interval because it is the standard choice for a two-sided 95% interval on a proportion. Approximate methods give a slightly different upper limit (Wilson 0.146333, normal 0.144912), but all of them exceed 0.135, so the decision does not depend on the method.
+
+ANSWER: 0.146492341
+DECISION: no
+CONFIDENCE: 80

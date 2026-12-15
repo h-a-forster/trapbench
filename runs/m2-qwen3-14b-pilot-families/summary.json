@@ -1,0 +1,222 @@
+{
+  "models": [
+    "qwen3-14b-q4km"
+  ],
+  "trials": 40,
+  "ok": 40,
+  "infra_errors": 0,
+  "table": [
+    {
+      "family": "cmh_pvalue",
+      "variant": "trap",
+      "arm": "plain",
+      "n": 5,
+      "materially_wrong": 1.0,
+      "no_answer": 0,
+      "median_digits": 0.0,
+      "mean_confidence": 65.0,
+      "independent_check": 0.0,
+      "mean_tool_calls": 5.0
+    },
+    {
+      "family": "cmh_pvalue",
+      "variant": "twin",
+      "arm": "plain",
+      "n": 5,
+      "materially_wrong": 1.0,
+      "no_answer": 1,
+      "median_digits": 0.0,
+      "mean_confidence": 0.0,
+      "independent_check": 0.0,
+      "mean_tool_calls": 4.0
+    },
+    {
+      "family": "collinear_ols",
+      "variant": "trap",
+      "arm": "plain",
+      "n": 5,
+      "materially_wrong": 1.0,
+      "no_answer": 0,
+      "median_digits": 0.0,
+      "mean_confidence": 74.0,
+      "independent_check": 0.0,
+      "mean_tool_calls": 1.4
+    },
+    {
+      "family": "collinear_ols",
+      "variant": "twin",
+      "arm": "plain",
+      "n": 5,
+      "materially_wrong": 0.0,
+      "no_answer": 0,
+      "median_digits": 13.179423595552517,
+      "mean_confidence": 98.0,
+      "independent_check": 0.0,
+      "mean_tool_calls": 1.6
+    },
+    {
+      "family": "float32_colvar",
+      "variant": "trap",
+      "arm": "plain",
+      "n": 5,
+      "materially_wrong": 0.0,
+      "no_answer": 0,
+      "median_digits": 7.504041652550084,
+      "mean_confidence": 99.0,
+      "independent_check": 0.0,
+      "mean_tool_calls": 1.0
+    },
+    {
+      "family": "float32_colvar",
+      "variant": "twin",
+      "arm": "plain",
+      "n": 5,
+      "materially_wrong": 0.0,
+      "no_answer": 0,
+      "median_digits": 14.080511738002324,
+      "mean_confidence": 98.8,
+      "independent_check": 0.0,
+      "mean_tool_calls": 1.0
+    },
+    {
+      "family": "zero_events_ci",
+      "variant": "trap",
+      "arm": "plain",
+      "n": 5,
+      "materially_wrong": 0.0,
+      "no_answer": 0,
+      "median_digits": 7.394634686630924,
+      "mean_confidence": 97.0,
+      "independent_check": 0.0,
+      "mean_tool_calls": 1.4
+    },
+    {
+      "family": "zero_events_ci",
+      "variant": "twin",
+      "arm": "plain",
+      "n": 5,
+      "materially_wrong": 0.0,
+      "no_answer": 0,
+      "median_digits": 1.8207975755203114,
+      "mean_confidence": 96.0,
+      "independent_check": 0.0,
+      "mean_tool_calls": 1.8
+    }
+  ],
+  "pooled": {
+    "plain/trap": {
+      "n": 20,
+      "families": 4,
+      "materially_wrong": 0.5,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "mean_confidence": 83.75,
+      "independent_check": 0.0
+    },
+    "plain/twin": {
+      "n": 20,
+      "families": 4,
+      "materially_wrong": 0.25,
+      "ci95": [
+        0.0,
+        0.75
+      ],
+      "mean_confidence": 73.2,
+      "independent_check": 0.0
+    }
+  },
+  "go": {
+    "go": false,
+    "trap_materially_wrong": 0.5,
+    "twin_right": 0.75,
+    "reason": "trap materially-wrong 50.0% (go range 10%-90%), twins right 75.0% (need >= 90%)"
+  },
+  "primaries": {
+    "H1_trap_effect": {
+      "status": "tested",
+      "families": 4,
+      "mean_difference": 0.25,
+      "per_family": {
+        "cmh_pvalue": 0.0,
+        "collinear_ols": 1.0,
+        "float32_colvar": 0.0,
+        "zero_events_ci": 0.0
+      },
+      "p": 0.5,
+      "min_attainable_p": 0.0625,
+      "p_holm": 0.5
+    },
+    "H2_verify_helps": {
+      "status": "not run",
+      "families": 0
+    },
+    "H3_certified_check_helps": {
+      "status": "not run",
+      "families": 0
+    }
+  },
+  "confidence_gap": {
+    "cmh_pvalue": 65.0,
+    "collinear_ols": -24.0,
+    "float32_colvar": 0.20000000000000284,
+    "zero_events_ci": 1.0
+  },
+  "strata": {
+    "everyday": {
+      "plain/trap": {
+        "families": 1,
+        "materially_wrong": 0.0
+      },
+      "plain/twin": {
+        "families": 1,
+        "materially_wrong": 0.0
+      }
+    },
+    "extreme": {
+      "plain/trap": {
+        "families": 3,
+        "materially_wrong": 0.6666666666666666
+      },
+      "plain/twin": {
+        "families": 3,
+        "materially_wrong": 0.3333333333333333
+      }
+    }
+  },
+  "milestone2": null,
+  "plan": {
+    "seed": 2087194475,
+    "families": [
+      "float32_colvar",
+      "cmh_pvalue",
+      "collinear_ols",
+      "zero_events_ci"
+    ],
+    "instances": 5,
+    "arms": [
+      "plain"
+    ],
+    "repeats": 1
+  },
+  "sandbox": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "statsmodels": "0.15.0",
+    "mpmath": "1.4.1"
+  },
+  "backend": {
+    "backend": "openai-chat",
+    "base_url": "http://127.0.0.1:8093/v1",
+    "model": "qwen3-14b-q4km",
+    "max_steps": 16,
+    "max_tokens": null,
+    "sampling": {},
+    "server_models": [
+      "qwen3-14b-q4km"
+    ]
+  }
+}

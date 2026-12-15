@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate total bits\nN = 430000 * 1e9 * 8\np = 1e-16\n\n# Probability using approximation\nprob_approx = 1 - math.exp(-p * N)\n\n# Probability using exact formula (should match approximation)\nprob_exact = 1 - (1 - p) ** N\n\n# Print both results\ndiff = abs(prob_approx - prob_exact)\nprint(f\"Approximation: {prob_approx}\")\nprint(f\"Exact: {prob_exact}\")\nprint(f\"Difference: {diff}\")",
+  "output": "Approximation: 0.2910710719504892\nExact: 0.31744810656128986\nDifference: 0.026377034610800654\n"
+ }
+]

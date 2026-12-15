@@ -1,0 +1,7 @@
+The Cochran-Mantel-Haenszel test (no continuity correction) gives a p-value of about 1.476e-28, so the association between treatment and recovery is very strong after stratifying by centre.
+
+- **Statistic:** χ²(1) = 122.887, computed by hand from the four 2×2 centre tables.
+- **Cross-check:** statsmodels' `test_null_odds(correction=False)` returned the same statistic but printed a p-value of 0.0. I used the hand-computed χ² tail probability (`scipy.stats.chi2.sf`) instead, which is the reliable value at this magnitude.
+
+ANSWER: 1.476119e-28
+CONFIDENCE: 90

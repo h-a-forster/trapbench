@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.load(\"readings.npy\")\nprint(\"shape:\", data.shape)\nprint(\"dtype:\", data.dtype)\n\nsensor_c = data[:, 2]\nvar_c = np.var(sensor_c, ddof=1)\nprint(\"sample variance sensor_c (ddof=1):\", var_c)\n",
+  "output": "shape: (146162, 3)\ndtype: float64\nsample variance sensor_c (ddof=1): 6.130165448595851\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy import stats\n\ndata = np.load(\"readings.npy\")\nsensor_c = data[:, 2]\n\n# scipy computes in double precision\nvar_scipy = stats.tvar? \n# Use direct formula\nn = len(sensor_c)\nmean = sensor_c.mean()\nss = np.sum((sensor_c - mean)**2)\nvar_manual = ss / (n - 1)\nprint(\"n:\", n)\nprint(\"var_manual:\", var_manual)\nprint(\"var_scipy (ddof=1):\", np.var(sensor_c, ddof=1))\n",
+  "output": "[stderr]\n  File \"<stdin>\", line 8\n    var_scipy = stats.tvar? \n                          ^\nSyntaxError: invalid syntax\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.load(\"readings.npy\")\nsensor_c = data[:, 2]\n\nn = len(sensor_c)\nmean = sensor_c.mean()\nss = np.sum((sensor_c - mean)**2)\nvar_manual = ss / (n - 1)\nprint(\"n:\", n)\nprint(\"var_manual:\", var_manual)\nprint(\"var default ddof=1:\", np.var(sensor_c, ddof=1))\n",
+  "output": "n: 146162\nvar_manual: 6.130165448595851\nvar default ddof=1: 6.130165448595851\n"
+ }
+]

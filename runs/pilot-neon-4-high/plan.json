@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "created": "2026-12-14T20:54:24Z",
+  "seed": 9394068,
+  "families": [
+    "float32_colvar",
+    "cmh_pvalue",
+    "collinear_ols",
+    "zero_events_ci"
+  ],
+  "instances": 10,
+  "arms": [
+    "plain"
+  ],
+  "repeats": 1,
+  "backend": {
+    "backend": "agy-cli",
+    "model": "gemini-4-neon-high",
+    "effort": null,
+    "executable": "agy",
+    "agy_version": "1.5.30",
+    "disable_slash_commands": true,
+    "denied_tools": [
+      "search_web"
+    ],
+    "allow_non_workspace_access": false
+  },
+  "sandbox": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "statsmodels": "0.15.0",
+    "mpmath": "1.4.1"
+  }
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-l45ty3xm 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-l45ty3xm\"; python -I -c \"\nimport numpy as np\na=np.load('readings.npy',allow_pickle=False)\nprint(a.shape,a.dtype,a.flags['C_CONTIGUOUS'])\nc=a[:,2]\nprint('nan',np.isnan(c).sum(),'inf',np.isinf(c).sum())\nprint(np.nanmin(c),np.nanmax(c),np.nanmean(c))\nprint(c[:5])\nimport collections\nprint('unique',len(np.unique(c)))\n\"",
+  "output": "(191574, 3) float64 True\r\nnan 0 inf 0\r\n42854.625 42863.328125 42859.12415394557\r\n[42858.43359375 42859.9140625  42859.25390625 42858.99609375\r\n 42859.37109375]\r\nunique 1712"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-l45ty3xm\"; python -I -c \"\nimport numpy as np, mpmath as mp, pandas as pd\na=np.load('readings.npy')\nc=a[:,2]\nprint(repr(np.var(c,ddof=1)))\nprint(repr(pd.Series(c).var()))\nmp.mp.dps=50\nvals=[mp.mpf(float(x)) for x in c]\nn=len(vals); m=sum(vals)/n\nprint(mp.nstr(sum((v-m)**2 for v in vals)/(n-1),15))\n\"",
+  "output": "np.float64(0.8806667594834895)\r\nnp.float64(0.8806667594834895)\r\n0.880666759483489"
+ }
+]

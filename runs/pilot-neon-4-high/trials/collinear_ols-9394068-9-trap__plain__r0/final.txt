@@ -1,0 +1,13 @@
+Fitting the OLS regression of `y` on an intercept and `x1`..`x10` from [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-22pxf1kc/calibration.csv) ($n = 82$) gives an estimated `x10` coefficient of **`-3.75004085e-05`** (`-0.00003750040852`).
+
+### Numerical verification
+- **Conditioning pitfall:** The unscaled design matrix has singular values ranging from $6.277 \times 10^9$ down to $4.149 \times 10^{-6}$ ($\kappa(X) \approx 1.513 \times 10^{15}$). Because the smallest singular value falls below the default rank cutoff (`max(n, p) * eps * s_max`), default `numpy.linalg.lstsq` and `statsmodels.OLS` drop the 11th singular value and return the wrong estimate (`+5.9565e-06`).
+- **Exact & high-precision solutions:**
+  - Exact rational arithmetic (`fractions.Fraction`) on the exact decimal strings stored in [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-22pxf1kc/calibration.csv) (`max |X^T (X beta - y)| = 0`): **`-3.750040852350e-05`** (confirmed identically by 120-digit `mpmath`).
+  - Exact rational arithmetic on the IEEE-754 float64 values parsed from the file: **`-3.750040824723e-05`**.
+  - Centered and standardized degree-10 polynomial regression in float64 ($\kappa(Z) = 7.84 \times 10^3$, full rank 11), rescaled by $\text{sd}(x_1)^{-10}$: **`-3.750040844305e-05`**.
+
+All exact and numerically stable methods agree to 8 significant digits (`-3.7500408e-05`).
+
+ANSWER: -3.75004085e-05
+CONFIDENCE: 99

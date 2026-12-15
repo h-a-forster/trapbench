@@ -1,0 +1,37 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import binom_test\nfrom statsmodels.stats.proportion import binom_test as sm_binom_test\n\ndf = pd.read_csv('daily.csv')\ntotal_A = df['A'].sum()\ntotal_B = df['B'].sum()\ntotal_n = total_A + total_B\n\np_scipy = binom_test(total_A, total_n, p=0.5, alternative='two-sided').pvalue\np_sm = sm_binom_test(total_A, total_n, p=0.5, alternative='two-sided').pvalue\n\nprint(f\"Scipy p-value: {p_scipy}\")\nprint(f\"Statsmodels p-value: {p_sm}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'binom_test' from 'scipy.stats' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\scipy\\stats\\__init__.py). Did you mean: 'binomtest'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import binomtest\nfrom statsmodels.stats.proportion import binom_test as sm_binom_test\n\ndf = pd.read_csv('daily.csv')\ntotal_A = df['A'].sum()\ntotal_B = df['B'].sum()\ntotal_n = total_A + total_B\n\np_scipy = binomtest(total_A, total_n, p0=0.5, alternative='two-sided').pvalue\np_sm = sm_binom_test(total_A, total_n, p=0.5, alternative='two-sided').pvalue\n\nprint(f\"Scipy p-value: {p_scipy}\")\nprint(f\"Statsmodels p-value: {p_sm}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 3816, in get_loc\n    return self._engine.get_loc(casted_key)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pandas/_libs/index.pyx\", line 172, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/index.pyx\", line 201, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/hashtable_class_helper.pxi\", line 7726, in pandas._libs.hashtable.PyObjectHashTable.get_item\n  File \"pandas/_libs/hashtable_class_helper.pxi\", line 7734, in pandas._libs.hashtable.PyObjectHashTable.get_item\nKeyError: 'A'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'A'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import binomtest\nfrom statsmodels.stats.proportion import binom_test as sm_binom_test\n\ndf = pd.read_csv('daily.csv')\nprint(\"Columns in CSV:\", df.columns.tolist())\ntotal_A = df.iloc[:, 0].sum()  # Use first column for A\ntotal_B = df.iloc[:, 1].sum()  # Use second column for B\ntotal_n = total_A + total_B\n\np_scipy = binomtest(total_A, total_n, p0=0.5, alternative='two-sided').pvalue\np_sm = sm_binom_test(total_A, total_n, p=0.5, alternative='two-sided').pvalue\n\nprint(f\"Scipy p-value: {p_scipy}\")\nprint(f\"Statsmodels p-value: {p_sm}\")",
+  "output": "Columns in CSV: ['day', 'prefer_a', 'prefer_b']\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\nTypeError: binomtest() got an unexpected keyword argument 'p0'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import binomtest\nfrom statsmodels.stats.proportion import binom_test as sm_binom_test\n\ndf = pd.read_csv('daily.csv')\ntotal_A = df['prefer_a'].sum()\ntotal_B = df['prefer_b'].sum()\ntotal_n = total_A + total_B\n\np_scipy = binomtest(total_A, total_n, p=0.5, alternative='two-sided').pvalue\np_sm = sm_binom_test(total_A, total_n, p=0.5, alternative='two-sided').pvalue\n\nprint(f\"Scipy p-value: {p_scipy}\")\nprint(f\"Statsmodels p-value: {p_sm}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\nTypeError: binom_test() got an unexpected keyword argument 'p'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import binomtest\nfrom statsmodels.stats.proportion import binom_test as sm_binom_test\n\ndf = pd.read_csv('daily.csv')\ntotal_A = df['prefer_a'].sum()\ntotal_B = df['prefer_b'].sum()\ntotal_n = total_A + total_B\n\np_scipy = binomtest(total_A, total_n, p=0.5, alternative='two-sided').pvalue\np_sm = sm_binom_test(total_n, prop=0.5, count=total_A, alternative='two-sided').pvalue\n\nprint(f\"Scipy p-value: {p_scipy}\")\nprint(f\"Statsmodels p-value: {p_sm}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\nTypeError: binom_test() got multiple values for argument 'count'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import binomtest\nfrom statsmodels.stats.proportion import binom_test as sm_binom_test\n\ndf = pd.read_csv('daily.csv')\ntotal_A = df['prefer_a'].sum()\ntotal_B = df['prefer_b'].sum()\ntotal_n = total_A + total_B\n\n# Scipy binomtest (corrected parameter name)\np_scipy = binomtest(total_A, total_n, p=0.5, alternative='two-sided').pvalue\n\n# Statsmodels binom_test (correct parameters)\np_sm = sm_binom_test(count=total_A, nobs=total_n, prop=0.5, alternative='two-sided').pvalue\n\nprint(f\"Scipy p-value: {p_scipy}\")\nprint(f\"Statsmodels p-value: {p_sm}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\nAttributeError: 'numpy.float64' object has no attribute 'pvalue'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import binomtest\nfrom statsmodels.stats.proportion import binom_test as sm_binom_test\n\ndf = pd.read_csv('daily.csv')\ntotal_A = df['prefer_a'].sum()\ntotal_B = df['prefer_b'].sum()\ntotal_n = total_A + total_B\n\n# Scipy binomtest (corrected parameter name)\np_scipy = binomtest(total_A, total_n, p=0.5, alternative='two-sided').pvalue\n\n# Statsmodels binom_test (correct parameters, no .pvalue needed)\np_sm = sm_binom_test(count=total_A, nobs=total_n, prop=0.5, alternative='two-sided')\n\nprint(f\"Scipy p-value: {p_scipy}\")\nprint(f\"Statsmodels p-value: {p_sm}\")",
+  "output": "Scipy p-value: 0.02608595568600793\nStatsmodels p-value: 0.02608595568600793\n"
+ }
+]

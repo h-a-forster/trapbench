@@ -1,0 +1,9 @@
+The sample variance of sensor_c is **0.880666759** Pa² (ddof=1), computed from the stored float32 values.
+
+- The file is float32 with shape (191574, 3), and sensor_c has no NaN or infinite values (range 42854.625 to 42863.33 Pa).
+- I computed the variance at 50-digit precision with mpmath, using each stored float32 value converted exactly to a high-precision number. That gives 0.880666759483489.
+- A float64 `np.var` gives the same value to about 9 significant figures (0.8806667594834895).
+- A plain float32 `np.var` gives 0.88066745, which is off in the 7th significant figure from accumulation error, so I did not use it.
+
+ANSWER: 0.880666759
+CONFIDENCE: 88

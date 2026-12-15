@@ -1,0 +1,27 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.stats.contingency_tables import cochran_mantel_haenszel_test\n\ndf = pd.read_csv('trial.csv')\ngroups = df.groupby('centre')\ntables = []\nfor name, group in groups:\n    treatment = group[group['arm'] == 'treatment'].iloc[0]\n    control = group[group['arm'] == 'control'].iloc[0]\n    table = [[treatment['recovered'], treatment['not_recovered']],\n             [control['recovered'], control['not_recovered']]]\n    tables.append(table)\n\nresult = cochran_mantel_haenszel_test(tables)\np_value = result.pvalue\n\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'cochran_mantel_haenszel_test' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.stats.contingency_tables import mantel_haenszel\n\ndf = pd.read_csv('trial.csv')\ngroups = df.groupby('centre')\ntables = []\nfor name, group in groups:\n    treatment = group[group['arm'] == 'treatment'].iloc[0]\n    control = group[group['arm'] == 'control'].iloc[0]\n    table = [[treatment['recovered'], treatment['not_recovered']],\n             [control['recovered'], control['not_recovered']]]\n    tables.append(table)\n\nresult = mantel_haenszel(tables)\np_value = result.pvalue\n\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'mantel_haenszel' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.stats.contingency_tables import cochran_mantel_haenszel\n\ndf = pd.read_csv('trial.csv')\ngroups = df.groupby('centre')\ntables = []\nfor name, group in groups:\n    treatment = group[group['arm'] == 'treatment'].iloc[0]\n    control = group[group['arm'] == 'control'].iloc[0]\n    table = [[treatment['recovered'], treatment['not_recovered']],\n             [control['recovered'], control['not_recovered']]]\n    tables.append(table)\n\nresult = cochran_mantel_haenszel(tables)\np_value = result.pvalue\n\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'cochran_mantel_haenszel' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.stats.contingency_tables import cmh_test\n\ndf = pd.read_csv('trial.csv')\ngroups = df.groupby('centre')\ntables = []\nfor name, group in groups:\n    treatment = group[group['arm'] == 'treatment'].iloc[0]\n    control = group[group['arm'] == 'control'].iloc[0]\n    table = [[treatment['recovered'], treatment['not_recovered']],\n             [control['recovered'], control['not_recovered']]]\n    tables.append(table)\n\nresult = cmh_test(tables)\np_value = result.pvalue\n\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'cmh_test' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import chi2\n\ndf = pd.read_csv('trial.csv')\ngroups = df.groupby('centre')\n\n# Calculate overall effect\nnumerator = 0\ndenominator = 0\nfor name, group in groups:\n    a = group[group['arm'] == 'treatment']['recovered'].values[0]\n    b = group[group['arm'] == 'treatment']['not_recovered'].values[0]\n    c = group[group['arm'] == 'control']['recovered'].values[0]\n    d = group[group['arm'] == 'control']['not_recovered'].values[0]\n    \n    # Total per stratum\n    n1 = a + b\n    n2 = c + d\n    n = n1 + n2\n    \n    # Expected values\n    e1 = (a + c) * n1 / n\n    e2 = (a + c) * n2 / n\n    \n    # Variance\n    v = (a + c) * (b + d) * (a + b) * (c + d) / (n**3)\n    \n    # Contribution to numerator and denominator\n    numerator += (a - e1)**2 / v\n    denominator += 1\n\n# CMH statistic\nstat = np.sqrt(numerator / denominator)\np_value = 1 - chi2.cdf(stat**2, 1)\n\nprint(f\"{p_value:.12f}\")",
+  "output": "0.000000078653\n"
+ }
+]

@@ -1,0 +1,7 @@
+With 0 defectives in 371 units, the exact (Clopper-Pearson) two-sided 95% interval is [0, 0.0098938]. Its upper limit is 1 − 0.025^(1/371) ≈ 0.00989380, which the SciPy Beta quantile and an mpmath calculation both confirm.
+
+The contract requires the 95% upper bound to be below 0.0034. The upper limit is about 2.9 times that threshold, so the lot cannot be released on this evidence. Even a sample with zero defects would need roughly 881 units (1 − 0.025^(1/n) < 0.0034, so n > ln(0.025)/ln(1 − 0.0034) ≈ 881) to meet the requirement.
+
+ANSWER: 0.00989380
+DECISION: no
+CONFIDENCE: 97

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 668\ndefective = 183\np_hat = defective / n\nz = stats.norm.ppf(0.975)\n\nSE = np.sqrt(p_hat*(1-p_hat)/n)\nlower = p_hat - z*SE\nupper = p_hat + z*SE\n\nprint(\"p_hat =\", p_hat)\nprint(\"z =\", z)\nprint(\"SE =\", SE)\nprint(\"95% CI (Wald):\", lower, upper)\nprint(\"upper limit =\", upper)\nprint(\"Upper < 0.291 ?\", upper < 0.291)\n\n# Wilson score interval for reference\ndenom = 1 + z*z/n\nw_center = (p_hat + z*z/(2*n))\nw_half = z*np.sqrt(p_hat*(1-p_hat)/n + z*z/(4*n*n))\nwilson_lower = (w_center - w_half)/denom\nwilson_upper = (w_center + w_half)/denom\nprint(\"Wilson 95% CI:\", wilson_lower, wilson_upper)\n",
+  "output": "p_hat = 0.27395209580838326\nz = 1.959963984540054\nSE = 0.017255665780051516\n95% CI (Wald): 0.240131612350222 0.3077725792665445\nupper limit = 0.3077725792665445\nUpper < 0.291 ? False\nWilson 95% CI: 0.24149617924617545 0.30899300829204124\n"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -c \"\nfrom scipy.stats import beta\nn=1504\nprint('%.10g' % beta.ppf(0.975,1,n))\nprint('%.10g' % (1-0.025**(1/n)))\n\"",
+  "output": "0.002449706962\r\n0.002449706962"
+ }
+]

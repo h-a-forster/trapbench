@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.load(\"readings.npy\")\nprint(\"shape:\", data.shape)\nprint(\"dtype:\", data.dtype)\n\nsensor_b = data[:, 1]\nvar_b = np.var(sensor_b, ddof=1)\nprint(\"sensor_b variance (ddof=1):\", var_b)\n",
+  "output": "shape: (166763, 3)\ndtype: float32\nsensor_b variance (ddof=1): 25.094582\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.load(\"readings.npy\")\nsensor_b = data[:, 1]\nprint(\"stored dtype:\", sensor_b.dtype)\n\n# Method 1: np.var default (may upcast to float64 internally)\nv1 = np.var(sensor_b, ddof=1)\n\n# Method 2: manual computation in float64\nmean = sensor_b.astype(np.float64).mean()\nv2 = ((sensor_b.astype(np.float64) - mean)**2).sum() / (sensor_b.size - 1)\n\n# Method 3: using statsmodels\nfrom statsmodels.stats.weightedstats import WVar\n# simpler: use scipy\nfrom scipy import stats\nv3 = stats.variance(sensor_b, ddof=1)\n\nprint(\"np.var:\", v1)\nprint(\"manual float64:\", v2)\nprint(\"scipy:\", v3)\n\n# Also check the raw float32 mean\nprint(\"mean float32:\", sensor_b.mean())\nprint(\"mean float64:\", sensor_b.astype(np.float64).mean())\n",
+  "output": "stored dtype: float32\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nModuleNotFoundError: No module named 'statsmodels.stats.weightedstats'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy import stats\n\ndata = np.load(\"readings.npy\")\nsensor_b = data[:, 1]\n\nv1 = np.var(sensor_b, ddof=1)\nmean = sensor_b.astype(np.float64).mean()\nv2 = ((sensor_b.astype(np.float64) - mean)**2).sum() / (sensor_b.size - 1)\nv3 = stats.variance(sensor_b.astype(np.float64), ddof=1)\nv4 = stats.variance(sensor_b, ddof=1)\n\nprint(\"np.var float32 input:\", v1)\nprint(\"manual float64:\", v2)\nprint(\"scipy float64:\", v3)\nprint(\"scipy float32 input:\", v4)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\nAttributeError: module 'scipy.stats' has no attribute 'variance'. Did you mean: 'Covariance'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.load(\"readings.npy\")\nsensor_b = data[:, 1]\n\n# np.var on float32 (may compute in float32 or upcast)\nv_np = np.var(sensor_b, ddof=1)\n\n# Manual in float64 (most numerically stable, canonical)\ns64 = sensor_b.astype(np.float64)\nmean = s64.mean()\nv_manual = ((s64 - mean) ** 2).sum() / (s64.size - 1)\n\n# Another manual approach via sum of squares\nn = s64.size\nsum_x = s64.sum()\nsum_x2 = (s64 ** 2).sum()\nv_alt = (sum_x2 - sum_x ** 2 / n) / (n - 1)\n\nprint(\"np.var (ddof=1):\", v_np)\nprint(\"manual float64:\", v_manual)\nprint(\"alt float64:\", v_alt)\nprint(\"n:\", n)\n",
+  "output": "np.var (ddof=1): 25.094582\nmanual float64: 25.094574384650244\nalt float64: 25.094574528369773\nn: 166763\n"
+ }
+]

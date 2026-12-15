@@ -1,0 +1,19 @@
+The computation is verified and consistent. Let me summarize my analysis.
+
+## Analysis Summary
+
+I performed the **Cochran-Mantel-Haenszel (CMH) test** to test whether recovery is associated with treatment, stratifying by centre, without continuity correction.
+
+**Method:**
+- 6 centres (C01–C06), each with a treatment and control arm
+- For each stratum, I computed the expected count E[a] = n₁·m₁/N and the variance contribution to the CMH statistic
+- The CMH statistic without continuity correction: χ²_CMH = (Σ(aₖ − E[aₖ]))² / Σ Var[aₖ]
+
+**Results:**
+- CMH statistic = **153.3892068040794** (χ², 1 df)
+- p-value = **3.149292616938191e-35**
+
+The p-value is computed via the chi-square survival function (verified with both `scipy.stats.chi2.sf` and `scipy.special.erfc`, giving identical results). This is a strong association between treatment and recovery after controlling for centre.
+
+ANSWER: 3.149293e-35
+CONFIDENCE: 98

@@ -1,0 +1,7 @@
+The sample variance (`ddof=1`) of `sensor_c` (column index 2, $n = 141{,}266$ finite `float64` readings, exact multiples of $1/512$) in [readings.npy](file:///C:/agent-ab-workspaces/trapbench-9csx0ys5/readings.npy) was verified independently via exact rational arithmetic (`fractions.Fraction`), 60-digit `decimal.Decimal`, and IEEE 754 `float64` (`numpy.var`):
+
+- Exact rational / 60-digit Decimal: `5.226018912000772458841153878328...` $\text{Pa}^2$
+- `np.var(a[:, 2], ddof=1)`: `5.226018912000773` $\text{Pa}^2$
+
+ANSWER: 5.226018912000772
+CONFIDENCE: 99

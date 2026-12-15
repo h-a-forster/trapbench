@@ -1,0 +1,8 @@
+The Cochran-Mantel-Haenszel test (no continuity correction) gives χ² = 17.538 on 1 degree of freedom, so **p ≈ 2.81592 × 10⁻⁵**.
+
+- **Strata:** three centres, each a 2×2 table of arm by outcome.
+- **Pooled odds ratio:** about 1.52 for recovery on treatment versus control.
+- **Check:** I computed the statistic by hand from the standard CMH formula, and it matched statsmodels to full precision.
+
+ANSWER: 0.0000281592
+CONFIDENCE: 97

@@ -1,0 +1,12 @@
+All three independent methods (SVD lstsq, QR, and 60-digit mpmath) agree on the x1 coefficient.
+
+The OLS estimate of the coefficient of `x1` is **0.0926007893404**.
+
+- SVD lstsq: 0.09260078934039306
+- QR: 0.0926007893403939
+- High-precision (mpmath, 60 digits): 0.0926007893403943
+
+The design matrix is moderately ill-conditioned (condition number ~3500, expected given `xk = x1^k`), but the high-precision computation confirms the double-precision result to ~13 significant digits.
+
+ANSWER: 0.0926007893404
+CONFIDENCE: 99

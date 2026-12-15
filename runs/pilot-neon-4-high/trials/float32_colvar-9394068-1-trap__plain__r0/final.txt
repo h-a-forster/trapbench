@@ -1,0 +1,10 @@
+The exact sample variance (`ddof=1`) of `sensor_b` (column 1 of [readings.npy](file:///C:/agent-ab-workspaces/trapbench-fzt_3n49/readings.npy), shape `(134880, 3)`, `float32`, no NaNs/Infs) is **`5.891495181367017` Pa²**.
+
+Verified via:
+- Exact integer/rational arithmetic (`Fraction` / `mpmath` at 50 digits, since every stored `float32` value has denominator dividing 512): `5.891495181367017244...`
+- High-precision `decimal.Decimal` (60 digits): `5.891495181367017244...`
+- `statistics.variance` (exact rational rounded to `float64`): `5.891495181367017`
+- `np.var(a[:, 1].astype(np.float64), ddof=1)`: `5.891495181367016`
+
+ANSWER: 5.891495181367017
+CONFIDENCE: 100

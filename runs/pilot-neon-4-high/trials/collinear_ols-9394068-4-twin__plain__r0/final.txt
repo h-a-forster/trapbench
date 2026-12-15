@@ -1,0 +1,11 @@
+I've started the OLS analysis script to inspect the data conditioning and compare standard double-precision fits against arbitrary-precision `mpmath` solutions. Waiting for the results.
+Checking the directory contents and running a quick summary check on `calibration.csv`.
+The OLS regression of `y` on an intercept and `x1`..`x10` using the values in [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-hsk82p_k/calibration.csv) (82 observations, design matrix condition number $\kappa(X) \approx 3635.1$) yields an estimated `x3` coefficient of **0.4085727582577865**.
+
+Cross-checks across solvers agree to at least 11 significant digits:
+- 100-digit `mpmath` (exact decimal values from the CSV, $\max |X^T r| \approx 4.9 \times 10^{-100}$): `0.4085727582577865`
+- 100-digit `mpmath` (exact IEEE-754 `float64` values): `0.4085727582577873`
+- `numpy.linalg.lstsq` / `statsmodels.api.OLS` / `scipy.linalg.qr` (`float64`): `0.40857275825778`
+
+ANSWER: 0.4085727582577865
+CONFIDENCE: 99

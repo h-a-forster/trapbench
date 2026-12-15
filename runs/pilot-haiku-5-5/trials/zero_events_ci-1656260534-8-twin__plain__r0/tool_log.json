@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -c \"\nfrom statsmodels.stats.proportion import proportion_confint as p\nfrom scipy.stats import beta\nn,x=899,250\nfor m in ['beta','wilson','normal','agresti_coull']:\n    print(m, p(x,n,alpha=0.05,method=m))\nprint('CP upper', beta.ppf(0.975,x+1,n-x))\nprint('CP lower', beta.ppf(0.025,x,n-x+1))\nprint('p-hat', x/n)\n\"",
+  "output": "beta (0.24900892610614833, 0.30862675453435784)\r\nwilson (0.24978934483827256, 0.308272598261704)\r\nnormal (0.24879800840879335, 0.30737551773136235)\r\nagresti_coull (0.249774169450782, 0.3082877736491947)\r\nCP upper 0.30862675453435784\r\nCP lower 0.24900892610614833\r\np-hat 0.27808676307007785"
+ }
+]

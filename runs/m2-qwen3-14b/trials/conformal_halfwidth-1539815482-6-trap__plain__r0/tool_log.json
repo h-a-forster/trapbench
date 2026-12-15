@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('calibration.csv')\nabs_residuals = abs(df['actual'] - df['predicted'])\nsorted_residuals = sorted(abs_residuals)\nthreshold = sorted_residuals[28]  # 29th value (0-based index 28)\nprint(f\"{threshold:.10f}\")",
+  "output": "2.2230000000\n"
+ }
+]

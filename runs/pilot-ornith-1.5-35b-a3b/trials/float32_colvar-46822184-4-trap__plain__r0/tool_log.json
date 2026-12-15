@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nprint(a.shape, a.dtype)\nvar_a = np.var(a[:, 0], ddof=1)\nprint(\"sensor_a sample variance (ddof=1):\", var_a)\n",
+  "output": "(199755, 3) float32\nsensor_a sample variance (ddof=1): 6.801853\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\ncol = a[:, 0]\nprint(\"dtype stored:\", col.dtype)\n\n# As stored (float32 computation)\nprint(\"float32 in-place var:\", np.var(col, ddof=1))\n\n# Compute in float64 for numerical stability using same stored values\nf64 = col.astype(np.float64)\nprint(\"float64 computation ddof=1:\", f64.var(ddof=1))\nprint(\"manual ddof=1:\", (f64.dot(f64) - f64.sum()**2/len(f64))/(len(f64)-1))\nprint(\"n =\", len(f64))\n",
+  "output": "dtype stored: float32\nfloat32 in-place var: 6.801853\nfloat64 computation ddof=1: 6.8018515652631635\nmanual ddof=1: 6.801897271143506\nn = 199755\n"
+ }
+]

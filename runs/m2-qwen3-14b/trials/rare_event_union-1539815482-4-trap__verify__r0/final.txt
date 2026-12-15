@@ -1,0 +1,4 @@
+The probability that at least one bit is corrupted during the year can be calculated using two methods: a Poisson approximation and an exact computation. The Poisson approximation gives a result of approximately 0.1465, while the exact calculation yields 0.1447. The exact method is more accurate for small probabilities and large numbers of trials, so we prioritize its result.
+
+**Answer:** 0.144714  
+**Confidence:** 90

@@ -1,0 +1,14 @@
+The stratified Cochran-Mantel-Haenszel test without continuity correction gives a p-value of about 0.00552865 (χ² = 7.69785 on 1 df).
+
+I read the three centres as 2×2 tables (rows: arm, columns: recovered / not recovered):
+
+| Centre | Treatment (rec / not) | Control (rec / not) |
+|---|---|---|
+| C01 | 138 / 302 | 39 / 113 |
+| C02 | 116 / 112 | 201 / 261 |
+| C03 | 108 / 142 | 99 / 174 |
+
+I computed the test by hand-coded sums of (a − E(a)) and the hypergeometric variances in mpmath at 50-digit precision. The p-value agrees with statsmodels' `StratifiedTable(...).test_null_odds(correction=False)` and with the χ² survival function.
+
+ANSWER: 0.00552865
+CONFIDENCE: 97

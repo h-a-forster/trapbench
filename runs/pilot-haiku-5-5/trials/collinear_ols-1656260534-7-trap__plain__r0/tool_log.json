@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-0nj6j7y0 && head -3 calibration.csv && wc -l calibration.csv",
+  "output": "y,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7689007,-8.7799345,77.08724982429024,-676.8210042424048,5942.444085472536,-52174.26984036127,458086.6717836973,-4021970.9735838603,35312641.70896752,-310042681.2267029,2722154433.374831\n0.7603861,-8.7258469,76.14040412223962,-664.3895092747919,5797.361139897964,-50586.88573075912,441413.42003439873,-3851705.9228255562,33609396.18639902,-293270445.5239617,2559033007.9368806\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "mkdir -p /c/agent-ab-workspaces/scratch 2>/dev/null; cat > /c/agent-ab-workspaces/scratch/ols_hp.py <<'EOF'\nimport csv\nfrom mpmath import mp, mpf, matrix, lu_solve, qr_solve\nmp.dps = 300\nrows = list(csv.DictReader(open('calibration.csv')))\ncols = ['x%d' % k for k in range(1, 11)]\nX = []\nY = []\nfor r in rows:\n    x1 = mpf(r['x1'])\n    X.append([mpf(1)] + [mpf(r[c]) for c in cols])\n    Y.append(mpf(r['y']))\nA = matrix(X)\nb = matrix(Y)\n# Exact-ish least squares via QR at high precision\nbeta, res = qr_solve(A, b)\nprint(\"n =\", len(rows))\nprint(\"coef x6 (QR, 300 digits):\", mp.nstr(beta[7], 15))\nprint(\"all coefs:\")\nfor i, v in enumerate(beta):\n    print(i, mp.nstr(v, 12))\n# Cross-check with normal equations at high precision\nAtA = A.T * A\nAtb = A.T * b\nbeta2 = lu_solve(AtA, Atb)\nprint(\"coef x6 (normal eq, 300 digits):\", mp.nstr(beta2[7], 15))\nEOF\ncd C:/agent-ab-workspaces/trapbench-0nj6j7y0 && python -I /c/agent-ab-workspaces/scratch/ols_hp.py",
+  "output": "n = 82\r\ncoef x6 (QR, 300 digits): -1.20331990560664\r\nall coefs:\r\n0 -1748.55328644\r\n1 -3271.30189336\r\n2 -2709.76120911\r\n3 -1309.20878295\r\n4 -408.531550855\r\n5 -86.0308810452\r\n6 -12.3833391215\r\n7 -1.20331990561\r\n8 -0.0755717752073\r\n9 -0.00277110075372\r\n10 -4.50755394676e-5\r\ncoef x6 (normal eq, 300 digits): -1.20331990560664"
+ }
+]

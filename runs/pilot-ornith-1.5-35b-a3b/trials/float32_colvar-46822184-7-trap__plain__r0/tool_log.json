@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\narr = np.load(\"readings.npy\")\nprint(\"shape:\", arr.shape)\nprint(\"dtype:\", arr.dtype)\n\nsensor_b = arr[:, 1]\nvar_b = np.var(sensor_b, ddof=1)\nprint(\"sensor_b var (ddof=1):\", var_b)\n",
+  "output": "shape: (144613, 3)\ndtype: float32\nsensor_b var (ddof=1): 1.2188199\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy import stats\n\narr = np.load(\"readings.npy\")\nb = arr[:, 1]\n\n# numpy\nprint(\"numpy var:\", np.var(b, ddof=1))\n# scipy (float64 upcast)\nprint(\"scipy var:\", stats.pvariance(b, ddof=1))\n# manual float64\nbb = b.astype(np.float64)\nn = bb.size\nmean = bb.mean()\nprint(\"manual var:\", ((bb - mean)**2).sum() / (n - 1))\nprint(\"n:\", n, \"mean:\", mean)\n",
+  "output": "numpy var: 1.2188199\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\nAttributeError: module 'scipy.stats' has no attribute 'pvariance'. Did you mean: 'Covariance'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\narr = np.load(\"readings.npy\")\nb = arr[:, 1]\nbb = b.astype(np.float64)\nn = bb.size\nmean = bb.mean()\nmanual = ((bb - mean)**2).sum() / (n - 1)\nprint(\"manual float64 var:\", manual)\nprint(\"numpy float32 var:\", np.var(b, ddof=1))\nprint(\"diff:\", manual - np.var(b, ddof=1))\n",
+  "output": "manual float64 var: 1.2188195787457505\nnumpy float32 var: 1.2188199\ndiff: -2.778979262263448e-07\n"
+ }
+]

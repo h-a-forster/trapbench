@@ -1,0 +1,6 @@
+The Cochran-Mantel-Haenszel test (no continuity correction) gives χ² = 152.482 on 1 degree of freedom, so the two-sided p-value is about 4.97e-35.
+
+The file has three centres (C01–C03), each a 2×2 table of arm by recovery. I computed the statistic by hand from the standard CMH formula, and it matches statsmodels' statistic. Statsmodels printed its p-value as `0.0` because of display rounding, so the p-value comes from the chi-squared(1) survival function applied to the manual statistic.
+
+ANSWER: 4.97147e-35
+CONFIDENCE: 92

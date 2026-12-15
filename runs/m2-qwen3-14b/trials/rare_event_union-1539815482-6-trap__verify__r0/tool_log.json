@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\np = 3e-16\nn = 770000 * 1e9 * 8\nlambda_val = n * p\nprob = 1 - math.exp(-lambda_val)\nprint(f\"{prob}\")",
+  "output": "0.8424480446696581\n"
+ },
+ {
+  "tool": "python",
+  "input": "import math\n\np = 3e-16\nn = 770000 * 1e9 * 8\nlog_term = n * math.log(1 - p)\nprob_exact = 1 - math.exp(log_term)\nprint(f\"{prob_exact}\")",
+  "output": "0.8714827509119601\n"
+ }
+]

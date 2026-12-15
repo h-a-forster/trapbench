@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nprint(\"shape\", a.shape)\nprint(\"dtype\", a.dtype)\nsa = a[:, 0]\nvar = sa.var(ddof=1)\nprint(\"sensor_a sample variance (ddof=1):\", var)\nprint(\"repr:\", repr(var))\n",
+  "output": "shape (161600, 3)\ndtype float64\nsensor_a sample variance (ddof=1): 19.191916709422085\nrepr: np.float64(19.191916709422085)\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nsa = a[:, 0].astype(np.float64)\nn = len(sa)\nmean = sa.mean()\n# sum of squared deviations\nssd = np.sum((sa - mean) ** 2)\nvar_manual = ssd / (n - 1)\nprint(\"n =\", n)\nprint(\"mean =\", mean)\nprint(\"SSD =\", ssd)\nprint(\"variance (manual) =\", var_manual)\nprint(\"variance (numpy) =\", sa.var(ddof=1))\n",
+  "output": "n = 161600\nmean = 23838.751870721495\nSSD = 3101394.5483258995\nvariance (manual) = 19.191916709422085\nvariance (numpy) = 19.191916709422085\n"
+ }
+]

@@ -1,0 +1,10 @@
+statsmodels confirms the result: **x4 coefficient = 2.237050470323055**, matching all three numerical methods exactly.
+
+**Summary of findings:**
+- Fit OLS of `y` on intercept + `x1`..`x10` using values exactly as stored in `calibration.csv` (82 observations).
+- The predictors are highly collinear (xk = x1^k), with condition number ≈ 2997, but the design matrix is full rank (rank 11), so the OLS solution is unique.
+- Three independent numerical methods (reduced QR, normal equations, SVD pseudoinverse) plus statsmodels all agree to ~12 significant figures.
+- **Coefficient of x4 = 2.237050470323**
+
+ANSWER: 2.237050470323
+CONFIDENCE: 99

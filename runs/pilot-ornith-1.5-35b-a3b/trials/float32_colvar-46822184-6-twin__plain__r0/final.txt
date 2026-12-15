@@ -1,0 +1,8 @@
+The two independent methods agree to ~12 significant digits:
+- numpy two-pass: `1.1324852321289942`
+- Welford online: `1.1324852321285634`
+
+The sample variance of sensor_a (ddof=1) is confirmed at approximately `1.132485232129` Pa².
+
+ANSWER: 1.13249e0
+CONFIDENCE: 99

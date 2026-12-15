@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-7a2yo0k8 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-7a2yo0k8\"; python -I -c \"\nimport numpy as np\na=np.load('readings.npy',allow_pickle=False)\nprint(a.shape,a.dtype)\nb=a[:,1]\nprint('nan',np.isnan(b).sum(),'inf',np.isinf(b).sum())\nprint(b[:5],b.min(),b.max())\nprint('ddof1 float64 values', np.var(b.astype(np.float64),ddof=1))\nprint('native', np.var(b,ddof=1))\n\"",
+  "output": "(131814, 3) float64\r\nnan 0 inf 0\r\n[17489.140625   17499.08007812 17499.46289062 17494.34179688\r\n 17497.49414062] 17485.17578125 17508.078125\r\nddof1 float64 values 6.269307415651314\r\nnative 6.269307415651314"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-7a2yo0k8\"; python -I -c \"\nimport numpy as np, mpmath as mp\nmp.mp.dps=50\na=np.load('readings.npy')\nb=[mp.mpf(float(x)) for x in a[:,1]]\nn=len(b); m=sum(b)/n\nv=sum((x-m)**2 for x in b)/(n-1)\nprint(mp.nstr(v,15))\n\"",
+  "output": "6.26930741565132"
+ }
+]

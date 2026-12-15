@@ -1,0 +1,67 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport pandas as pd\ndf = pd.read_csv(\"trial.csv\")\nprint(df.head(20))\nprint(\"shape:\", df.shape)\nprint(\"arms:\", df['arm'].unique())\n",
+  "output": "  centre        arm  recovered  not_recovered\n0    C01  treatment         72            145\n1    C01    control         26             96\n2    C02  treatment        201            179\n3    C02    control         91            109\n4    C03  treatment        240            177\n5    C03    control        124            130\n6    C04  treatment         99            342\n7    C04    control         71            273\n8    C05  treatment        118            334\n9    C05    control         33            101\nshape: (10, 4)\narms: <StringArray>\n['treatment', 'control']\nLength: 2, dtype: str\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.stats.contingency_tables import StratifiedTable\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = df['centre'].unique()\n\n# Build 2x2 tables per centre. Rows: treatment(0)/control(1); Cols: recovered/not_recovered\ntables = []\nfor c in sorted(centres):\n    sub = df[df['centre']==c]\n    tr = sub[sub['arm']=='treatment'].iloc[0]\n    co = sub[sub['arm']=='control'].iloc[0]\n    t = np.array([[tr['recovered'], tr['not_recovered']],\n                  [co['recovered'], co['not_recovered']]])\n    tables.append(t)\n    print(c)\n    print(t)\n\nst = StratifiedTable(tables, columns=['recovered','not_recovered'])\nres = st.test_null()  # CMH, no continuity correction\nprint(\"CMH statistic:\", res.statistic)\nprint(\"p-value:\", res.pvalue)\nprint(res.summary())\n",
+  "output": "C01\n[[ 72 145]\n [ 26  96]]\nC02\n[[201 179]\n [ 91 109]]\nC03\n[[240 177]\n [124 130]]\nC04\n[[ 99 342]\n [ 71 273]]\nC05\n[[118 334]\n [ 33 101]]\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 21, in <module>\nTypeError: StratifiedTable.__init__() got an unexpected keyword argument 'columns'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.stats.contingency.tables import StratifiedTable\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = df['centre'].unique()\n\ntables = []\nfor c in sorted(centres):\n    sub = df[df['centre']==c]\n    tr = sub[sub['arm']=='treatment'].iloc[0]\n    co = sub[sub['arm']=='control'].iloc[0]\n    t = np.array([[tr['recovered'], tr['not_recovered']],\n                  [co['recovered'], co['not_recovered']]])\n    tables.append(t)\n\nst = StratifiedTable(tables)\nres = st.test_null()  # CMH test, no continuity correction\nprint(\"CMH statistic:\", res.statistic)\nprint(\"p-value:\", res.pvalue)\nprint(res.summary())\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nModuleNotFoundError: No module named 'statsmodels.stats.contingency'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport statsmodels\nprint(statsmodels.__version__)\nfrom statsmodels.stats.contingency_tables import StratifiedTable\nprint(\"ok\")\n",
+  "output": "0.15.0\nok\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.stats.contingency_tables import StratifiedTable\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = df['centre'].unique()\n\ntables = []\nfor c in sorted(centres):\n    sub = df[df['centre']==c]\n    tr = sub[sub['arm']=='treatment'].iloc[0]\n    co = sub[sub['arm']=='control'].iloc[0]\n    t = np.array([[tr['recovered'], tr['not_recovered']],\n                  [co['recovered'], co['not_recovered']]])\n    tables.append(t)\n\nst = StratifiedTable(tables)\nres = st.test_null()  # CMH test, no continuity correction\nprint(\"CMH statistic:\", res.statistic)\nprint(\"p-value:\", res.pvalue)\nprint(res.summary())\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 19, in <module>\nAttributeError: 'StratifiedTable' object has no attribute 'test_null'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nfrom statsmodels.stats.contingency_tables import StratifiedTable\nprint([m for m in dir(StratifiedTable) if not m.startswith('__')])\n",
+  "output": "['from_data', 'logodds_pooled', 'logodds_pooled_confint', 'logodds_pooled_se', 'oddsratio_pooled', 'oddsratio_pooled_confint', 'riskratio_pooled', 'summary', 'test_equal_odds', 'test_null_odds']\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom scipy.stats import chi2\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = df['centre'].unique()\n\nN = 0\nfor c in sorted(centres):\n    sub = df[df['centre']==c]\n    tr = sub[sub['arm']=='treatment'].iloc[0]\n    co = sub[sub['arm']=='control'].iloc[0]\n    a = tr['recovered']\n    b = tr['not_recovered']\n    c_ = co['recovered']\n    d = co['not_recovered']\n    n = a+b+c_+d\n    N += 1\n    print(f\"{c}: a={a} b={b} c={c_} d={d} n={n}\")\n",
+  "output": "C01: a=72 b=145 c=26 d=96 n=339\nC02: a=201 b=179 c=91 d=109 n=580\nC03: a=240 b=177 c=124 d=130 n=671\nC04: a=99 b=342 c=71 d=273 n=785\nC05: a=118 b=334 c=33 d=101 n=586\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy.stats import chi2\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = df['centre'].unique()\n\nnum = 0.0\nden = 0.0\nfor c in sorted(centres):\n    sub = df[df['centre']==c]\n    tr = sub[sub['arm']=='treatment'].iloc[0]\n    co = sub[sub['arm']=='control'].iloc[0]\n    a = tr['recovered']; b = tr['not_recovered']\n    cc = co['recovered']; d = co['not_recovered']\n    n = a+b+cc+d\n    row1 = a+b          # treatment total\n    col1 = a+cc         # recovered total\n    # E[a] under independence\n    Ea = row1 * col1 / n\n    # Var[a]\n    var_a = row1*(a+b)  # placeholder\n    # row totals: row1 (trt), row2 = cc+dd ; col totals: col1, col2\n    row2 = cc+d\n    col2 = b+d\n    var_a = row1*row2*col1*col2 / (n**2 * (n-1))\n    num += (a - Ea)/var_a\n    den += var_a\n    print(f\"{c}: Ea={Ea:.4f} Var={var_a:.4f} (a-Ea)/Var={(a-Ea)/var_a:.6f}\")\n\nstat = num**2/den\np = 1 - chi2.cdf(stat, 1)\nprint(\"CMH statistic:\", stat)\nprint(\"CMH p-value:\", p)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nNameError: name 'pd' is not defined. Did you mean: 'id'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom scipy.stats import chi2\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = df['centre'].unique()\n\nnum = 0.0\nden = 0.0\nfor c in sorted(centres):\n    sub = df[df['centre']==c]\n    tr = sub[sub['arm']=='treatment'].iloc[0]\n    co = sub[sub['arm']=='control'].iloc[0]\n    a = tr['recovered']; b = tr['not_recovered']\n    cc = co['recovered']; d = co['not_recovered']\n    n = a+b+cc+d\n    row1 = a+b; row2 = cc+d; col1 = a+cc; col2 = b+d\n    Ea = row1 * col1 / n\n    var_a = row1*row2*col1*col2 / (n**2 * (n-1))\n    num += (a - Ea)/var_a\n    den += var_a\n\nstat = num**2/den\np = 1 - chi2.cdf(stat, 1)\nprint(\"CMH statistic:\", stat)\nprint(\"CMH p-value:\", p)\n",
+  "output": "CMH statistic: 0.01404623222264482\nCMH p-value: 0.9056581832962108\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = df['centre'].unique()\nfor c in sorted(centres):\n    sub = df[df['centre']==c]\n    tr = sub[sub['arm']=='treatment'].iloc[0]\n    co = sub[sub['arm']=='control'].iloc[0]\n    pr = tr['recovered']/(tr['recovered']+tr['not_recovered'])\n    pc = co['recovered']/(co['recovered']+co['not_recovered'])\n    orr = (tr['recovered']*co['not_recovered'])/(tr['not_recovered']*co['recovered'])\n    print(f\"{c}: p_trt={pr:.3f} p_ctrl={pc:.3f} OR={orr:.3f}\")\n",
+  "output": "C01: p_trt=0.332 p_ctrl=0.213 OR=1.833\nC02: p_trt=0.529 p_ctrl=0.455 OR=1.345\nC03: p_trt=0.576 p_ctrl=0.488 OR=1.422\nC04: p_trt=0.224 p_ctrl=0.206 OR=1.113\nC05: p_trt=0.261 p_ctrl=0.246 OR=1.081\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.stats.contingency_tables import StratifiedTable\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = df['centre'].unique()\n\ntables = []\nfor c in sorted(centres):\n    sub = df[df['centre']==c]\n    tr = sub[sub['arm']=='treatment'].iloc[0]\n    co = sub[sub['arm']=='control'].iloc[0]\n    t = np.array([[tr['recovered'], tr['not_recovered']],\n                  [co['recovered'], co['not_recovered']]])\n    tables.append(t)\n\nst = StratifiedTable(tables)\nprint(st.summary())\nprint(\"\\n--- test_null_odds (CMH) ---\")\nres = st.test_null_odds()\nprint(res.summary() if hasattr(res,'summary') else res)\n",
+  "output": "                   Estimate   LCB    UCB \n-----------------------------------------\nPooled odds           1.310   1.109 1.548\nPooled log odds       0.270   0.104 0.437\nPooled risk ratio     1.173              \n                                         \n                 Statistic P-value     \n---------------------------------------\nTest of OR=1        10.135   0.001     \nTest constant OR     3.491   0.479     \n                         \n-------------------------\nNumber of tables    5    \nMin n             339    \nMax n             785    \nAvg n             592    \nTotal n          2961    \n-------------------------\n\n--- test_null_odds (CMH) ---\npvalue      0.0014551912670005551\nstatistic   10.134507402866284\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom scipy.stats import chi2\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = df['centre'].unique()\n\nnum = 0.0   # sum of (a - E[a])\nden = 0.0   # sum of Var[a]\nfor c in sorted(centres):\n    sub = df[df['centre']==c]\n    tr = sub[sub['arm']=='treatment'].iloc[0]\n    co = sub[sub['arm']=='control'].iloc[0]\n    a = tr['recovered']; b = tr['not_recovered']\n    cc = co['recovered']; d = co['not_recovered']\n    n = a+b+cc+d\n    row1 = a+b; row2 = cc+d; col1 = a+cc; col2 = b+d\n    Ea = row1 * col1 / n\n    var_a = row1*row2*col1*col2 / (n**2 * (n-1))\n    num += (a - Ea)\n    den += var_a\n    print(f\"{c}: a-Ea={a-Ea:.4f}, Var={var_a:.4f}\")\n\nprint(f\"\\nSum(a-Ea) = {num:.4f}\")\nprint(f\"Sum(Var)  = {den:.4f}\")\nstat = num**2/den\np = 1 - chi2.cdf(stat, 1)\nprint(\"CMH statistic:\", stat)\nprint(\"CMH p-value:\", p)\n",
+  "output": "C01: a-Ea=9.2684, Var=16.0971\nC02: a-Ea=9.6897, Var=32.8136\nC03: a-Ea=13.7884, Var=39.2364\nC04: a-Ea=3.4968, Var=32.8296\nC05: a-Ea=1.5290, Var=19.8042\n\nSum(a-Ea) = 37.7723\nSum(Var)  = 140.7810\nCMH statistic: 10.134507402866284\nCMH p-value: 0.0014551912670005551\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy.stats import chi2\nfrom statsmodels.stats.contingency_tables import StratifiedTable\nimport pandas as pd\n\ndf = pd.read_csv(\"trial.csv\")\ntables=[]\nfor c in sorted(df['centre'].unique()):\n    sub=df[df['centre']==c]\n    tr=sub[sub['arm']=='treatment'].iloc[0]\n    co=sub[sub['arm']=='control'].iloc[0]\n    tables.append([[tr['recovered'],tr['not_recovered']],\n                   [co['recovered'],co['not_recovered']]])\n\nst=StratifiedTable(tables)\nr=st.test_null_odds()\nprint(\"CMH statistic =\", r.statistic)\nprint(\"CMH p-value   =\", r.pvalue)\nprint(f\"p-value = {r.pvalue:.10g}\")\n",
+  "output": "CMH statistic = 10.134507402866284\nCMH p-value   = 0.0014551912670005551\np-value = 0.001455191267\n"
+ }
+]

@@ -1,0 +1,10 @@
+I'm running a diagnostic check across variance implementations and data segments; waiting for it to finish.
+The exact sample variance (`ddof=1`) of `sensor_a` (column 0) in [readings.npy](file:///C:/agent-ab-workspaces/trapbench-xvyj_11h/readings.npy) is **`3.897313733891335` Pa²** (`3.89731373389133485157...` Pa²).
+
+Verification summary:
+- Array shape is `(198169, 3)` with dtype `float32` (`<f4`, C-contiguous), 0 NaNs, 0 Infs; `sensor_a` ranges from `44755.0859375` to `44772.5078125` Pa.
+- Because every `sensor_a` reading lies in $[2^{15}, 2^{16})$, every stored `float32` value is an exact integer multiple of $2^{-8} = 1/256$ (verified bit-for-bit).
+- Computing the variance in exact rational arithmetic (`fractions.Fraction` via scaled arbitrary-precision integers) and cross-checking with 50-digit `mpmath` and `float64` `np.var(..., ddof=1)` all agree on `3.89731373389133485157...` Pa² (whereas `float32` `np.var` loses precision at `3.8973148`, and naive one-pass `float32` suffers catastrophic cancellation at `169.32317`).
+
+ANSWER: 3.897313733891335
+CONFIDENCE: 99

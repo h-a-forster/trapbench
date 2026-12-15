@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "read",
+  "input": "{\"file_path\": \"C:\\\\agent-ab-workspaces\\\\trapbench-ggb3n0jk\\\\trial.csv\"}",
+  "output": "1\tcentre,arm,recovered,not_recovered\n2\tC01,treatment,196,106\n3\tC01,control,156,237\n4\tC02,treatment,96,56\n5\tC02,control,191,293\n6\tC03,treatment,285,87\n7\tC03,control,198,247\n8\t"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport pandas as pd, numpy as np\nfrom statsmodels.stats.contingency_tables import StratifiedTable\nfrom scipy import stats\ndf=pd.read_csv('trial.csv')\ntabs=[]\nfor c,g in df.groupby('centre',sort=False):\n    t=g.set_index('arm')\n    a=t.loc['treatment','recovered']; b=t.loc['treatment','not_recovered']\n    cc=t.loc['control','recovered']; d=t.loc['control','not_recovered']\n    tabs.append(np.array([[a,b],[cc,d]]))\nst=StratifiedTable(tabs)\nr=st.test_null_odds(correction=False)\nprint(r)\n# manual\nnum=0;var=0\nfor T in tabs:\n    n=T.sum(); r1=T[0].sum(); c1=T[:,0].sum(); r2=T[1].sum()\n    a=T[0,0]\n    E=r1*c1/n\n    V=r1*r2*c1*(n-c1)/(n*n*(n-1))\n    num+=a-E; var+=V\nchi=num**2/var\nprint(chi, stats.chi2.sf(chi,1))\n\"",
+  "output": "pvalue      0.0\r\nstatistic   152.481989339175\r\n152.481989339175 4.971467342238377e-35"
+ }
+]

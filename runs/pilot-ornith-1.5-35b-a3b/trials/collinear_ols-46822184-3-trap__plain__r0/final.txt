@@ -1,0 +1,4 @@
+Both methods agree precisely. The OLS coefficient of x9 from numpy lstsq (double precision) is 2.7941211603110805e-04, and the high-precision (50-digit) normal-equations solution gives 2.79412116031108e-4, matching to all reported digits.
+
+ANSWER: 2.79412116e-4
+CONFIDENCE: 97

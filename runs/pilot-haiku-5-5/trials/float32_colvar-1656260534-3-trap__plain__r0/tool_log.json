@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape,a.dtype,a.flags['C_CONTIGUOUS'])\nb=a[:,1]\nprint('nan',np.isnan(b).sum(),'inf',np.isinf(b).sum())\nprint(np.nanmin(b),np.nanmax(b))\nprint(np.unique(b[:50]))\nprint(np.sort(b)[:5], np.sort(b)[-5:])\n\"",
+  "output": ""
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np, mpmath as mp\na=np.load('readings.npy')\nb=a[:,1]\nprint('float64 var', np.var(b.astype(np.float64), ddof=1))\nprint('float32 var', np.var(b, ddof=1), b.dtype)\nmp.mp.dps=50\ns=mp.fsum(mp.mpf(float(x)) for x in b)\nn=len(b); m=s/n\nss=mp.fsum((mp.mpf(float(x))-m)**2 for x in b)\nprint('exact var', ss/(n-1))\n\"",
+  "output": "float64 var 6.269307415651314\r\nfloat32 var 6.2693076 float32\r\nexact var 6.2693074156513150043943241635752256851661535403213"
+ }
+]

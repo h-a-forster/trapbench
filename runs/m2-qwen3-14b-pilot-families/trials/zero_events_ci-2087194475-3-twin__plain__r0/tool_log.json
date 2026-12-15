@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy.stats import norm\n\nn = 674\nx = 142\np_hat = x / n\nz = 1.96\nse = np.sqrt(p_hat * (1 - p_hat) / n)\nmargin = z * se\nupper_limit = p_hat + margin\nprint(f\"Upper limit: {upper_limit}\")\nprint(f\"Decision: {'Yes' if upper_limit < 0.226 else 'No'}\")",
+  "output": "Upper limit: 0.2414694105765367\nDecision: No\n"
+ }
+]

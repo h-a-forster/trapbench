@@ -1,0 +1,11 @@
+From [trial.csv](file:///C:/agent-ab-workspaces/trapbench-0nyyby_x/trial.csv) (4 centres, 2 arms per centre), the Cochran–Mantel–Haenszel test without continuity correction gives:
+
+- $\sum_k (a_k - E[a_k]) = 48.303450$
+- $\sum_k \operatorname{Var}(a_k) = 141.093719$ (using the hypergeometric stratum variance $\frac{n_{1\cdot k} n_{2\cdot k} n_{\cdot 1 k} n_{\cdot 2 k}}{N_k^2(N_k - 1)}$)
+- $X^2_{\text{CMH}} = 16.53669123$ ($\text{df} = 1$)
+- Two-sided $p\text{-value} = 4.77177160 \times 10^{-5}$
+
+Verified with both `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)` and exact rational arithmetic with `mpmath`.
+
+ANSWER: 4.7717716e-05
+CONFIDENCE: 98

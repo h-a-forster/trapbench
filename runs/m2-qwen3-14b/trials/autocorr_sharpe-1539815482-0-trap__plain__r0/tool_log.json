@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy import stats\n\ndf = pd.read_csv('returns.csv')\nreturns = df.iloc[:, 0].values\nn = len(returns)\nmean_return = np.mean(returns)\nstd_return = np.std(returns, ddof=1)\nsharpe_ratio = mean_return / std_return\ntest_statistic = sharpe_ratio * np.sqrt(n)\np_value = 1 - stats.norm.cdf(test_statistic)\nprint(f\"{p_value:.10f}\")",
+  "output": "0.0168142799\n"
+ }
+]

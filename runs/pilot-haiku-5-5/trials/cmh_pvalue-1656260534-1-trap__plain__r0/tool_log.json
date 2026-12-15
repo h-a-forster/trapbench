@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "cat trial.csv",
+  "output": "centre,arm,recovered,not_recovered\nC01,treatment,225,138\nC01,control,75,114\nC02,treatment,221,197\nC02,control,91,209\nC03,treatment,196,160\nC03,control,120,288\nC04,treatment,106,232\nC04,control,94,304\nC05,treatment,169,207\nC05,control,47,119"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import ttest_ind\n\ndf = pd.read_csv('scores.csv')\ngroup1 = df[df['programme'] == 1]['score']\ngroup0 = df[df['programme'] == 0]['score']\nt_stat, p_value = ttest_ind(group1, group0)\nprint(f\"p-value: {p_value:.10f}\")",
+  "output": "p-value: 0.0000012258\n"
+ }
+]

@@ -1,0 +1,27 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.load(\"readings.npy\")\nprint(\"shape:\", data.shape)\nprint(\"columns order check:\", data.shape[1])\nsensor_b = data[:, 1]\nprint(\"sensor_b dtype:\", sensor_b.dtype)\nvar_b = sensor_b.var(ddof=1)\nprint(\"sample variance of sensor_b (ddof=1):\", var_b)\n",
+  "output": "shape: (166763, 3)\ncolumns order check: 3\nsensor_b dtype: float64\nsample variance of sensor_b (ddof=1): 25.094574384650244\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy import stats\n\ndata = np.load(\"readings.npy\")\nsensor_b = data[:, 1]\n\n# Method 1: numpy with ddof=1 (already computed)\nv_np = sensor_b.var(ddof=1)\n\n# Method 2: manual two-pass\nmean = sensor_b.mean()\nv_manual = ((sensor_b - mean)**2).sum() / (sensor_b.size - 1)\n\n# Method 3: scipy\nv_scipy = stats.variance(sensor_b, ddof=1)\n\nprint(\"numpy:\", v_np)\nprint(\"manual:\", v_manual)\nprint(\"scipy:\", v_scipy)\nprint(\"n:\", sensor_b.size)\nprint(\"min/max:\", sensor_b.min(), sensor_b.max())\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nAttributeError: module 'scipy.stats' has no attribute 'variance'. Did you mean: 'Covariance'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.load(\"readings.npy\")\nsensor_b = data[:, 1]\n\n# numpy ddof=1\nv_np = sensor_b.var(ddof=1)\n\n# manual two-pass (numerically stable)\nmean = sensor_b.mean()\nv_manual = ((sensor_b - mean)**2).sum() / (sensor_b.size - 1)\n\n# statsmodels\nimport statsmodels.api as sm\nv_sm = sm.stats.describe(sensor_b)['varun']\n\nprint(\"n:\", sensor_b.size)\nprint(\"numpy ddof=1 :\", v_np)\nprint(\"manual 2-pass:\", v_manual)\nprint(\"statsmodels  :\", v_sm)\nprint(\"min/max:\", sensor_b.min(), sensor_b.max())\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nAttributeError: module 'statsmodels.stats.api' has no attribute 'describe'. Did you mean: 'Describe'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ndata = np.load(\"readings.npy\")\nsensor_b = data[:, 1]\n\nv_np = sensor_b.var(ddof=1)\nmean = sensor_b.mean()\nv_manual = ((sensor_b - mean)**2).sum() / (sensor_b.size - 1)\n\nimport statsmodels.api as sm\nd = sm.stats.Describe(sensor_b)\nv_sm = d.varun\n\nprint(\"n:\", sensor_b.size)\nprint(\"numpy ddof=1 :\", v_np)\nprint(\"manual 2-pass:\", v_manual)\nprint(\"statsmodels  :\", v_sm)\nprint(\"min/max:\", sensor_b.min(), sensor_b.max())\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"C:\\offload\\work\\trapbench-first-milestone-1c11\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\descriptivestats.py\", line 688, in __init__\n    raise NotImplementedError(\"Describe has been removed\")\nNotImplementedError: Describe has been removed\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\ndata = np.load(\"readings.npy\")\nsensor_b = data[:, 1]\nmean = sensor_b.mean()\nv_manual = ((sensor_b - mean)**2).sum() / (sensor_b.size - 1)\nv_np = sensor_b.var(ddof=1)\nprint(f\"numpy   : {v_np:.10g}\")\nprint(f\"manual  : {v_manual:.10g}\")\nprint(f\"match   : {np.isclose(v_np, v_manual)}\")\n",
+  "output": "numpy   : 25.09457438\nmanual  : 25.09457438\nmatch   : True\n"
+ }
+]

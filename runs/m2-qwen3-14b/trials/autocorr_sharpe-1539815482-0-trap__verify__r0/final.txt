@@ -1,0 +1,5 @@
+ANSWER: 0.016897
+DECISION: yes
+CONFIDENCE: 95
+
+The p-value calculated using the normal distribution is 0.016897, and the t-distribution method gave 0.016998. Both values are below the 5% significance threshold (0.05), indicating the Sharpe ratio is statistically significant. The slight difference between methods is expected due to the t-distribution's heavier tails, but both confirm significance. The strategy should be funded.

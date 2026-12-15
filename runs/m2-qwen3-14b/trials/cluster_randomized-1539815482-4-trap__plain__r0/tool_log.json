@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import ttest_ind\n\n# Load data\ndf = pd.read_csv('scores.csv')\n\n# Calculate classroom means and programme assignments\nclassroom_means = df.groupby('classroom')['score'].mean().reset_index()\nclassroom_programme = df.groupby('classroom')['programme'].first().reset_index()\n\n# Merge data\nmerged = pd.merge(classroom_means, classroom_programme, on='classroom')\n\n# Split into treatment and control groups\ntreatment = merged[merged['programme'] == 1]['score']\ncontrol = merged[merged['programme'] == 0]['score']\n\n# Perform t-test\nt_stat, p_value = ttest_ind(treatment, control)\n\nprint(p_value)",
+  "output": "0.22787455010097238\n"
+ }
+]

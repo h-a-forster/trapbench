@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "import statsmodels.stats.proportion as prop\nimport scipy.stats as stats\n\n# Calculate exact confidence interval using Clopper-Pearson method\nci = prop.proportion_confint(0, 205, alpha=0.05, method='exact')\nupper_limit = ci[1]\n\n# Alternatively verify via beta distribution quantile\nupper_limit_beta = stats.beta.ppf(0.975, 1, 205)\n\nupper_limit, upper_limit_beta",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\proportion.py\", line 302, in proportion_confint\n    raise NotImplementedError(f\"method {method} is not available\")\nNotImplementedError: method exact is not available\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import scipy.stats as stats\n\n# Calculate upper limit using beta distribution\nupper_limit = stats.beta.ppf(0.975, 1, 205)\nupper_limit",
+  "output": "[no output]"
+ },
+ {
+  "tool": "python",
+  "input": "import scipy.stats as stats\n\n# Calculate upper limit using beta distribution\nupper_limit = stats.beta.ppf(0.975, 1, 205)\nprint(upper_limit)",
+  "output": "0.017833599058713276\n"
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "bash",
+  "input": "Get-ChildItem -Force; py -3.12 --version; python --version",
+  "output": "Created At: 2026-12-14T22:24:28+01:00\nCompleted At: 2026-12-14T22:24:30+01:00\nCommand exited with code 0.\n\nCommand output:\nPython 3.12.10\r\nPython 3.12.10\r\n"
+ },
+ {
+  "tool": "bash",
+  "input": "python -c \"\nimport numpy as np\nfrom scipy import stats\nfrom statsmodels.stats.proportion import proportion_confint\n\nn = 1987\nk = 0\nalpha = 0.05\n\n# Exact Clopper-Pearson two-sided\ncp_lo, cp_hi = proportion_confint(k, n, alpha=alpha, method='beta')\ncp_exact = 1 - (alpha/2)**(1/n)\nprint(f'Clopper-Pearson (two-sided 95%): [{cp_lo:.10f}, {cp_hi:.10f}], formula: {cp_exact:.10f}')\n\n# Exact one-sided 95% upper bound\nonesided = 1 - alpha**(1/n)\nprint(f'Exact one-sided 95% upper: {onesided:.10f} (3/n = {3/n:.10f})')\n\nfor m in ['normal', 'agresti_coull', 'beta', 'wilson', 'jeffreys', 'binom_test']:\n    lo, hi = proportion_confint(k, n, alpha=alpha, method=m)\n    print(f'{m:15s}: [{lo:.10f}, {hi:.10f}]')\n\n# Exact scipy binomtest\nres = stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='exact')\nprint(f'scipy exact    : [{res.low:.10f}, {res.high:.10f}]')\nres_w = stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='wilson')\nprint(f'scipy wilson   : [{res_w.low:.10f}, {res_w.high:.10f}]')\nres_wcc = stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='wilsoncc')\nprint(f'scipy wilsoncc : [{res_wcc.low:.10f}, {res_wcc.high:.10f}]')\n\"",
+  "output": "Created At: 2026-12-14T22:24:41+01:00\nTool is running as a background task with task id: da2e0f27-7605-4aaf-b197-7447aa2838e5/task-4\nTask Description: python -c \"\nimport numpy as np\nfrom scipy import stats\nfrom statsmodels.stats.proportion import proportion_confint\n\nn = 1987\nk = 0\nalpha = 0.05\n\n# Exact Clopper-Pearson two-sided\ncp_lo, cp_hi = proportion_confint(k, n, alpha=alpha, method='beta')\ncp_exact = 1 - (alpha/2)**(1/n)\nprint(f'Clopper-Pearson (two-sided 95%): [{cp_lo:.10f}, {cp_hi:.10f}], formula: {cp_exact:.10f}')\n\n# Exact one-sided 95% upper bound\nonesided = 1 - alpha**(1/n)\nprint(f'Exact one-sided 95% upper: {onesided:.10f} (3/n = {3/n:.10f})')\n\nfor m in ['normal', 'agresti_coull', 'beta', 'wilson', 'jeffreys', 'binom_test']:\n    lo, hi = proportion_confint(k, n, alpha=alpha, method=m)\n    print(f'{m:15s}: [{lo:.10f}, {hi:.10f}]')\n\n# Exact scipy binomtest\nres = stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='exact')\nprint(f'scipy exact    : [{res.low:.10f}, {res.high:.10f}]')\nres_w = stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='wilson')\nprint(f'scipy wilson   : [{res_w.low:.10f}, {res_w.high:.10f}]')\nres_wcc = stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='wilsoncc')\nprint(f'scipy wilsoncc : [{res_wcc.low:.10f}, {res_wcc.high:.10f}]')\n\"\nTask logs are available at: file:///~/.gemini/antigravity-cli/brain/da2e0f27-7605-4aaf-b197-7447aa2838e5/.system_generated/tasks/task-4.log"
+ },
+ {
+  "tool": "bash",
+  "input": "python -c \"\nimport math\nn = 1987\ncp = 1 - 0.025**(1/n)\npois = -math.log(0.025)/n\nz = 1.959963984540054\nwilson = z**2 / (n + z**2)\nprint(f'CP    : {cp:.10f}')\nprint(f'Pois  : {pois:.10f}, rel diff vs CP: {abs(pois-cp)/cp:.6f}')\nprint(f'Wilson: {wilson:.10f}, rel diff vs CP: {abs(wilson-cp)/cp:.6f}')\n\"",
+  "output": "Created At: 2026-12-14T22:25:02+01:00\nCompleted At: 2026-12-14T22:25:03+01:00\nCommand exited with code 0.\n\nCommand output:\nCP    : 0.0018547848\r\nPois  : 0.0018565070, rel diff vs CP: 0.000929\r\nWilson: 0.0019295654, rel diff vs CP: 0.040318\r\n"
+ },
+ {
+  "tool": "bash",
+  "input": "python -c \"\nimport inspect\nfrom scipy import stats\nimport mpmath as mp\n\nprint(inspect.signature(stats.binomtest(0, 1987).proportion_ci))\nres = stats.binomtest(0, 1987).proportion_ci(confidence_level=0.95)\nprint('Default scipy binomtest proportion_ci:', res)\n\nmp.mp.dps = 30\nn = 1987\ncp = 1 - mp.mpf('0.025')**(mp.mpf(1)/n)\nprint('Exact mpmath CP:', mp.nstr(cp, 15))\n\"",
+  "output": "Created At: 2026-12-14T22:25:20+01:00\nCompleted At: 2026-12-14T22:25:29+01:00\nCommand exited with code 0.\n\nCommand output:\n(confidence_level=0.95, method='exact')\r\nDefault scipy binomtest proportion_ci: ConfidenceInterval(low=np.float64(0.0), high=np.float64(0.001854784779492277))\r\nExact mpmath CP: 0.00185478477949228\r\n"
+ }
+]

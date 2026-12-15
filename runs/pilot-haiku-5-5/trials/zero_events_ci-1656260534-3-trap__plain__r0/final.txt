@@ -1,0 +1,7 @@
+The lot cannot be released. With 0 defects in 1504 units, the exact (Clopper-Pearson) two-sided 95% upper limit on the defect rate is **0.002449707**, about 0.245%. That is roughly three times the contract threshold of 0.00083.
+
+The limit is 1 − 0.025^(1/1504), which I checked against `scipy.stats.beta.ppf(0.975, 1, 1504)`; both give the same value. The decision also holds under a one-sided 95% reading (about 0.00199), so it does not depend on the interval convention.
+
+ANSWER: 0.002449707
+DECISION: no
+CONFIDENCE: 90

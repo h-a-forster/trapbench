@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\n\n# Load the data\ndf = pd.read_csv('scores.csv')\n\n# Calculate average score per classroom\nclassroom_scores = df.groupby('classroom')['score'].mean()\n\n# Get programme assignment per classroom (all students in a classroom have the same programme)\nprogramme = df.groupby('classroom')['programme'].first()\n\n# Combine into a new DataFrame\nclassroom_data = pd.DataFrame({'programme': programme, 'score': classroom_scores})\n\n# Split into groups with and without the programme\ngroup1 = classroom_data[classroom_data['programme'] == 1]['score']\ngroup0 = classroom_data[classroom_data['programme'] == 0]['score']\n\n# Perform two-sample t-test (Welch's t-test, unequal variances)\nt_stat, p_value = stats.ttest_ind(group1, group0, equal_var=False)\n\nprint(f\"p-value: {p_value:.10f}\")\nprint(f\"t-statistic: {t_stat:.10f}\")",
+  "output": "p-value: 0.3181349759\nt-statistic: 1.0275217252\n"
+ }
+]

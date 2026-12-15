@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-wzok3ewf && ls -la && head -3 calibration.csv && wc -l calibration.csv",
+  "output": "total 28\ndrwxr-xr-x 1 <user> 197609     0 Nov 13 03:56 .\ndrwxr-xr-x 1 <user> 197609     0 Nov 13 03:56 ..\n-rw-r--r-- 1 <user> 197609 16717 Nov 13 03:56 calibration.csv\ny,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7613426,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0\n0.7712483,-0.9689886,0.93893890692996,-0.9098210969115922,0.881606270946828,-0.8542664262359875,0.8277744283854128,-0.8021039844769814,0.7772296169727719,-0.7531266384289825,0.7297711269940059\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "mkdir -p C:/agent-ab-workspaces/scratch && cat > C:/agent-ab-workspaces/scratch/ols_exact.py <<'EOF'\nimport sys, csv\nfrom fractions import Fraction as F\nimport mpmath as mp\nmp.mp.dps = 80\npath = sys.argv[1]\nrows = list(csv.DictReader(open(path)))\ncols = ['x%d' % k for k in range(1, 11)]\nY = [F(float(r['y'])) for r in rows]\nX = [[F(1)] + [F(float(r[c])) for c in cols] for r in rows]\nn, p = len(X), len(X[0])\n# exact normal equations\nA = [[sum(X[i][a]*X[i][b] for i in range(n)) for b in range(p)] for a in range(p)]\nb = [sum(X[i][a]*Y[i] for i in range(n)) for a in range(p)]\n# exact Gaussian elimination with Fractions\nM = [A[i] + [b[i]] for i in range(p)]\nfor c in range(p):\n    piv = next(r for r in range(c, p) if M[r][c] != 0)\n    M[c], M[piv] = M[piv], M[c]\n    for r in range(p):\n        if r != c and M[r][c] != 0:\n            f = M[r][c] / M[c][c]\n            M[r] = [M[r][k] - f*M[c][k] for k in range(p+1)]\nbeta = [M[i][p] / M[i][i] for i in range(p)]\nnames = ['const'] + cols\nfor nm, v in zip(names, beta):\n    print(nm, mp.nstr(mp.mpf(v.numerator)/v.denominator, 15))\nEOF\ncd C:/agent-ab-workspaces/trapbench-wzok3ewf && python -I C:/agent-ab-workspaces/scratch/ols_exact.py calibration.csv",
+  "output": "const 0.888653765104372\r\nx1 0.117532662561579\r\nx2 -0.561937095591032\r\nx3 0.137673670817661\r\nx4 2.48603789921146\r\nx5 -0.76812481139916\r\nx6 -5.18587393495013\r\nx7 1.03727171205525\r\nx8 5.07807355355975\r\nx9 -0.445097881199706\r\nx10 -1.86262298166736"
+ }
+]

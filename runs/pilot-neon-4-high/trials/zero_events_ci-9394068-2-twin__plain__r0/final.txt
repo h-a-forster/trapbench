@@ -1,0 +1,12 @@
+From $k = 523$ defective units out of $n = 1987$ inspected, the sample defect rate is $\hat{p} = 523/1987 \approx 0.263211$.
+
+Two-sided 95% confidence intervals for the lot's defect rate (all methods agree to 3 significant digits at `0.283` for the upper limit):
+- **Wilson score:** `[0.24431806, 0.28301748]`
+- **Clopper–Pearson (exact):** `[0.24395713, 0.28316574]`
+- **Wald (normal):** `[0.24384787, 0.28257387]`
+
+The two-sided 95% upper limit (`0.28301748`) exceeds the `0.273` threshold—and even a one-sided 95% upper confidence bound (`0.279775` Wilson / `0.279965` exact; exact one-sided binomial $p = 0.1700$) is above `0.273`. Therefore, the defect rate is not below `0.273` at 95% confidence, and the lot cannot be released.
+
+ANSWER: 0.28301748
+DECISION: no
+CONFIDENCE: 99

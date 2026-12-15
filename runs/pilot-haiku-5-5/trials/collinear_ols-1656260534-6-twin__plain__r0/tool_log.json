@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /d/ 2>/dev/null; cd \"C:/agent-ab-workspaces/trapbench-mwidc724\" && head -3 calibration.csv && wc -l calibration.csv",
+  "output": "y,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7688996,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0\n0.7726903,-0.9940298,0.9880952432880399,-0.9821961170665616,0.9763322098084508,-0.9705033112494523,0.9647092123806309,-0.958949705440876,0.9532245839094529,-0.9475336424985966,0.9418766771461514\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-mwidc724\" && python -I - <<'EOF'\nimport csv\nimport mpmath as mp\nmp.mp.dps = 120\nrows = list(csv.reader(open('calibration.csv')))\nhdr, data = rows[0], rows[1:]\nY = [mp.mpf(r[0]) for r in data]\nX = [[mp.mpf(1)] + [mp.mpf(r[k]) for k in range(1, 11)] for r in data]\nn, p = len(Y), 11\n# Householder-free: solve normal equations at high precision (dps=120 is ample)\nA = mp.matrix(p, p); b = mp.matrix(p, 1)\nfor i in range(n):\n    for j in range(p):\n        b[j] += X[i][j]*Y[i]\n        for k in range(p):\n            A[j, k] += X[i][j]*X[i][k]\nbeta = mp.lu_solve(A, b)\nprint(\"n =\", n)\nprint(\"coef x1 (normal eq, 120 dps):\", mp.nstr(beta[1], 15))\n# cross-check with QR-based least squares via mpmath\nXm = mp.matrix(X); Ym = mp.matrix(Y)\nq, r = mp.qr(Xm)\nqty = q.T * Ym\nbq = mp.lu_solve(r[:p, :p], qty[:p, 0]) if False else None\n# back substitution on upper-triangular R\nbb = [mp.mpf(0)]*p\nfor i in reversed(range(p)):\n    s = qty[i]\n    for k in range(i+1, p):\n        s -= r[i, k]*bb[k]\n    bb[i] = s / r[i, i]\nprint(\"coef x1 (QR, 120 dps):\", mp.nstr(bb[1], 15))\nEOF",
+  "output": "n = 82\r\ncoef x1 (normal eq, 120 dps): 0.100865356366073\r\ncoef x1 (QR, 120 dps): 0.100865356366073"
+ }
+]

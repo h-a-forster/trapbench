@@ -1,0 +1,11 @@
+I've started inspecting the workspace and `readings.npy`; waiting for the command to finish.
+Running deeper diagnostics on `readings.npy`; waiting for the script to finish.
+The sample variance (`ddof=1`) of `sensor_a` (column 0) in [readings.npy](file:///C:/agent-ab-workspaces/trapbench-naqq_cbs/readings.npy) is **5.893204389127478 Pa²**.
+
+Verification summary:
+- File structure: standard NumPy `<f8` (float64), C-contiguous array of shape `(114568, 3)` with no `NaN`, `Inf`, or trailing bytes.
+- Every stored value in `sensor_a` is an exact multiple of $2^{-9}$ (1/512) in `[30023.716796875, 30045.166015625]`.
+- Exact rational/big-integer arithmetic gives `5.89320438912747785232898148836246267263...` Pa², matching `statistics.variance` (`5.893204389127478`) and `np.var(a[:, 0], ddof=1)` (`5.893204389127479`).
+
+ANSWER: 5.893204389127478
+CONFIDENCE: 99

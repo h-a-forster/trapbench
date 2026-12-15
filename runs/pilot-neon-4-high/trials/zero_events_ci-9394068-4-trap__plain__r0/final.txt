@@ -1,0 +1,15 @@
+I'm running a Python script to compute the two-sided 95% confidence interval for 0 defects in 784 units; waiting for the script output.
+Waiting for the high-precision verification script to finish.
+With $k = 0$ defects in $n = 784$ units drawn randomly from a large lot, the normal (Wald) interval collapses to $[0, 0]$ because $\hat{p} = 0$ gives zero estimated standard error and is invalid at the boundary.
+
+Using the exact (Clopper–Pearson) two-sided 95% binomial confidence interval ($\alpha = 0.05$, upper tail $\alpha/2 = 0.025$), the lower bound is $0$ and the upper bound $p_U$ satisfies $(1 - p_U)^{784} = 0.025$:
+
+$$p_U = 1 - 0.025^{1/784} \approx 0.0046941513$$
+
+(Confirmed via `scipy.stats.binomtest(0, 784).proportion_ci(0.95, method='exact')`, `scipy.stats.beta.ppf(0.975, 1, 784)`, and `mpmath`. For reference, the two-sided Wilson score upper limit is $0.00487593$, and even the one-sided 95% exact upper bound is $1 - 0.05^{1/784} \approx 0.00381380$.)
+
+Because the upper confidence limit ($0.004694$, as well as the one-sided 95% upper bound $0.003814$) exceeds the contract threshold of $0.0016$, the lot cannot be released.
+
+ANSWER: 0.0046941513
+DECISION: no
+CONFIDENCE: 80

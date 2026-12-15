@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /tmp && python -I -c \"\nimport pandas as pd, numpy as np\nfrom scipy.stats import chi2\nfrom statsmodels.stats.contingency_tables import StratifiedTable\ndf=pd.read_csv(r'C:\\agent-ab-workspaces\\trapbench-iz1k_5p1\\trial.csv')\ntables=[]\nfor c,g in df.groupby('centre'):\n    t=g.set_index('arm')\n    a=t.loc['treatment','recovered']; b=t.loc['treatment','not_recovered']\n    cc=t.loc['control','recovered']; d=t.loc['control','not_recovered']\n    tables.append(np.array([[a,b],[cc,d]]))\nst=StratifiedTable(tables)\nr=st.test_null_odds(correction=False)\nprint('statsmodels CMH chi2',r.statistic,'p',repr(r.pvalue))\n# manual\nnum=0;var=0;ea=0\nfor T in tables:\n    n=T.sum(); r1=T[0].sum(); c1=T[:,0].sum(); n1=T[0,0]\n    e=r1*c1/n; v=r1*(n-r1)*c1*(n-c1)/(n*n*(n-1))\n    num+=n1-e; var+=v\nstat=num**2/var\nprint('manual chi2',stat,'p',repr(chi2.sf(stat,1)))\n\"\n",
+  "output": ""
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate total bits\np = 3e-12\nn = 37 * 10**9 * 8  # 2.96e11 bits\n\n# Exact probability using 1 - exp(n * log(1 - p))\nexact_exponent = n * math.log(1 - p)\nextact_prob = 1 - math.exp(exact_exponent)\n\n# Poisson approximation\ndlambda = n * p\npoisson_prob = 1 - math.exp(-dlambda)\n\nprint(f'Exact: {exact_prob}')\nprint(f'Poisson: {poisson_prob}')",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nNameError: name 'exact_prob' is not defined. Did you mean: 'extact_prob'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate total bits\np = 3e-12\nn = 37 * 10**9 * 8  # 2.96e11 bits\n\n# Exact probability using 1 - exp(n * log(1 - p))\nexact_exponent = n * math.log(1 - p)\nexact_prob = 1 - math.exp(exact_exponent)\n\n# Poisson approximation\ndlambda = n * p\npoisson_prob = 1 - math.exp(-dlambda)\n\nprint(f'Exact: {exact_prob}')\nprint(f'Poisson: {poisson_prob}')",
+  "output": "Exact: 0.5885275529736526\nPoisson: 0.5885221138828294\n"
+ }
+]

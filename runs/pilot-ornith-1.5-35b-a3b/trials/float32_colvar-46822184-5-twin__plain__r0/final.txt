@@ -1,0 +1,4 @@
+The sample variance of sensor_a (ddof=1) was computed directly from the values stored in the file, and confirmed via a manual two-pass computation (they match exactly).
+
+ANSWER: 3.14852e0
+CONFIDENCE: 99

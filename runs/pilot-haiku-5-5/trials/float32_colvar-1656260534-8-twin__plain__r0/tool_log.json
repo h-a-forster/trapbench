@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-y577ex21 2>/dev/null || cd C:/agent-ab-workspaces/trapbench-y577ex21; python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape,a.dtype,a.flags['C_CONTIGUOUS'])\nb=a[:,1]\nprint(b[:10])\nprint('nan',np.isnan(b).sum(),'inf',np.isinf(b).sum())\nprint(b.min(),b.max())\n\"",
+  "output": "(151903, 3) float64 True\r\n[34630.921875   34629.3359375  34627.35546875 34626.54296875\r\n 34635.484375   34630.38671875 34626.71484375 34625.49609375\r\n 34627.14453125 34631.6171875 ]\r\nnan 0 inf 0\r\n34609.28125 34651.359375"
+ },
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-y577ex21; python -I -c \"\nimport numpy as np, mpmath as mp\nfrom fractions import Fraction\na=np.load('readings.npy')\nb=a[:,1]\nprint('numpy var ddof1', repr(np.var(b,ddof=1)))\nmp.mp.dps=60\nvals=[mp.mpf(float(x)) for x in b]\nn=len(vals); m=mp.fsum(vals)/n\nprint('mpmath var', mp.fsum([(x-m)**2 for x in vals])/(n-1))\nprint('mean', m)\n\"",
+  "output": "numpy var ddof1 np.float64(21.85609328521511)\r\nmpmath var 21.8560932852151117644009440610541638259574120560154645900035\r\nmean 34630.4878262412937861661718333410136731993443184137245479023"
+ }
+]

@@ -1,0 +1,6 @@
+The coefficient of `x4` is **2.06262412764**.
+
+I solved the normal equations in 300-digit arithmetic, reading each stored double exactly. Numpy `lstsq` and statsmodels give 2.0626241276401 and 2.062624127640125, so the value is stable to about 12 significant digits. The predictors are powers of `x1`, so the design is badly conditioned, which is why I used the high-precision solve as the reference.
+
+ANSWER: 2.06262412764
+CONFIDENCE: 95

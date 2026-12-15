@@ -1,0 +1,27 @@
+[
+ {
+  "tool": "bash",
+  "input": "Get-ChildItem -Force; py -3.12 --version; python --version",
+  "output": "Created At: 2026-12-14T22:01:43+01:00\nCompleted At: 2026-12-14T22:01:44+01:00\nCommand exited with code 0.\n\nCommand output:\nPython 3.12.10\r\nPython 3.12.10\r\n"
+ },
+ {
+  "tool": "bash",
+  "input": "python -c \"\nimport math\nfrom scipy import stats\nfrom statsmodels.stats.proportion import proportion_confint\n\nn = 1160\nk = 0\nalpha = 0.05\n\n# Exact (Clopper-Pearson) two-sided 95% CI\ncp_lo, cp_hi = proportion_confint(k, n, alpha=alpha, method='beta')\n# Verify formula: 1 - (alpha/2)^(1/n)\ncp_hi_formula = 1 - (alpha/2)**(1/n)\n\n# One-sided 95% upper bound (Clopper-Pearson): 1 - alpha^(1/n)\ncp_1s_hi = 1 - alpha**(1/n)\n\n# Wilson score two-sided 95% CI\nw_lo, w_hi = proportion_confint(k, n, alpha=alpha, method='wilson')\nz = stats.norm.ppf(1 - alpha/2)\nw_hi_formula = (z**2) / (n + z**2)\n\n# Wilson with continuity correction\nwc_lo, wc_hi = proportion_confint(k, n, alpha=alpha, method='wilson')\n# Jeffreys\nj_lo, j_hi = proportion_confint(k, n, alpha=alpha, method='jeffreys')\n# Agresti-Coull\nac_lo, ac_hi = proportion_confint(k, n, alpha=alpha, method='agresti_coull')\n# Wald\nwald_lo, wald_hi = proportion_confint(k, n, alpha=alpha, method='normal')\n# Rule of 3\nr3 = 3.0 / n\n# scipy binomtest\nbt = stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='exact')\nbt_w = stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='wilson')\nbt_wcc = stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='wilsoncc')\n\nprint(f'Clopper-Pearson (2-sided): {cp_lo:.10f}, {cp_hi:.10f} (formula: {cp_hi_formula:.10f}, binomtest: {bt.high:.10f})')\nprint(f'Clopper-Pearson (1-sided): 0, {cp_1s_hi:.10f}')\nprint(f'Wilson (2-sided):          {w_lo:.10f}, {w_hi:.10f} (formula: {w_hi_formula:.10f}, binomtest: {bt_w.high:.10f})')\nprint(f'Wilson CC (2-sided):       {bt_wcc.low:.10f}, {bt_wcc.high:.10f}')\nprint(f'Jeffreys (2-sided):        {j_lo:.10f}, {j_hi:.10f}')\nprint(f'Agresti-Coull (2-sided):   {ac_lo:.10f}, {ac_hi:.10f}')\nprint(f'Wald (2-sided):            {wald_lo:.10f}, {wald_hi:.10f}')\nprint(f'Rule of 3 (3/n):           {r3:.10f}')\nprint(f'Threshold:                 0.0011')\n\"",
+  "output": "Created At: 2026-12-14T22:01:53+01:00\nCompleted At: 2026-12-14T22:01:57+01:00\nCommand exited with code 0.\n\nCommand output:\nClopper-Pearson (2-sided): 0.0000000000, 0.0031750174 (formula: 0.0031750174, binomtest: 0.0031750174)\r\nClopper-Pearson (1-sided): 0, 0.0025791960\r\nWilson (2-sided):          0.0000000000, 0.0033006719 (formula: 0.0033006719, binomtest: 0.0033006719)\r\nWilson CC (2-sided):       0.0000000000, 0.0041148937\r\nJeffreys (2-sided):        0.0000004232, 0.0021626595\r\nAgresti-Coull (2-sided):   0.0000000000, 0.0039823368\r\nWald (2-sided):            0.0000000000, 0.0000000000\r\nRule of 3 (3/n):           0.0025862069\r\nThreshold:                 0.0011\r\n"
+ },
+ {
+  "tool": "bash",
+  "input": "python -c \"\nimport inspect\nfrom scipy import stats\nfrom statsmodels.stats.proportion import proportion_confint\nprint('binomtest.proportion_ci sig:', inspect.signature(stats.binomtest(0, 1160).proportion_ci))\nprint('binomtest.proportion_ci default:', stats.binomtest(0, 1160).proportion_ci())\nprint('proportion_confint sig:', inspect.signature(proportion_confint))\nprint('proportion_confint default:', proportion_confint(0, 1160))\n\"",
+  "output": "Created At: 2026-12-14T22:02:06+01:00\nCompleted At: 2026-12-14T22:02:09+01:00\nCommand exited with code 0.\n\nCommand output:\nbinomtest.proportion_ci sig: (confidence_level=0.95, method='exact')\r\nbinomtest.proportion_ci default: ConfidenceInterval(low=np.float64(0.0), high=np.float64(0.00317501743276941))\r\nproportion_confint sig: (count, nobs, alpha: float = 0.05, method='normal', alternative: str = 'two-sided')\r\nproportion_confint default: (0.0, 0.0)\r\n"
+ },
+ {
+  "tool": "bash",
+  "input": "python -c \"\nimport math\nfrom scipy import stats\n\nn = 1160\ncp_hi = 1 - 0.025**(1/n)\nw_hi = stats.norm.ppf(0.975)**2 / (n + stats.norm.ppf(0.975)**2)\npois_hi = -math.log(0.025) / n  # exact Poisson 2-sided 95% upper bound for k=0 (chi2(2)/2n)\n\nprint(f'CP upper:     {cp_hi:.10f}, P(X=0|p) = {(1-cp_hi)**n:.6f}')\nprint(f'Poisson upper:{pois_hi:.10f}, P(X=0|p) = {(1-pois_hi)**n:.6f}, exp(-np) = {math.exp(-n*pois_hi):.6f}')\nprint(f'Wilson upper: {w_hi:.10f}, P(X=0|p) = {(1-w_hi)**n:.6f}')\n\"",
+  "output": "Created At: 2026-12-14T22:02:17+01:00\nCompleted At: 2026-12-14T22:02:19+01:00\nCommand exited with code 0.\n\nCommand output:\nCP upper:     0.0031750174, P(X=0|p) = 0.025000\r\nPoisson upper:0.0031800685, P(X=0|p) = 0.024853, exp(-np) = 0.025000\r\nWilson upper: 0.0033006719, P(X=0|p) = 0.021599\r\n"
+ },
+ {
+  "tool": "bash",
+  "input": "python -c \"\nimport mpmath as mp\nmp.mp.dps = 50\nn = mp.mpf(1160)\nalpha = mp.mpf('0.05')\np_upper = 1 - (alpha / 2) ** (1 / n)\nprint('mpmath CP upper:', mp.nstr(p_upper, 20))\n# Check via -expm1(log(0.025)/1160)\nimport math\nprint('math -expm1:    ', f'{-math.expm1(math.log(0.025)/1160):.15f}')\n\"",
+  "output": "Created At: 2026-12-14T22:02:31+01:00\nCompleted At: 2026-12-14T22:02:32+01:00\nCommand exited with code 0.\n\nCommand output:\nmpmath CP upper: 0.0031750174327694107245\r\nmath -expm1:     0.003175017432769\r\n"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy import stats\n\ndf = pd.read_csv('returns.csv')\nreturns = df.iloc[:, 0]\nn = len(returns)\nmean = returns.mean()\nstd = returns.std(ddof=1)\ntest_stat = (mean * np.sqrt(n)) / std\np_value_t = stats.t.sf(test_stat, df=n-1)\np_value_normal = stats.norm.sf(test_stat)\nprint(f\"t-test p-value: {p_value_t}\")\nprint(f\"Normal approximation p-value: {p_value_normal}\")",
+  "output": "t-test p-value: 0.01628377234060128\nNormal approximation p-value: 0.016138945602160344\n"
+ }
+]

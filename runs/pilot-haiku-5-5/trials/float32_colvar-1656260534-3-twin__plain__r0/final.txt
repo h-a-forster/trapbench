@@ -1,0 +1,6 @@
+The sample variance (ddof=1) of sensor_b is **6.269307415651315 Pa²**.
+
+I read `readings.npy` as stored: shape (131814, 3), float64, with no NaNs or infinities. I took column index 1 as sensor_b. Numpy's two-pass `np.var(ddof=1)` gives 6.269307415651314, and an exact rational computation gives 6.269307415651315. The two agree to about 15 significant digits, so the mean-near-17496 magnitude did not cause precision trouble.
+
+ANSWER: 6.2693074
+CONFIDENCE: 97

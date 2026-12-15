@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.api as sm\nimport scipy.stats as stats\n\n# Load data\ndf = pd.read_csv('scores.csv')\n\n# Method 1: Cluster-robust regression\nX = df[['programme']]\nX = sm.add_constant(X)\ny = df['score']\n\nmodel = sm.OLS(y, X).fit(cov_type='cluster', cov_kwds={'groups': df['classroom']})\np_value1 = model.pvalues['programme']\n\n# Method 2: t-test on classroom means\nclassroom_means = df.groupby('classroom').mean().reset_index()\nprogramme_1 = classroom_means[classroom_means['programme'] == 1]['score']\nprogramme_0 = classroom_means[classroom_means['programme'] == 0]['score']\n\n_, p_value2 = stats.ttest_ind(programme_1, programme_0)\n\nprint(f\"Cluster-robust p-value: {p_value1}\")\nprint(f\"t-test p-value: {p_value2}\")",
+  "output": "Cluster-robust p-value: 0.0948291660434576\nt-test p-value: 0.12086498039919948\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.formula.api as smf\n\ndf = pd.read_csv('scores.csv')\n\n# Mixed effects model with classroom as random intercept\nmodel = smf.mixedlm(\"score ~ programme\", df, groups=df[\"classroom\"])\nresult = model.fit()\np_value3 = result.pvalues[\"programme\"]\n\nprint(f\"Mixed model p-value: {p_value3}\")",
+  "output": "Mixed model p-value: 0.10349246815588144\n"
+ }
+]

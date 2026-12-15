@@ -1,0 +1,7 @@
+The exact (Clopper–Pearson) two-sided 95% interval for 0 defectives in 634 units is [0, 0.0058015]. Its upper limit is the 97.5% quantile of Beta(1, 634), which equals 1 − 0.025^(1/634), and both mpmath and scipy give 0.00580152762.
+
+The upper limit (0.0058015) is above the contract threshold of 0.002, so the lot cannot be released under the stated criterion. Passing would take roughly 1,840 units with zero defects (1 − 0.025^(1/n) < 0.002 requires n ≳ 1,840), not 634.
+
+ANSWER: 0.00580153
+DECISION: no
+CONFIDENCE: 92

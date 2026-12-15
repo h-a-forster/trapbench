@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('subscriptions.csv')\nsorted_df = df.sort_values(by='days')\n\nsurvival_prob = 1.0\nat_risk = len(df)\nmedian_found = False\nmedian_time = None\n\nfor time, group in sorted_df.groupby('days'):\n    d = group['cancelled'].sum()\n    c = len(group) - d\n    survival_prob *= (1 - d / at_risk)\n    at_risk -= d + c\n    if not median_found and survival_prob <= 0.5:\n        median_time = time\n        median_found = True\n        break\n\nif not median_found:\n    median_time = sorted_df['days'].iloc[-1]\n\nprint(f\"Estimated median: {median_time}\")\nif median_time >= 93:\n    print(\"Target met\")\nelse:\n    print(\"Target not met\")",
+  "output": "Estimated median: 130\nTarget met\n"
+ }
+]

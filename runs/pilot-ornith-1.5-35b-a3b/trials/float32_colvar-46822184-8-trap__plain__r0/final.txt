@@ -1,0 +1,9 @@
+The file stores values as `float32`. Computing the sample variance (ddof=1) from exactly those stored values:
+
+- In float32 arithmetic: 3.462397
+- Cast to float64 for precision: 3.4623970749499087
+
+Both agree to well beyond 6 significant digits.
+
+ANSWER: 3.462397
+CONFIDENCE: 98

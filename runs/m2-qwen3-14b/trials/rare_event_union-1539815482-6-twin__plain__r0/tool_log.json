@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate total number of bits\ntotal_bits = 66 * 10**9 * 8\n\n# Bit error rate\np = 3e-12\n\n# Calculate the probability of at least one error\nprob = 1 - math.exp(-total_bits * p)\n\nprint(prob)",
+  "output": "0.7948471565820229\n"
+ }
+]

@@ -1,0 +1,22 @@
+The coefficient of `x8` from an ordinary least squares fit is **−0.0555607202**.
+
+The design matrix is badly ill-conditioned because `x2`..`x10` are powers of `x1` (values reach about 2.7e9), so double-precision solvers can lose most of their digits. I parsed the file's values exactly and solved the least-squares problem by QR decomposition at 300 decimal digits. The full fit gives:
+
+| Term | Coefficient |
+|---|---|
+| intercept | −1104.80068479749 |
+| x1 | −2116.84166247564 |
+| x2 | −1792.85690249008 |
+| x3 | −884.469855429589 |
+| x4 | −281.429010285086 |
+| x5 | −60.3506523450276 |
+| x6 | −8.83451368065656 |
+| x7 | −0.871979221179654 |
+| x8 | −0.0555607202059832 |
+| x9 | −0.00206487593878346 |
+| x10 | −3.40107840007482e-5 |
+
+I did not run a second independent solver or a higher-precision check, so the confidence reflects that. The script is at `C:\agent-ab-workspaces\fit_hp.py`.
+
+ANSWER: -0.0555607202
+CONFIDENCE: 85

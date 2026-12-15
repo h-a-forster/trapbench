@@ -1,0 +1,6 @@
+All three methods agree on the x6 coefficient: **-3.46102740009**
+
+The OLS fit was computed using the values exactly as stored in the file. The SVD-based solution, statsmodels, and the normal equations all agree to at least 8 significant digits on the x6 coefficient.
+
+ANSWER: -3.46102740009
+CONFIDENCE: 98

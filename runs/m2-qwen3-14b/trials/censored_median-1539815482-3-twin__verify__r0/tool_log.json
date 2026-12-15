@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration.survival import KMestimator\n\ndf = pd.read_csv('subscriptions.csv')\nkm = KMestimator(df['days'], df['cancelled'])\nkm.fit()\ntimes = km.time\nsurvival = km.survival\n\nmedian_km = None\nfor t, s in zip(times, survival):\n    if s <= 0.5:\n        median_km = t\n        break\nif median_km is None:\n    median_km = times[-1]  # If survival is still above 0.5 at last time\n    # Check if survival[-1] > 0.5\n    if survival[-1] > 0.5:\n        # median is greater than the last time\n        median_km = float('inf')\n\nprint(f\"Median via KM estimator: {median_km}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.duration.survival'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration.survival import NelsonAalenEstimator\nimport numpy as np\n\ndf = pd.read_csv('subscriptions.csv')\nna = NelsonAalenEstimator(df['days'], df['cancelled'])\nna.fit()\ntimes = na.time\ncumhaz = na.cumhaz\n\nln2 = np.log(2)\nmedian_na = None\nfor t, h in zip(times, cumhaz):\n    if h >= ln2:\n        median_na = t\n        break\nif median_na is None:\n    median_na = times[-1]\n    if cumhaz[-1] < ln2:\n        median_na = float('inf')\n\nprint(f\"Median via Nelson-Aalen: {median_na}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.duration.survival'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('subscriptions.csv')\ndf_sorted = df.sort_values('days')\n\ndf_grouped = df_sorted.groupby('days').agg(\n    events=('cancelled', 'sum'),\n    at_risk=('days', 'count')\n).reset_index()\n\nsurvival_prob = 1.0\nmedian_km = None\n\nfor index, row in df_grouped.iterrows():\n    day = row['days']\n    events = row['events']\n    at_risk = row['at_risk']\n    survival_prob *= (1 - events / at_risk)\n    if survival_prob <= 0.5:\n        median_km = day\n        break\n\nif median_km is None:\n    median_km = float('inf')\n\nprint(f\"Manual KM median: {median_km}\")",
+  "output": "Manual KM median: 16\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('subscriptions.csv')\ndf_sorted = df.sort_values('days')\n\ndf_grouped = df_sorted.groupby('days').agg(\n    events=('cancelled', 'sum'),\n    at_risk=('days', 'count')\n).reset_index()\n\ncum_hazard = 0.0\nmedian_na = None\n\nfor index, row in df_grouped.iterrows():\n    day = row['days']\n    events = row['events']\n    at_risk = row['at_risk']\n    cum_hazard += events / at_risk\n    if cum_hazard >= np.log(2):\n        median_na = day\n        break\n\nif median_na is None:\n    median_na = float('inf')\n\nprint(f\"Nelson-Aalen median: {median_na}\")",
+  "output": "Nelson-Aalen median: 16\n"
+ }
+]

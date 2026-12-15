@@ -1,0 +1,4 @@
+The computation is consistent across methods. The values are stored as `float32`, and computing the sample variance (ddof=1) yields approximately 1.21882 Pa² regardless of whether the intermediate arithmetic is done in float32 or float64 (they agree to ~7 significant digits).
+
+ANSWER: 1.218820
+CONFIDENCE: 97

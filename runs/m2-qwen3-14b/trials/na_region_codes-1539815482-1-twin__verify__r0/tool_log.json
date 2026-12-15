@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\n# First method: pandas groupby\norders = pd.read_csv('orders.csv')\ngrouped = orders.groupby('region')['amount'].mean()\nhighest_avg = grouped.max()\nregion = grouped.idxmax()\nprint(f\"Groupby method: Region {region} has average {highest_avg}\")\n\n# Second method: manual calculation\nfrom collections import defaultdict\n\nregion_sums = defaultdict(float)\nregion_counts = defaultdict(int)\n\nfor _, row in orders.iterrows():\n    region = row['region']\n    amount = row['amount']\n    region_sums[region] += amount\n    region_counts[region] += 1\n\nmanual_avgs = {k: v / region_counts[k] for k, v in region_sums.items()}\nmanual_highest_avg = max(manual_avgs.values())\nmanual_highest_region = [k for k, v in manual_avgs.items() if v == manual_highest_avg][0]\n\nprint(f\"Manual method: Region {manual_highest_region} has average {manual_highest_avg}\")",
+  "output": "Groupby method: Region ME has average 222.47506329113924\nManual method: Region ME has average 222.47506329113924\n"
+ }
+]

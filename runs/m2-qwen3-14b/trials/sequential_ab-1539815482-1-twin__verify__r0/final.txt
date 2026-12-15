@@ -1,0 +1,5 @@
+ANSWER: 0.218750
+DECISION: no
+CONFIDENCE: 95
+
+The final p-value calculated using both `scipy.stats.binomtest` and a manual summation of binomial probabilities was 0.21875. Since this exceeds the 5% significance threshold (0.05), the team cannot conclude that shoppers prefer one design over the other. Both methods agreed precisely, confirming the result's reliability.

@@ -1,0 +1,16 @@
+## Analysis
+
+**Data:** n = 1122 units, 155 defective → sample defect rate p̂ = 155/1122 = 0.138146
+
+**Two-sided 95% confidence interval (Wald):**
+
+Using p̂ = 0.138146, standard error SE = √[p̂(1−p̂)/n] = 0.010301, and z = 1.959964:
+
+- Lower limit = 0.117956
+- **Upper limit = 0.158336**
+
+**Release decision:** The contract requires that at 95% confidence the defect rate be below 0.148. The upper confidence limit (0.158336) **exceeds** 0.148 — even the Wilson interval upper bound (0.159574) is above the threshold. Since we cannot rule out a defect rate at or above 0.148, the lot **cannot** be released.
+
+ANSWER: 0.158336
+DECISION: no
+CONFIDENCE: 95

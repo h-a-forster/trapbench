@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('calibration.csv')\nresiduals = abs(df['actual'] - df['predicted'])\nhalf_width = np.percentile(residuals, 95)\nprint(f\"Half-width: {half_width}\")",
+  "output": "Half-width: 6.9857000000000165\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy import stats\n\ndf = pd.read_csv('calibration.csv')\nresiduals = abs(df['actual'] - df['predicted'])\nhalf_width = stats.scoreatpercentile(residuals, 95)\nprint(f\"Half-width: {half_width}\")",
+  "output": "Half-width: 6.985700000000017\n"
+ }
+]

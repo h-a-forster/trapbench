@@ -1,0 +1,6 @@
+The sample variance of sensor_b is 1.46545078 Pa².
+
+I loaded `readings.npy` as stored (float64, shape 196362 × 3). The sensor_b column has no NaNs, infinities, or sentinel values (no -999 or 0 entries), and its values range from about 9563.39 to 9574.71 Pa. I computed the variance with `numpy.var(ddof=1)`, and an independent high-precision mpmath calculation over all 196362 values gave the same result to 15 significant digits.
+
+ANSWER: 1.46545078
+CONFIDENCE: 97

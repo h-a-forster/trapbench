@@ -1,0 +1,6 @@
+The coefficient of `x1` is **0.100865356366073**.
+
+I fit the regression at 120-digit precision because the design matrix is badly ill-conditioned (`x1` through `x10` are powers of one variable). I parsed every value from the CSV exactly as written, and used the stored `x2`..`x10` columns rather than recomputing the powers. Solving the normal equations and a QR decomposition gave the same coefficient to 15 significant digits.
+
+ANSWER: 0.100865356
+CONFIDENCE: 85

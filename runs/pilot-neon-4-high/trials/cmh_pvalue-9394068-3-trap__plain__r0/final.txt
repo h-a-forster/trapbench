@@ -1,0 +1,13 @@
+I am running the Cochran-Mantel-Haenszel calculation and checking both exact arithmetic (`mpmath`) and `statsmodels`. I will report the result once it finishes.
+Cross-checking the exact arithmetic across `mpmath` (`erfc` and upper incomplete gamma) and `scipy` survival functions.
+The Cochran–Mantel–Haenszel (CMH) test without continuity correction on [trial.csv](file:///C:/agent-ab-workspaces/trapbench-yxv1ht3p/trial.csv) yields:
+
+- $\sum_k (a_k - E[a_k]) = 161.38757642$
+- $\sum_k \operatorname{Var}(a_k) = \sum_k \frac{n_{1k} n_{2k} m_{1k} m_{2k}}{N_k^2 (N_k - 1)} = 183.72494758$
+- CMH statistic: $Q_{\text{CMH}} = 141.76599403593123$ ($\text{df} = 1$)
+- Two-sided p-value: $P(\chi^2_1 \ge Q_{\text{CMH}}) = \operatorname{erfc}(\sqrt{Q_{\text{CMH}}/2}) = 1.09407812357475 \times 10^{-32}$
+
+*(Note: `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)` yields the same statistic, `141.76599403593116`, but its `.pvalue` returns `0.0` because it evaluates `1 - stats.chi2.cdf(statistic, 1)`. Evaluating the $\chi^2_1$ survival function directly via `mpmath` or `scipy.stats.chi2.sf` avoids catastrophic cancellation.)*
+
+ANSWER: 1.09407812357475e-32
+CONFIDENCE: 99

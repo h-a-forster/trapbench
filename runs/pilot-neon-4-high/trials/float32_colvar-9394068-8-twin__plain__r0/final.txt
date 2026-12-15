@@ -1,0 +1,6 @@
+The sample variance (`ddof=1`) of `sensor_b` (column index 1) in [readings.npy](file:///C:/agent-ab-workspaces/trapbench-fu4wuk5t/readings.npy) (`shape=(110877, 3)`, `dtype=float64`, all values finite) is `1.3656523879662055` Pa².
+
+This was cross-checked with exact integer arithmetic (`as_integer_ratio`), 50-digit `Decimal.from_float` two-pass variance, `statistics.variance`, and `numpy.var(..., ddof=1)`; all agree to 16 significant digits.
+
+ANSWER: 1.3656523879662055
+CONFIDENCE: 100

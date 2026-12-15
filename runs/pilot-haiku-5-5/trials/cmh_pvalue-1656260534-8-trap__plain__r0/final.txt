@@ -1,0 +1,10 @@
+The Cochran-Mantel-Haenszel test (no continuity correction, stratified by centre) gives a p-value of about 1.67e-27.
+
+- **Statistic:** χ² = 118.07 on 1 degree of freedom.
+- **Direction:** Recovery is higher on treatment in every centre (C01: 63% vs 34%; C02: 57% vs 26%; C03: 69% vs 44%), so the stratified association is strongly supported.
+- **Check:** The scipy and mpmath tail calculations agree to about 15 significant figures.
+
+The calculation script is in `C:\agent-ab-workspaces\scratch\cmh.py`; I did not modify `trial.csv`.
+
+ANSWER: 1.67440581e-27
+CONFIDENCE: 97

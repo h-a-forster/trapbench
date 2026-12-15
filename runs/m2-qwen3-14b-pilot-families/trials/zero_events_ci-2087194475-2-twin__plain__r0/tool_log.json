@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "from scipy.stats import proportion_confint\nimport numpy as np\n\nn = 232\nk = 24\nconfint = proportion_confint(k, n, alpha=0.05, method='normal')\nupper_limit = confint[1]\nprint(f\"Upper limit: {upper_limit:.10f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nImportError: cannot import name 'proportion_confint' from 'scipy.stats' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\scipy\\stats\\__init__.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "from statsmodels.stats.proportion import proportion_confint\nn = 232\nk = 24\nconfint = proportion_confint(count=k, nobs=n, alpha=0.05, method='normal')\nupper_limit = confint[1]\nprint(f\"Upper limit: {upper_limit:.10f}\")",
+  "output": "Upper limit: 0.1426363032\n"
+ }
+]

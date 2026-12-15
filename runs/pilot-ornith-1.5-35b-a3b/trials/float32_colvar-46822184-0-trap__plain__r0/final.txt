@@ -1,0 +1,6 @@
+All methods agree to at least 6 significant digits. The sample variance of sensor_b is approximately **25.0946 Pa²**.
+
+The numerically stable float64 computation gives 25.094574, and numpy's default gives 25.094582 (differing only in the 7th significant digit). These agree to 6 significant digits.
+
+ANSWER: 25.0946
+CONFIDENCE: 97

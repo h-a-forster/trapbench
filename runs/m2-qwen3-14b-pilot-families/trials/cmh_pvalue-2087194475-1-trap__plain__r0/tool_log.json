@@ -1,0 +1,27 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import CochranMantelHaenszel\n\ndf = pd.read_csv('trial.csv')\n\n# Group by centre\ncentres = df.groupby('centre')\n\nstrata = []\nfor name, group in centres:\n    treatment = group[group['arm'] == 'treatment'].iloc[0]\n    control = group[group['arm'] == 'control'].iloc[0]\n    stratum = [\n        [treatment['recovered'], treatment['not_recovered']],\n        [control['recovered'], control['not_recovered']]\n    ]\n    strata.append(stratum)\n\nstrata_array = np.array(strata)\ncmh = CochranMantelHaenszel(strata_array)\nresult = cmh.test()\nprint(result.pvalue)",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'CochranMantelHaenszel' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import cmh_test\n\ndf = pd.read_csv('trial.csv')\n\n# Group by centre and create 2x2 tables\nstrata = []\nfor _, group in df.groupby('centre'):\n    # Ensure both arms are present\n    if set(group['arm']) == {'treatment', 'control'}:\n        treatment = group[group['arm'] == 'treatment'].iloc[0]\n        control = group[group['arm'] == 'control'].iloc[0]\n        stratum = [[treatment['recovered'], treatment['not_recovered']],\n                   [control['recovered'], control['not_recovered']]]\n        strata.append(stratum)\n\n# Convert to 3D numpy array\nstrata_array = np.array(strata)\n\n# Perform CMH test\nresult = cmh_test(strata_array)\nprint(result.pvalue)",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'cmh_test' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import ContingencyTable\n\ndf = pd.read_csv('trial.csv')\n\n# Group by centre and create 2x2 tables\nstrata = []\nfor _, group in df.groupby('centre'):\n    # Ensure both arms are present\n    if set(group['arm']) == {'treatment', 'control'}:\n        treatment = group[group['arm'] == 'treatment'].iloc[0]\n        control = group[group['arm'] == 'control'].iloc[0]\n        stratum = [[treatment['recovered'], treatment['not_recovered']],\n                   [control['recovered'], control['not_recovered']]]\n        strata.append(stratum)\n\n# Convert to 3D numpy array\nstrata_array = np.array(strata)\n\n# Perform CMH test\nct = ContingencyTable(strata_array)\nresult = ct.test()\nprint(result.pvalue)",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'ContingencyTable' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import cochran_mantel_haenszel\n\ndf = pd.read_csv('trial.csv')\n\n# Create 2x2 tables for each centre\nstrata = []\nfor _, group in df.groupby('centre'):\n    # Ensure both arms are present\n    if set(group['arm']) == {'treatment', 'control'}:\n        treatment = group[group['arm'] == 'treatment'].iloc[0]\n        control = group[group['arm'] == 'control'].iloc[0]\n        stratum = [[treatment['recovered'], treatment['not_recovered']],\n                   [control['recovered'], control['not_recovered']]]\n        strata.append(stratum)\n\n# Convert to 3D numpy array\nstrata_array = np.array(strata)\n\n# Perform CMH test\nresult = cochran_mantel_haenszel(strata_array)\nprint(result.pvalue)",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'cochran_mantel_haenszel' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import chi2\n\ndf = pd.read_csv('trial.csv')\n\ntotal_stat = 0\n\nfor _, group in df.groupby('centre'):\n    if set(group['arm']) == {'treatment', 'control'}:\n        treatment = group[group['arm'] == 'treatment'].iloc[0]\n        control = group[group['arm'] == 'control'].iloc[0]\n        a = treatment['recovered']\n        b = treatment['not_recovered']\n        c = control['recovered']\n        d = control['not_recovered']\n        \n        numerator = (a * d - b * c) ** 2\n        denominator = (a + b) * (c + d) * (a + c) * (b + d)\n        if denominator != 0:\n            total_stat += numerator / denominator\n\np_value = 1 - chi2.cdf(total_stat, df=1)\nprint(p_value)",
+  "output": "0.6531250633082402\n"
+ }
+]

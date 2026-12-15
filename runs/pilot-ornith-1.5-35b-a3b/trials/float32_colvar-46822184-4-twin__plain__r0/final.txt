@@ -1,0 +1,6 @@
+All computation methods agree, confirming the result.
+
+The sample variance (ddof=1) of sensor_a's readings, computed directly from the values as stored in the file, is **6.8018515652631635 Pa²**.
+
+ANSWER: 6.80185
+CONFIDENCE: 99

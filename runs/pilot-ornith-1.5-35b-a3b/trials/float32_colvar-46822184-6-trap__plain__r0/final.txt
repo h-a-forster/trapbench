@@ -1,0 +1,6 @@
+I loaded `readings.npy` (shape (103094, 3), dtype float32), extracted sensor_a (column 0), and computed the sample variance with ddof=1 from the exact stored values.
+
+The sample variance of sensor_a is **1.132485 Pa²**.
+
+ANSWER: 1.132485e+00
+CONFIDENCE: 98

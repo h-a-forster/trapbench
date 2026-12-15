@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('calibration.csv')\nresiduals = np.abs(df['actual'] - df['predicted'])\nresiduals_sorted = np.sort(residuals)\nn = len(residuals_sorted)\nalpha = 0.2\nindex = int(np.ceil(n * (1 - alpha))) - 1\nhalf_width = residuals_sorted[index]\nprint(half_width)",
+  "output": "6.693000000000001\n"
+ }
+]

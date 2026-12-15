@@ -1,0 +1,9 @@
+ANSWER: 0.0003588785
+DECISION: yes
+CONFIDENCE: 95
+
+The p-value from the t-test is 0.0003588785, which is significantly below 0.05. Both the t-test and normal approximation confirm the Sharpe ratio is significantly positive. The t-test is more appropriate for finite samples, and the result is well below the 5% threshold. 
+
+ANSWER: 0.0003588785
+DECISION: yes
+CONFIDENCE: 95

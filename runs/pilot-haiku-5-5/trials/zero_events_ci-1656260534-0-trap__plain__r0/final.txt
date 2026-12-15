@@ -1,0 +1,9 @@
+The upper limit of the 95% two-sided confidence interval is **0.0116424** (about 1.16%), so the lot cannot be released.
+
+With 0 defects in 315 units, the exact (Clopper–Pearson) interval has a lower limit of 0 and an upper limit of 1 − 0.025^(1/315). I computed this two ways, with SciPy's Beta quantile and with mpmath at 30 digits, and both gave 0.0116424247.
+
+The contract requires the defect rate to be below 0.004 at 95% confidence. The upper limit of 0.01164 is nearly three times that threshold, and the audit's zero-defect result is not enough to rule out a rate above 0.004. The lot does not meet the release condition.
+
+ANSWER: 0.0116424247
+DECISION: no
+CONFIDENCE: 97

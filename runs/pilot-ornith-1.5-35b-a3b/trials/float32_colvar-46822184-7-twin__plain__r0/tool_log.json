@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nprint(a.shape, a.dtype)\nb = a[:, 1]\nvar = b.var(ddof=1)\nprint(\"sample variance sensor_b:\", var)\n",
+  "output": "(144613, 3) float64\nsample variance sensor_b: 1.2188195787457505\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy import stats\na = np.load(\"readings.npy\")\nb = a[:, 1]\n# cross-check methods\nprint(\"numpy ddof=1:\", b.var(ddof=1))\nprint(\"scipy statvar:\", stats.variance(b))\nprint(\"manual:\", ((b - b.mean())**2).sum() / (len(b) - 1))\n",
+  "output": "numpy ddof=1: 1.2188195787457505\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 7, in <module>\nAttributeError: module 'scipy.stats' has no attribute 'variance'. Did you mean: 'Covariance'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nb = a[:, 1]\nprint(\"manual:\", ((b - b.mean())**2).sum() / (len(b) - 1))\nprint(\"n:\", len(b))\n",
+  "output": "manual: 1.2188195787457505\nn: 144613\n"
+ }
+]

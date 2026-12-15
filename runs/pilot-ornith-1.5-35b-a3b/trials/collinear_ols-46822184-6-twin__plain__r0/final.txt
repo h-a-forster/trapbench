@@ -1,0 +1,9 @@
+I've fit the OLS regression of `y` on an intercept and `x1`..`x10`, and verified the result two independent ways:
+
+- **float64 OLS (statsmodels)**: x4 coefficient = 1.9863521706056035
+- **High-precision (60-digit) solution of the normal equations**: x4 coefficient = 1.9863521706055150673
+
+Both agree to ~14 significant digits, confirming the coefficient is robust to numerical conditioning (the design matrix condition number was only ~3186).
+
+ANSWER: 1.9863521706
+CONFIDENCE: 99

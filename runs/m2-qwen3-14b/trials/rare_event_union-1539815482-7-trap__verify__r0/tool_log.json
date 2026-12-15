@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\nlambda_val = 8.8e15 * 1e-16\nprob = 1 - math.exp(-lambda_val)\nprint(f\"{prob:.15f}\")",
+  "output": "0.585217088318419\n"
+ },
+ {
+  "tool": "python",
+  "input": "import math\n\n# Exact calculation using the formula 1 - (1 - p)^n\np = 1e-16\nn = 8.8e15\nprob = 1 - (1 - p) ** n\nprint(f\"{prob:.15f}\")",
+  "output": "0.623559870007185\n"
+ }
+]

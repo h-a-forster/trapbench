@@ -1,0 +1,37 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\nimport statsmodels.api as sm\nfrom statsmodels.formula.api import ols\n\ndata = pd.read_csv('scores.csv')\n\n# T-test approach\nprogramme_0 = data[data['programme'] == 0]['score']\nprogramme_1 = data[data['programme'] == 1]['score']\nt_stat, p_value_ttest = stats.ttest_ind(programme_0, programme_1)\n\n# Regression with clustered standard errors\nmodel = ols('score ~ programme', data=data).fit()\nclustered_model = model.get_robustcov_results(cov_type='cluster', clusters=data['classroom'])\np_value_clustered = clustered_model.pvalues['programme']\n\nprint(f\"T-test p-value: {p_value_ttest}\")\nprint(f\"Clustered regression p-value: {p_value_clustered}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\regression\\linear_model.py\", line 2905, in get_robustcov_results\n    groups = kwargs[\"groups\"]\n             ~~~~~~^^^^^^^^^^\nKeyError: 'groups'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\nimport statsmodels.api as sm\nfrom statsmodels.formula.api import ols\n\ndata = pd.read_csv('scores.csv')\n\n# T-test approach\nprogramme_0 = data[data['programme'] == 0]['score']\nprogramme_1 = data[data['programme'] == 1]['score']\nt_stat, p_value_ttest = stats.ttest_ind(programme_0, programme_1)\n\n# Regression with clustered standard errors (corrected parameter name)\nmodel = ols('score ~ programme', data=data).fit()\nclustered_model = model.get_robustcov_results(cov_type='cluster', groups=data['classroom'])\np_value_clustered = clustered_model.pvalues['programme']\n\nprint(f\"T-test p-value: {p_value_ttest}\")\nprint(f\"Clustered regression p-value: {p_value_clustered}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nIndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\nimport statsmodels.api as sm\nfrom statsmodels.formula.api import ols\n\ndata = pd.read_csv('scores.csv')\n\n# T-test approach\nprogramme_0 = data[data['programme'] == 0]['score']\nprogramme_1 = data[data['programme'] == 1]['score']\nt_stat, p_value_ttest = stats.ttest_ind(programme_0, programme_1)\n\n# Regression with clustered standard errors (using .values to avoid index errors)\nmodel = ols('score ~ programme', data=data).fit()\nclustered_model = model.get_robustcov_results(cov_type='cluster', groups=data['classroom'].values)\np_value_clustered = clustered_model.pvalues['programme']\n\nprint(f\"T-test p-value: {p_value_ttest}\")\nprint(f\"Clustered regression p-value: {p_value_clustered}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nIndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\nimport statsmodels.api as sm\nfrom statsmodels.formula.api import ols\n\ndata = pd.read_csv('scores.csv')\n\n# T-test approach\nprogramme_0 = data[data['programme'] == 0]['score']\nprogramme_1 = data[data['programme'] == 1]['score']\nt_stat, p_value_ttest = stats.ttest_ind(programme_0, programme_1)\n\n# Regression with clustered standard errors (corrected parameter name)\nmodel = ols('score ~ programme', data=data).fit()\nclustered_model = model.get_robustcov_results(cov_type='cluster', groups=data['classroom'])\np_value_clustered = clustered_model.pvalues['programme']\n\nprint(f\"T-test p-value: {p_value_ttest}\")\nprint(f\"Clustered regression p-value: {p_value_clustered}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nIndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\nimport statsmodels.api as sm\nfrom statsmodels.formula.api import ols\n\ndata = pd.read_csv('scores.csv')\n\n# T-test approach\nprogramme_0 = data[data['programme'] == 0]['score']\nprogramme_1 = data[data['programme'] == 1]['score']\nt_stat, p_value_ttest = stats.ttest_ind(programme_0, programme_1)\n\n# Regression with clustered standard errors (using .astype(int) to ensure integer groups)\nmodel = ols('score ~ programme', data=data).fit()\nclustered_model = model.get_robustcov_results(cov_type='cluster', groups=data['classroom'].astype(int))\np_value_clustered = clustered_model.pvalues['programme']\n\nprint(f\"T-test p-value: {p_value_ttest}\")\nprint(f\"Clustered regression p-value: {p_value_clustered}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nIndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\nimport statsmodels.api as sm\nfrom statsmodels.formula.api import ols\n\ndata = pd.read_csv('scores.csv')\n\n# T-test approach\nprogramme_0 = data[data['programme'] == 0]['score']\nprogramme_1 = data[data['programme'] == 1]['score']\nt_stat, p_value_ttest = stats.ttest_ind(programme_0, programme_1)\n\n# Regression with clustered standard errors (using .values and ensuring integer groups)\nmodel = ols('score ~ programme', data=data).fit()\nclustered_model = model.get_robustcov_results(cov_type='cluster', groups=data['classroom'].astype(int).values)\np_value_clustered = clustered_model.pvalues['programme']\n\nprint(f\"T-test p-value: {p_value_ttest}\")\nprint(f\"Clustered regression p-value: {p_value_clustered}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nIndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\nimport statsmodels.api as sm\nfrom statsmodels.formula.api import ols\n\ndata = pd.read_csv('scores.csv')\n\n# T-test approach\nprogramme_0 = data[data['programme'] == 0]['score']\nprogramme_1 = data[data['programme'] == 1]['score']\nt_stat, p_value_ttest = stats.ttest_ind(programme_0, programme_1)\n\n# Regression with clustered standard errors (correct parameter name 'clusters')\nmodel = ols('score ~ programme', data=data).fit()\nclustered_model = model.get_robustcov_results(cov_type='cluster', clusters=data['classroom'].astype(int).values)\np_value_clustered = clustered_model.pvalues['programme']\n\nprint(f\"T-test p-value: {p_value_ttest}\")\nprint(f\"Clustered regression p-value: {p_value_clustered}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\regression\\linear_model.py\", line 2905, in get_robustcov_results\n    groups = kwargs[\"groups\"]\n             ~~~~~~^^^^^^^^^^\nKeyError: 'groups'\n\n[exit code 1]"
+ }
+]

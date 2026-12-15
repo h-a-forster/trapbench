@@ -1,0 +1,8 @@
+The Cochran-Mantel-Haenszel test, without continuity correction, gives a p-value of about 3.96e-32.
+
+- **Statistic:** χ² = 139.209 on 1 degree of freedom. I computed it by hand from the standard CMH formula and it matched statsmodels.
+- **p-value:** 3.96378973e-32, confirmed with both `scipy.stats.chi2.sf` and an mpmath erfc evaluation.
+- **Effect size:** the pooled Mantel-Haenszel odds ratio for treatment versus control is about 2.34 (log-odds 0.848), so recovery is higher on treatment across centres.
+
+ANSWER: 3.96378973e-32
+CONFIDENCE: 95

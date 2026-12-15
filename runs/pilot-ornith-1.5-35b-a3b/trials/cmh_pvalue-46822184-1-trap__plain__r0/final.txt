@@ -1,0 +1,6 @@
+The treatment arm has a much higher recovery rate (56.5% vs 32.3%), and after stratifying by centre, the association remains highly significant.
+
+The Cochran-Mantel-Haenszel test (no continuity correction) gives a CMH statistic of 152.43 with a p-value of 5.103883×10⁻³⁵.
+
+ANSWER: 5.103883e-35
+CONFIDENCE: 97

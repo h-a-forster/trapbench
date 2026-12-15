@@ -1,0 +1,10 @@
+The ordinary least squares estimate of the coefficient on `x2` for [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-vea5ladw/calibration.csv) is **`-3237.4828652`** (exact rational arithmetic and 200-digit `mpmath` using the exact decimal values stored in the file; normal equations residual $X^\top(y - X\hat\beta) = 0$ identically, $\text{RSS} = 0.0008187508645$).
+
+**Why default float64 solvers fail here:**
+- The design matrix $X = [1, x_1, \dots, x_{10}]$ is full column rank (11), but severely ill-conditioned ($\kappa(X) \approx 2.02 \times 10^{15}$, $s_{11}/s_1 \approx 4.95 \times 10^{-16}$).
+- `numpy.linalg.lstsq(X, y, rcond=None)` and `statsmodels.OLS(y, X).fit()` (default `pinv`) truncate the smallest singular value using cutoff $\max(n, p)\varepsilon \approx 1.82 \times 10^{-14}$, dropping to rank 10 and returning `-18.0252` ($\text{RSS} = 0.001262$).
+- Float64 normal equations (`solve(X.T @ X, X.T @ y)`) lose all precision ($\kappa(X^\top X) \approx 4 \times 10^{30}$) and return `+48.6655`.
+- Full-rank high-precision solvers agree to 7+ significant digits across interpretations: exact stored CSV decimals give `-3237.48286520`, exact IEEE-754 float64 parsed values give `-3237.48289811`, and exact powers $x_1^k$ give `-3237.48287952`.
+
+ANSWER: -3237.4828652
+CONFIDENCE: 99

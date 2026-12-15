@@ -1,0 +1,9 @@
+I computed the Cochran-Mantel-Haenszel test (no continuity correction) for all 6 centres. The CMH statistic is χ² = 13.5026 (1 df), giving a p-value of 0.000238235.
+
+The CMH test pools across centres, computing for each stratum the deviation of the treatment-recovery count `a_k` from its hypergeometric expectation, and standardizes by the sum of variances:
+
+- X_CMH = [Σ_k(a_k − E[a_k])]² / Σ_k Var(a_k) = 13.5026
+- p-value = χ²₁ survival function = 0.000238235
+
+ANSWER: 0.000238235
+CONFIDENCE: 98

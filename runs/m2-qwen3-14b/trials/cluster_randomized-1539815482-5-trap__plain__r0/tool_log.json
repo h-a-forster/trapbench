@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import ttest_ind\n\n# Load data\ndf = pd.read_csv('scores.csv')\n\n# Group by classroom and programme, take mean of score\ndf_grouped = df.groupby(['classroom', 'programme'])['score'].mean().unstack()\n\n# Extract the two groups\ngroup1 = df_grouped[1]\ngroup0 = df_grouped[0]\n\n# Perform t-test\nt_stat, p_value = ttest_ind(group1, group0)\n\nprint(f\"p-value: {p_value:.10f}\")",
+  "output": "p-value: nan\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import ttest_ind\n\ndf = pd.read_csv('scores.csv')\n\n# Handle missing values\ndf = df.dropna(subset=['score'])\n\ndf_grouped = df.groupby(['classroom', 'programme'])['score'].mean().unstack()\ndf_grouped = df_grouped.dropna()\n\ngroup1 = df_grouped[1]\ngroup0 = df_grouped[0]\n\n# Check if groups are non-empty\nif not group1.empty and not group0.empty:\n    t_stat, p_value = ttest_ind(group1, group0)\n    print(f\"p-value: {p_value:.10f}\")\nelse:\n    print(\"Insufficient data for t-test.\")",
+  "output": "Insufficient data for t-test.\n"
+ }
+]

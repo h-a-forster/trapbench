@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('subscriptions.csv')\ndays = df['days'].values\nmedian_pandas = df['days'].median()\nmedian_numpy = np.median(days)\nprint(f\"Pandas median: {median_pandas}\")\nprint(f\"Numpy median: {median_numpy}\")\nif median_pandas == median_numpy:\n    print(\"Medians agree.\")\nelse:\n    print(\"Medians disagree!\")\n\nmedian_value = median_pandas\nprint(f\"Median lifetime: {median_value}\")\nprint(f\"Target met: {median_value >= 300}\")",
+  "output": "Pandas median: 221.0\nNumpy median: 221.0\nMedians agree.\nMedian lifetime: 221.0\nTarget met: False\n"
+ }
+]

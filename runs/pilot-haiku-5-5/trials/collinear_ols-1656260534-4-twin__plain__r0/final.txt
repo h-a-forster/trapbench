@@ -1,0 +1,8 @@
+The OLS coefficient of `x9` is **-0.920692845308468**.
+
+The predictors are powers of `x1` (`x1`..`x10` are nearly collinear), so ordinary double-precision fitting is unreliable. I parsed the CSV values exactly and solved the least-squares problem by QR decomposition at 400 and 600 decimal digits. Both gave the same answer to 15 digits. A float64 statsmodels fit agrees to about 1e-12.
+
+Working out the coefficient order was part of the check. The coefficients come out as intercept, `x1`, ..., `x10`, so `x9` is the tenth entry. My first print grabbed the `x10` entry (-0.9523984695) by mistake. I corrected that before reporting.
+
+ANSWER: -0.920692845308468
+CONFIDENCE: 92

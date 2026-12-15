@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape, a.dtype, a.flags['C_CONTIGUOUS'])\nc=a[:,2]\nprint('nan',np.isnan(c).sum(),'inf',np.isinf(c).sum())\nprint('min',np.nanmin(c),'max',np.nanmax(c),'mean',np.nanmean(c))\nprint(np.percentile(c,[0,0.1,1,50,99,99.9,100]))\nprint('unique',len(np.unique(c)))\nv=np.var(c,ddof=1); print(repr(v))\nprint('f64 ', repr(np.var(c.astype(np.float64),ddof=1)))\nimport statistics\nprint(repr(statistics.variance(c.astype(float).tolist())))\n\"",
+  "output": "(154041, 3) float32 True\r\nnan 0 inf 0\r\nmin 25289.123 max 25321.488 mean 25305.057\r\n[25289.12304688 25293.7421875  25296.5546875  25305.05078125\r\n 25313.60351562 25316.47242188 25321.48828125]\r\nunique 10586\r\nnp.float32(13.483017)\r\nf64  np.float64(13.48301726489818)\r\n13.483017264898182"
+ }
+]

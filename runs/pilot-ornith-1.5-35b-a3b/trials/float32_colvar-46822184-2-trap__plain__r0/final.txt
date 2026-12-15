@@ -1,0 +1,4 @@
+The file stores values as float32. I computed the sample variance (ddof=1) of sensor_c (column index 2) directly from those stored values.
+
+ANSWER: 6.13017
+CONFIDENCE: 98

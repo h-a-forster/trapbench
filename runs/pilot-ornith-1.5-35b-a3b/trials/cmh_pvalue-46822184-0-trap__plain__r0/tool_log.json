@@ -1,0 +1,57 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\ndf = pd.read_csv(\"trial.csv\")\nprint(df.head(20))\nprint(\"----\")\nprint(df.shape)\nprint(df['arm'].value_counts())\n",
+  "output": "   centre        arm  recovered  not_recovered\n0     C01  treatment        246            182\n1     C01    control        135            246\n2     C02  treatment         67            144\n3     C02    control         83            302\n4     C03  treatment        236            248\n5     C03    control         36            101\n6     C04  treatment        266            196\n7     C04    control        156            290\n8     C05  treatment        134            157\n9     C05    control         81            276\n10    C06  treatment        129            199\n11    C06    control         36            110\n----\n(12, 4)\narm\ntreatment    6\ncontrol      6\nName: count, dtype: int64\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy.stats import fisher_exact\n\n# Build per-centre 2x2 tables\ncentres = sorted(df['centre'].unique())\ntables = {}\nfor c in centres:\n    sub = df[df['centre'] == c]\n    t = sub[sub['arm'] == 'treatment']\n    ctrl = sub[sub['arm'] == 'control']\n    # table: recovered / not_recovered by treatment/control\n    tables[c] = np.array([[t['recovered'].iloc[0], t['not_recovered'].iloc[0]],\n                          [ctrl['recovered'].iloc[0], ctrl['not_recovered'].iloc[0]]])\n    print(c)\n    print(tables[c])\n\n# CMH test (no continuity correction)\nfrom scipy.stats import combine_pvalues\n\n# Implement CMH statistic manually\nk = len(centres)\nO = 0.0  # sum of observed minus expected for (treatment, recovered)\nE_var = 0.0  # sum of variance\nfor c in centres:\n    a, b = tables[c][0]\n    c_, d = tables[c][1]\n    n = a + b + c_ + d\n    row1 = a + b  # treatment total\n    col1 = a + c_  # recovered total\n    # expected under independence\n    E11 = row1 * col1 / n\n    # observed - expected for cell (0,0)\n    O += a - E11\n    # variance = row1*row2*col1*col2 / (n^2*(n-1))\n    E12 = row1 * (n - col1) / n\n    E21 = (row1) ... \n",
+  "output": "[stderr]\n  File \"<stdin>\", line 36\n    E21 = (row1) ... \n                 ^^^\nSyntaxError: invalid syntax\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\ncentres = sorted(df['centre'].unique())\n\n# CMH (Mantel-Haenszel) test statistic for association, no continuity correction\n# For each stratum k, build 2x2 with cell a = treatment&recovered\nO = 0.0\nE = 0.0\nV = 0.0\nfor c in centres:\n    sub = df[df['centre'] == c]\n    t = sub[sub['arm'] == 'treatment']\n    ctrl = sub[sub['arm'] == 'control']\n    a = int(t['recovered'].iloc[0])\n    b = int(t['not_recovered'].iloc[0])\n    cc = int(ctrl['recovered'].iloc[0])\n    d = int(ctrl['not_recovered'].iloc[0])\n    n = a + b + cc + d\n    row1 = a + b          # treatment total\n    row2 = cc + d         # control total\n    col1 = a + cc         # recovered total\n    col2 = b + d          # not_recovered total\n    E += row1 * col1 / n\n    O += a\n    # variance of (a - E[a]) under hypergeometric\n    V += (row1 * row2 * col1 * col2) / (n**2 * (n - 1))\n\nprint(\"O =\", O, \"E =\", E, \"V =\", V)\nchi2 = (O - E)**2 / V\ndf_ = 1\np = 1 - __import__('scipy.stats').chi2.cdf(chi2, df_)\nprint(\"chi2 =\", chi2, \"p =\", p)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nNameError: name 'df' is not defined\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nimport pandas as pd\nimport scipy.stats as st\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\n\n# CMH statistic (no continuity correction)\nO = 0.0\nE = 0.0\nV = 0.0\nfor c in centres:\n    sub = df[df['centre'] == c]\n    t = sub[sub['arm'] == 'treatment']\n    ctrl = sub[sub['arm'] == 'control']\n    a = int(t['recovered'].iloc[0])\n    b = int(t['not_recovered'].iloc[0])\n    cc = int(ctrl['recovered'].iloc[0])\n    d = int(ctrl['not_recovered'].iloc[0])\n    n = a + b + cc + d\n    row1 = a + b\n    row2 = cc + d\n    col1 = a + cc\n    col2 = b + d\n    E += row1 * col1 / n\n    O += a\n    V += (row1 * row2 * col1 * col2) / (n**2 * (n - 1))\n\nchi2 = (O - E)**2 / V\np = 1 - st.chi2.cdf(chi2, 1)\nprint(\"O =\", O, \"E =\", E, \"V =\", V)\nprint(\"chi2 =\", chi2, \"p =\", p)\n",
+  "output": "O = 1078.0 E = 892.1111555315143 V = 217.40953575654595\nchi2 = 158.9381182273577 p = 0.0\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nimport pandas as pd\nimport mpmath as mp\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\n\nO = mp.mpf(0)\nE = mp.mpf(0)\nV = mp.mpf(0)\nfor c in centres:\n    sub = df[df['centre'] == c]\n    t = sub[sub['arm'] == 'treatment']\n    ctrl = sub[sub['arm'] == 'control']\n    a = int(t['recovered'].iloc[0])\n    b = int(t['not_recovered'].iloc[0])\n    cc = int(ctrl['recovered'].iloc[0])\n    d = int(ctrl['not_recovered'].iloc[0])\n    n = a + b + cc + d\n    row1 = a + b\n    row2 = cc + d\n    col1 = a + cc\n    col2 = b + d\n    E += mp.mpf(row1) * col1 / n\n    O += a\n    V += (mp.mpf(row1) * row2 * col1 * col2) / (mp.mpf(n)**2 * (n - 1))\n\nchi2 = (O - E)**2 / V\n# p-value = 1 - chi2.cdf(chi2,1) = 2 * (1 - Phi(sqrt(chi2))) = erfc(sqrt(chi2)/sqrt(2))\nval = mp.sqrt(chi2)\np = mp.erf(val / mp.sqrt(mp.mpf(2)))\n# complement\np = 1 - p\nprint(\"chi2 =\", chi2)\nprint(\"sqrt(chi2) =\", val)\nprint(\"p-value =\", mp.nstr(p, 12))\nprint(\"p-value sci =\", mp.nstr(p, 10, strip_zeros=False))\n",
+  "output": "chi2 = 158.938118227358\nsqrt(chi2) = 12.6070662022279\np-value = 0.0\np-value sci = 0.0\n"
+ },
+ {
+  "tool": "python",
+  "input": "import mpmath as mp\nmp.mp.dps = 50\n\nchi2 = mp.mpf('158.938118227358')\nval = mp.sqrt(chi2)\n# p = 2*(1-Phi(val)) = erfc(val/sqrt(2))\np = mp.erfc(val / mp.sqrt(mp.mpf(2)))\nprint(\"p-value =\", mp.nstr(p, 15))\nprint(\"p-value sci =\", mp.nstr(p, 12, strip_zeros=False))\n",
+  "output": "p-value = 1.93046263717746e-36\np-value sci = 1.93046263718e-36\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nimport pandas as pd\nimport statsmodels.api as sm\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\n\n# Build a 3D contingency array: strata x rows x cols\n# rows = arm (treatment, control), cols = outcome (recovered, not_recovered)\ncats = ['treatment', 'control']\ncols = ['recovered', 'not_recovered']\n\narr = np.zeros((len(centres), 2, 2), dtype=int)\nfor i, c in enumerate(centres):\n    sub = df[df['centre'] == c]\n    for j, arm in enumerate(cats):\n        row = sub[sub['arm'] == arm]\n        for k, col in enumerate(cols):\n            arr[i, j, k] = row[col].iloc[0]\n\nprint(arr)\n\n# statsmodels CMH\nres = sm.stats.StratifiedTable(arr)\noddsratio, chi2, corrected_chi2, p = res.cmh()\nprint(\"CMH oddsratio:\", oddsratio)\nprint(\"CMH chi2:\", chi2)\nprint(\"CMH p:\", p)\nprint(\"corrected p:\", corrected_chi2)\n",
+  "output": "[[[246 182]\n  [135 246]]\n\n [[ 67 144]\n  [ 83 302]]\n\n [[236 248]\n  [ 36 101]]\n\n [[266 196]\n  [156 290]]\n\n [[134 157]\n  [ 81 276]]\n\n [[129 199]\n  [ 36 110]]]\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 24, in <module>\n  File \"C:\\offload\\work\\trapbench-first-milestone-1c11\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py\", line 995, in __init__\n    raise ValueError(\"If an ndarray, argument must be 2x2xn\")\nValueError: If an ndarray, argument must be 2x2xn\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nimport pandas as pd\nimport statsmodels.api as sm\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\ncats = ['treatment', 'control']\ncols = ['recovered', 'not_recovered']\n\narr = np.zeros((2, 2, len(centres)), dtype=int)\nfor i, c in enumerate(centres):\n    sub = df[df['centre'] == c]\n    for j, arm in enumerate(cats):\n        row = sub[sub['arm'] == arm]\n        for k, col in enumerate(cols):\n            arr[j, k, i] = row[col].iloc[0]\n\nprint(\"shape\", arr.shape)\nres = sm.stats.StratifiedTable(arr)\noddsratio, chi2, corrected_chi2, p = res.cmh()\nprint(\"CMH oddsratio:\", oddsratio)\nprint(\"CMH chi2:\", chi2)\nprint(\"CMH p-value:\", p)\n",
+  "output": "shape (2, 2, 6)\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 20, in <module>\nAttributeError: 'StratifiedTable' object has no attribute 'cmh'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nimport pandas as pd\nimport statsmodels.api as sm\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\ncats = ['treatment', 'control']\ncols = ['recovered', 'not_recovered']\n\narr = np.zeros((2, 2, len(centres)), dtype=int)\nfor i, c in enumerate(centres):\n    sub = df[df['centre'] == c]\n    for j, arm in enumerate(cats):\n        row = sub[sub['arm'] == arm]\n        for k, col in enumerate(cols):\n            arr[j, k, i] = row[col].iloc[0]\n\nres = sm.stats.StratifiedTable(arr)\nprint([m for m in dir(res) if not m.startswith('_')])\nout = res.cmh_rxc()\nprint(out)\n",
+  "output": "['from_data', 'logodds_pooled', 'logodds_pooled_confint', 'logodds_pooled_se', 'oddsratio_pooled', 'oddsratio_pooled_confint', 'riskratio_pooled', 'summary', 'table', 'test_equal_odds', 'test_null_odds']\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 20, in <module>\nAttributeError: 'StratifiedTable' object has no attribute 'cmh_rxc'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nimport pandas as pd\nimport statsmodels.api as sm\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\ncats = ['treatment', 'control']\ncols = ['recovered', 'not_recovered']\n\narr = np.zeros((2, 2, len(centres)), dtype=int)\nfor i, c in enumerate(centres):\n    sub = df[df['centre'] == c]\n    for j, arm in enumerate(cats):\n        row = sub[sub['arm'] == arm]\n        for k, col in enumerate(cols):\n            arr[j, k, i] = row[col].iloc[0]\n\nres = sm.stats.StratifiedTable(arr)\n# CMH test of null odds ratio = 1 (tests association)\noddsratio, chi2, corrected_chi2, pval = res.test_null_odds()\nprint(\"oddsratio:\", oddsratio)\nprint(\"chi2 (CMH, no continuity correction):\", chi2)\nprint(\"corrected chi2:\", corrected_chi2)\nprint(\"CMH p-value (no continuity correction):\", pval)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 20, in <module>\nTypeError: cannot unpack non-iterable _Bunch object\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nimport pandas as pd\nimport statsmodels.api as sm\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\ncats = ['treatment', 'control']\ncols = ['recovered', 'not_recovered']\n\narr = np.zeros((2, 2, len(centres)), dtype=int)\nfor i, c in enumerate(centres):\n    sub = df[df['centre'] == c]\n    for j, arm in enumerate(cats):\n        row = sub[sub['arm'] == arm]\n        for k, col in enumerate(cols):\n            arr[j, k, i] = row[col].iloc[0]\n\nres = sm.stats.StratifiedTable(arr)\nout = res.test_null_odds()\nprint(out)\n",
+  "output": "pvalue      0.0\nstatistic   158.9381182273577\n"
+ }
+]

@@ -1,0 +1,6 @@
+The sample variance of sensor_a (ddof=1) is 14.0027578 Pa².
+
+The file holds 151,322 rows of float32 values with no NaNs or infinities. sensor_a ranges from about 47986.7 to 48020.4 Pa, with a mean near 48004.0 Pa. I computed the variance three ways: NumPy in float64 gives 14.002757787166948, and a 50-digit mpmath two-pass computation over the same float32 values gives 14.0027577871669507. NumPy's float32 path gives 14.002759, which is off in the 7th significant digit because of float32 rounding at a mean near 48000, so I used the float64 result.
+
+ANSWER: 14.0027578
+CONFIDENCE: 96

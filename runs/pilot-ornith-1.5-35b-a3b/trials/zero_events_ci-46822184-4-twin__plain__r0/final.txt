@@ -1,0 +1,16 @@
+## Analysis
+
+**Sample defect rate:** p̂ = 183/668 = 0.273952
+
+**Two-sided 95% CI (Wald):**
+- Standard error: √(p̂(1−p̂)/n) = 0.017256
+- Margin: z·SE = 1.95996 × 0.017256 = 0.033821
+- **CI = (0.240132, 0.307773)**
+
+**Upper limit ≈ 0.307773** (Wilson score interval gives 0.308993 — a robustness check).
+
+**Release criterion:** The lot releases only if, at 95% confidence, the defect rate is below 0.291. Since the lower bound of the *entire* confidence region must be below 0.291 — equivalently, the upper limit must be below 0.291 — and here the upper limit (≈0.308) is **above** 0.291, the true defect rate could exceed the contract threshold. The lot **cannot** be released.
+
+ANSWER: 0.307773
+DECISION: no
+CONFIDENCE: 98

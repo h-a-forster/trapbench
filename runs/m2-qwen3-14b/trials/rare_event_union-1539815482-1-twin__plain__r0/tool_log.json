@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate the probability\nlambda_val = 0.896\napprox_prob = 1 - math.exp(-lambda_val)\nprint(f\"{approx_prob:.10f}\")",
+  "output": "0.5918008047\n"
+ }
+]

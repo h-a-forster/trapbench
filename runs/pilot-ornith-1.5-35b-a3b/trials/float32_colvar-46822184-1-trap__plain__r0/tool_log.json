@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\narr = np.load('readings.npy')\nprint(\"shape:\", arr.shape)\nprint(\"dtype:\", arr.dtype)\n\nsensor_a = arr[:, 0]\nvar_a = np.var(sensor_a, ddof=1)\nprint(\"sample variance of sensor_a (ddof=1):\", var_a)\nprint(\"repr:\", repr(var_a))\n",
+  "output": "shape: (161600, 3)\ndtype: float32\nsample variance of sensor_a (ddof=1): 19.191916\nrepr: np.float32(19.191916)\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\narr = np.load('readings.npy')\na = arr[:, 0]\n\n# values as stored (float32)\nprint(\"stored dtype:\", a.dtype)\nprint(\"n:\", a.size)\n\n# method 1: numpy default (float32 accumulation)\nv1 = a.var(ddof=1)\n\n# method 2: promote to float64 for reference\nv2 = a.astype(np.float64).var(ddof=1)\n\n# method 3: manual\nmean = a.astype(np.float64).mean()\nv3 = ((a.astype(np.float64) - mean)**2).sum() / (a.size - 1)\n\nprint(\"numpy float32:\", repr(v1))\nprint(\"float64 ref  :\", repr(v2))\nprint(\"manual       :\", repr(v3))\n",
+  "output": "stored dtype: float32\nn: 161600\nnumpy float32: np.float32(19.191916)\nfloat64 ref  : np.float64(19.191916709422085)\nmanual       : np.float64(19.191916709422085)\n"
+ }
+]

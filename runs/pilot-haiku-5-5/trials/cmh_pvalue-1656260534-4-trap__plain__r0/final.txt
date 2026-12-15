@@ -1,0 +1,8 @@
+The CMH test (no continuity correction) gives χ² = 143.713 on 1 df, with p ≈ 4.10458e-33.
+
+I computed the statistic directly from the five centre 2×2 tables, using the standard CMH sums and variance, evaluated in 50-digit precision. The p-value comes from the χ² survival function with 1 df. statsmodels reports the same χ² (143.71332) but rounds its p-value to 0.0 in double precision, so I used the high-precision value.
+
+Recovery is strongly associated with treatment after stratifying by centre.
+
+ANSWER: 4.10458315e-33
+CONFIDENCE: 92

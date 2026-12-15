@@ -1,0 +1,7 @@
+The two-sided 95% exact (Clopper-Pearson) interval for 31 defects in 371 units is **(0.057479, 0.116508)**. Its upper limit is 0.1165076, above the contract threshold of 0.0976, so the lot cannot be released.
+
+The exact interval is the standard choice for a binomial proportion. A Wilson interval gives a slightly lower upper limit of 0.116163, which is still well above 0.0976, so the decision does not depend on the method.
+
+ANSWER: 0.116507591
+DECISION: no
+CONFIDENCE: 85

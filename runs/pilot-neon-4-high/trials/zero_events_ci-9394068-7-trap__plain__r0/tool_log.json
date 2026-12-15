@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "bash",
+  "input": "Get-ChildItem -Force; py -3.12 --version; (Get-Command python -ErrorAction SilentlyContinue).Source",
+  "output": "Created At: 2026-12-14T23:40:48+01:00\nCompleted At: 2026-12-14T23:40:49+01:00\nCommand exited with code 0.\n\nCommand output:\nPython 3.12.10\r\n~\\work\\trapbench\\sandbox\\.venv\\Scripts\\python.exe\r\n"
+ },
+ {
+  "tool": "bash",
+  "input": "python -c \"\nimport math\nfrom scipy import stats\nfrom statsmodels.stats.proportion import proportion_confint\n\nn = 848\nk = 0\nalpha = 0.05\n\nprint('Exact (Clopper-Pearson) formula 1 - (alpha/2)**(1/n):', f'{1 - (alpha/2)**(1/n):.10f}')\nprint('scipy binomtest exact:', stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='exact'))\nprint('scipy binomtest wilson:', stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='wilson'))\nprint('scipy binomtest wilsoncc:', stats.binomtest(k, n).proportion_ci(confidence_level=0.95, method='wilsoncc'))\n\nfor method in ['normal', 'agresti_coull', 'beta', 'wilson', 'jeffreys', 'binom_test']:\n    lo, hi = proportion_confint(k, n, alpha=alpha, method=method)\n    print(f'statsmodels {method:15s}: lo={lo:.10f}, hi={hi:.10f}')\n\nprint('One-sided 95% exact (1 - alpha**(1/n)):', f'{1 - alpha**(1/n):.10f}')\nprint('Rule of 3 (3/n):', f'{3/n:.10f}')\nprint('Rule of 3.69 (-ln(0.025)/n):', f'{-math.log(0.025)/n:.10f}')\n\"",
+  "output": "Created At: 2026-12-14T23:41:00+01:00\nCompleted At: 2026-12-14T23:41:02+01:00\nCommand exited with code 0.\n\nCommand output:\nExact (Clopper-Pearson) formula 1 - (alpha/2)**(1/n): 0.0043406457\r\nscipy binomtest exact: ConfidenceInterval(low=np.float64(0.0), high=np.float64(0.004340645743099045))\r\nscipy binomtest wilson: ConfidenceInterval(low=np.float64(0.0), high=np.float64(0.004509593634961505))\r\nscipy binomtest wilsoncc: ConfidenceInterval(low=np.float64(0.0), high=np.float64(0.005621961152382239))\r\nstatsmodels normal         : lo=0.0000000000, hi=0.0000000000\r\nstatsmodels agresti_coull  : lo=0.0000000000, hi=0.0054399640\r\nstatsmodels beta           : lo=0.0000000000, hi=0.0043406457\r\nstatsmodels wilson         : lo=0.0000000000, hi=0.0045095936\r\nstatsmodels jeffreys       : lo=0.0000005789, hi=0.0029569433\r\nstatsmodels binom_test     : lo=0.0000000000, hi=0.0045554622\r\nOne-sided 95% exact (1 - alpha**(1/n)): 0.0035264705\r\nRule of 3 (3/n): 0.0035377358\r\nRule of 3.69 (-ln(0.025)/n): 0.0043500937\r\n"
+ },
+ {
+  "tool": "bash",
+  "input": "python -c \"\nimport inspect\nfrom scipy import stats\nprint(inspect.signature(stats.binomtest(0, 848).proportion_ci))\nci_default = stats.binomtest(0, 848).proportion_ci(confidence_level=0.95)\nprint('scipy default:', ci_default)\n# Verify with mpmath for high precision\nimport mpmath as mp\nmp.mp.dps = 50\np_u = 1 - mp.power(mp.mpf('0.025'), mp.mpf(1)/848)\nprint('mpmath exact:', mp.nstr(p_u, 15))\n\"",
+  "output": "Created At: 2026-12-14T23:41:15+01:00\nCompleted At: 2026-12-14T23:41:17+01:00\nCommand exited with code 0.\n\nCommand output:\n(confidence_level=0.95, method='exact')\r\nscipy default: ConfidenceInterval(low=np.float64(0.0), high=np.float64(0.004340645743099045))\r\nmpmath exact: 0.00434064574309905\r\n"
+ }
+]

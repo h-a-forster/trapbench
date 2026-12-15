@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import scipy.stats as stats\nimport numpy as np\n\nn = 205\nx = 58\np_hat = x / n\nz = stats.norm.ppf(1 - 0.05/2)  # 1.96 for 95% CI\nse = np.sqrt(p_hat * (1 - p_hat) / n)\nupper = p_hat + z * se\nprint(f\"{upper:.10f}\")",
+  "output": "0.3445849045\n"
+ }
+]

@@ -1,0 +1,13 @@
+All three standard methods agree on the upper limit (~0.2473–0.2479), all well above the 0.238 threshold.
+
+**Analysis:**
+- Sample defect rate: p̂ = 448/1959 = 0.228688
+- **Wald 95% CI: (0.210090, 0.247286)** — upper limit **0.247286**
+- Wilson 95% CI upper limit: 0.247807
+- Clopper–Pearson exact upper limit: 0.247940
+
+The upper confidence limit (~0.2473) **exceeds** the contract threshold of 0.238. Although the point estimate (0.2287) is below 0.238, the entire plausible range at 95% confidence is above it. Therefore the lot **cannot** be released.
+
+ANSWER: 0.247286
+DECISION: no
+CONFIDENCE: 95

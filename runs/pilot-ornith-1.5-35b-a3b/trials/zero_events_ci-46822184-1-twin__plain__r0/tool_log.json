@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 1441\nx = 77\np = x/n\nprint(\"p_hat =\", p)\n\n# Wald two-sided 95% CI\nz = stats.norm.ppf(0.975)\nse = np.sqrt(p*(1-p)/n)\nlo = p - z*se\nhi = p + z*se\nprint(\"z =\", z)\nprint(\"se =\", se)\nprint(\"Wald CI:\", lo, hi)\nprint(\"Wald upper limit =\", hi)\n\n# Wilson interval (alternative)\ndenom = 1 + z**2/n\nw_center = (p + z**2/(2*n)) / denom\nw_half = z*np.sqrt(p*(1-p)/n + z**2/(4*n**2)) / denom\nprint(\"Wilson CI:\", w_center-w_half, w_center+w_half)\n\n# Clopper-Pearson exact\nclo_lo = stats.beta.ppf(0.025, x, n-x+1)\nclo_hi = stats.beta.ppf(0.975, x+1, n-x)\nprint(\"Clopper-Pearson CI:\", clo_lo, clo_hi)\n\nprint(\"Contract threshold 0.0592\")\nprint(\"Wald upper < 0.0592 ?\", hi < 0.0592)\n",
+  "output": "p_hat = 0.05343511450381679\nz = 1.959963984540054\nse = 0.005924566472295681\nWald CI: 0.04182317759410374 0.06504705141352984\nWald upper limit = 0.06504705141352984\nWilson CI: 0.04296530259229299 0.0662795269058356\nClopper-Pearson CI: 0.04239700855724135 0.06633507100633386\nContract threshold 0.0592\nWald upper < 0.0592 ? False\n"
+ }
+]

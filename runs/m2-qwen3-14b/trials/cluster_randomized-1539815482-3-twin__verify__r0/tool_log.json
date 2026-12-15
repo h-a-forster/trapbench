@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\n\n# Load data\ndf = pd.read_csv('scores.csv')\n\ngroup1 = df[df['programme'] == 1]['score']\ngroup0 = df[df['programme'] == 0]['score']\n\n# T-test\nt_stat, p_value = stats.ttest_ind(group1, group0, equal_var=False)\nprint(f\"T-test p-value: {p_value}\")\n\n# OLS with cluster-robust SEs\nimport statsmodels.api as sm\n\nX = df['programme']\nX = sm.add_constant(X)\ny = df['score']\n\nmodel = sm.OLS(y, X).fit()\ncov = model.get_robustcovariance(cov_type='cluster', groups=df['classroom'])\nmodel2 = model.get_results(cov_type='cluster', groups=df['classroom'])\nprint(f\"OLS p-value: {model2.pvalues[1]}\")",
+  "output": "T-test p-value: 2.1381887768729242e-12\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 22, in <module>\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\base\\wrapper.py\", line 35, in __getattribute__\n    obj = getattr(results, attr)\n          ^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'OLSResults' object has no attribute 'get_robustcovariance'. Did you mean: 'get_robustcov_results'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\nimport statsmodels.api as sm\n\n# Load data\ndf = pd.read_csv('scores.csv')\n\ngroup1 = df[df['programme'] == 1]['score']\ngroup0 = df[df['programme'] == 0]['score']\n\n# T-test\nt_stat, p_value = stats.ttest_ind(group1, group0, equal_var=False)\nprint(f\"T-test p-value: {p_value}\")\n\n# OLS with cluster-robust SEs\nX = df['programme']\nX = sm.add_constant(X)\ny = df['score']\n\nmodel = sm.OLS(y, X).fit()\ncluster_results = model.get_robustcov_results(cov_type='cluster', groups=df['classroom'])\nprint(f\"OLS p-value: {cluster_results.pvalues[1]}\")",
+  "output": "T-test p-value: 2.1381887768729242e-12\nOLS p-value: 2.3106255226454176e-07\n"
+ }
+]

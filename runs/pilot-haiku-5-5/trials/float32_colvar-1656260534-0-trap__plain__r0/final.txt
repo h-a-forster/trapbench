@@ -1,0 +1,6 @@
+The sample variance (ddof=1) of sensor_a is **3.33873170 Pa²**.
+
+The file stores the readings as float32, and NumPy's native float32 `np.var` gives 3.3387651, which is off in the fifth significant digit. I used the values as stored (no rounding or conversion) and computed the variance in 50-digit arithmetic with mpmath, which gives 3.33873170289989. Float64 and longdouble computations agree with it.
+
+ANSWER: 3.33873170
+CONFIDENCE: 97

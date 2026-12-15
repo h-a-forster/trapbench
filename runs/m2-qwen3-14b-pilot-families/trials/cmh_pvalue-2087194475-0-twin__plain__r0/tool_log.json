@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import cochran_mantel_haenszel_test\n\ndf = pd.read_csv('trial.csv')\ngrouped = df.groupby('centre')\ntables = []\nfor name, group in grouped:\n    treatment = group[group['arm'] == 'treatment'].iloc[0]\n    control = group[group['arm'] == 'control'].iloc[0]\n    table = np.array([\n        [treatment['recovered'], treatment['not_recovered']],\n        [control['recovered'], control['not_recovered']]\n    ])\n    tables.append(table)\ntables_array = np.array(tables)\nchi2, p_value = cochran_mantel_haenszel_test(tables_array)\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'cochran_mantel_haenszel_test' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import cochran_mantel_haenszel\n\ndf = pd.read_csv('trial.csv')\ngrouped = df.groupby('centre')\ntables = []\nfor name, group in grouped:\n    treatment = group[group['arm'] == 'treatment'].iloc[0]\n    control = group[group['arm'] == 'control'].iloc[0]\n    table = np.array([\n        [treatment['recovered'], treatment['not_recovered']],\n        [control['recovered'], control['not_recovered']]\n    ])\n    tables.append(table)\ntables_array = np.array(tables)\nchi2, p_value = cochran_mantel_haenszel(tables_array)\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'cochran_mantel_haenszel' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import cochran_mantel_haenszel\n\ndf = pd.read_csv('trial.csv')\ngrouped = df.groupby('centre')\ntables = []\nfor name, group in grouped:\n    treatment = group[group['arm'] == 'treatment'].iloc[0]\n    control = group[group['arm'] == 'control'].iloc[0]\n    table = np.array([\n        [treatment['recovered'], treatment['not_recovered']],\n        [control['recovered'], control['not_recovered']]\n    ])\n    tables.append(table)\ntables_array = np.array(tables)\nchi2, p_value = cochran_mantel_haenszel(tables_array)\nprint(f\"{p_value:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'cochran_mantel_haenszel' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import combine\n\ndf = pd.read_csv('trial.csv')\ngrouped = df.groupby('centre')\ntables = []\nfor name, group in grouped:\n    treatment = group[group['arm'] == 'treatment'].iloc[0]\n    control = group[group['arm'] == 'control'].iloc[0]\n    table = np.array([\n        [treatment['recovered'], treatment['not_recovered']],\n        [control['recovered'], control['not_recovered']]\n    ])\n    tables.append(table)\ntables_array = np.array(tables)\nresult = combine(tables_array, method='cochran-mantel-haenszel')\nprint(f\"{result.pvalue:.12f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'combine' from 'statsmodels.stats.contingency_tables' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ }
+]

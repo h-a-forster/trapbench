@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\nprob = 1 - math.exp(-0.816)\nprint(f\"{prob:.15f}\")",
+  "output": "0.557803090720101\n"
+ },
+ {
+  "tool": "python",
+  "input": "import math\nN = 4.08e11\np = 2e-12\nexact_prob = 1 - math.exp(N * math.log(1 - p))\nprint(f\"{exact_prob:.15f}\")",
+  "output": "0.557795108408904\n"
+ }
+]

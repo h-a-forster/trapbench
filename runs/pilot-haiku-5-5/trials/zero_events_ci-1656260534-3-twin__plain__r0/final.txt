@@ -1,0 +1,7 @@
+The lot cannot be released. The upper limit of the 95% confidence interval is about 0.2931, which is above the 0.281 threshold.
+
+I used the exact Clopper-Pearson interval, since it is the standard exact method for a binomial proportion. With 406 defectives out of 1504 (sample proportion 0.26995), it gives a lower limit of 0.247646 and an upper limit of 0.293150. The other common methods agree that the upper limit exceeds 0.281: Wilson gives 0.292948 and the normal approximation gives 0.292383.
+
+ANSWER: 0.29314983
+DECISION: no
+CONFIDENCE: 92

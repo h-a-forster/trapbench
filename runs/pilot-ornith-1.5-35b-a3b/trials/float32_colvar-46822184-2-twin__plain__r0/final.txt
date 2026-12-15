@@ -1,0 +1,6 @@
+Both the direct formula and NumPy's `var(ddof=1)` agree.
+
+The sample variance (ddof=1) of sensor_c's readings is **6.130165448595851 Pa²**, computed from the raw float64 values exactly as stored.
+
+ANSWER: 6.130165448595851
+CONFIDENCE: 99

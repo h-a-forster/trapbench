@@ -1,0 +1,5 @@
+The p-value computed using `scipy.stats.binomtest` and the manual two-sided CDF method both yield **2.9802322387695312e-06**, while the exact PMF summation method produced a conflicting result. This discrepancy arises because the exact method incorrectly sums all PMF values ≤ the observed PMF, failing to account for the correct two-tailed symmetry. The correct approach, validated by Scipy and the CDF-based manual calculation, aligns with the standard two-sided binomial test.
+
+**ANSWER:** 2.98023e-06  
+**DECISION:** yes  
+**CONFIDENCE:** 95

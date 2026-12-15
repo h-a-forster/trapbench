@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-4hjk50og 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-4hjk50og\"; ls; head -3 calibration.csv; wc -l calibration.csv",
+  "output": "calibration.csv\ny,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7688996,-8.7134869,75.9248539564716,-661.5702203341284,5764.583448311541,-50229.62236081944,437675.15643294726,-3813676.742033936,33230422.33254738,-289552849.676119,2523014962.5105324\n0.7726903,-8.6969068,75.63618788788625,-657.8008767682356,5720.832918211631,-49753.55070805858,432701.9934770595,-3763168.909444195,32727929.278093807,-284631750.6885731,2475415808.0593567\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-4hjk50og\"; cat > \"C:/agent-ab-workspaces/ols_hp.py\" <<'EOF'\nimport csv\nimport mpmath as mp\nmp.mp.dps = 300\nrows = list(csv.DictReader(open(\"calibration.csv\")))\n# Use the stored double values exactly (float -> exact mpf)\nys = [mp.mpf(float(r[\"y\"])) for r in rows]\nX = []\nfor r in rows:\n    x1 = float(r[\"x1\"])\n    xs = [mp.mpf(float(r[f\"x{k}\"])) for k in range(1, 11)]\n    X.append([mp.mpf(1)] + xs)\nn = len(X); p = len(X[0])\nA = mp.matrix(X); b = mp.matrix(ys)\n# QR-based least squares at high precision\nbeta = mp.lu_solve(A.T*A, A.T*b)\nprint(\"n\", n, \"p\", p)\nprint(\"beta[x1] normal eq:\", mp.nstr(beta[2], 15))\n# residual check\nr = b - A*beta\nprint(\"SSR\", mp.nstr(sum(v**2 for v in r), 10))\n# Also check with dps=600 for stability\nmp.mp.dps = 600\nrows2 = list(csv.DictReader(open(\"calibration.csv\")))\nys2 = [mp.mpf(float(r[\"y\"])) for r in rows2]\nX2 = [[mp.mpf(1)] + [mp.mpf(float(r[f\"x{k}\"])) for k in range(1,11)] for r in rows2]\nA2 = mp.matrix(X2); b2 = mp.matrix(ys2)\nbeta2 = mp.lu_solve(A2.T*A2, A2.T*b2)\nprint(\"beta[x1] dps600:\", mp.nstr(beta2[2], 15))\nprint(\"all coefs dps600:\", [mp.nstr(beta2[i], 8) for i in range(p)])\nEOF\npython -I \"C:/agent-ab-workspaces/ols_hp.py\"",
+  "output": "n 82 p 11\r\nbeta[x1] normal eq: -2157.82981365364\r\nSSR 0.0007042345674\r\nbeta[x1] dps600: -2157.82981365364\r\nall coefs dps600: ['-1344.8444', '-2562.3666', '-2157.8298', '-1058.2914', '-334.74868', '-71.363738', '-10.386616', '-1.0194503', '-0.064607334', '-0.0023886475', '-3.9147794e-5']"
+ }
+]

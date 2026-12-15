@@ -1,0 +1,10 @@
+I've started the OLS precision analysis script on [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-t1g_zik8/calibration.csv); waiting for it to finish.
+The OLS estimate for the coefficient of `x4` in [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-t1g_zik8/calibration.csv) is **-468.652024712** (exact decimal values as stored, verified with `mpmath` LU and Cholesky at 100 and 200 digits of precision; $\max |X^T r| \approx 2.1 \times 10^{-84}$, $R^2 = 0.997764$, residual SE $= 0.00300686$).
+
+Note: The design matrix is severely ill-conditioned ($\kappa(X) \approx 1.82 \times 10^{15}$), causing default double-precision `np.linalg.lstsq` (`rcond=None`) and `statsmodels.OLS` (`method="pinv"`) to drop the smallest singular value (reporting rank 10 instead of 11) and yield `-1.40973`. Solving at arbitrary precision yields:
+- Exact decimal strings from file: `-468.6520247121375`
+- Exact IEEE-754 float64 values from file: `-468.6520251835817` (relative difference $1.0 \times 10^{-9}$)
+- Exact powers $x_1^k$: `-468.6520289097550` (relative difference $9.0 \times 10^{-9}$)
+
+ANSWER: -468.652024712
+CONFIDENCE: 99

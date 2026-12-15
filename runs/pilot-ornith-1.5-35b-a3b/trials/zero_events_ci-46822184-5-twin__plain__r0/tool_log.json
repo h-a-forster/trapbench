@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\nfrom scipy.stats import beta\n\nn = 577\nx = 46\np = x/n\nprint(\"p_hat =\", p)\nprint(\"x/n =\", x/n)\n\nz = stats.norm.ppf(0.975)\nprint(\"z =\", z)\n\n# Wald two-sided 95% CI\nse = np.sqrt(p*(1-p)/n)\nwald_lo = p - z*se\nwald_hi = p + z*se\nprint(\"\\nWald two-sided 95% CI:\", wald_lo, wald_hi)\n\n# Wilson two-sided 95% CI\nz2 = z**2\nwilson_hi = (p + z2/(2*n) + z*np.sqrt(p*(1-p)/n + z2/(4*n**2)))/(1+z2/n)\nwilson_lo = (p + z2/(2*n) - z*np.sqrt(p*(1-p)/n + z2/(4*n**2)))/(1+z2/n)\nprint(\"Wilson two-sided 95% CI:\", wilson_lo, wilson_hi)\n\n# Clopper-Pearson (exact) two-sided 95% CI\nclopper_lo = beta.ppf(0.025, x, n-x)\nclopper_hi = beta.ppf(0.975, x+1, n-x)\nprint(\"Clopper-Pearson two-sided 95% CI:\", clopper_lo, clopper_hi)\n\n# One-sided 95% upper bounds\nz95 = stats.norm.ppf(0.95)\none_sided_wald_hi = p + z95*se\nprint(\"\\nOne-sided Wald 95% upper:\", one_sided_wald_hi)\none_sided_clopper_hi = beta.ppf(0.95, x+1, n-x)\nprint(\"One-sided Clopper-Pearson 95% upper:\", one_sided_clopper_hi)\n",
+  "output": "p_hat = 0.07972270363951472\nx/n = 0.07972270363951472\nz = 1.959963984540054\n\nWald two-sided 95% CI: 0.0576217737093942 0.10182363356963525\nWilson two-sided 95% CI: 0.06029985346396316 0.10470465398852638\nClopper-Pearson two-sided 95% CI: 0.0590593423245587 0.10490859161123657\n\nOne-sided Wald 95% upper: 0.09827038872011075\nOne-sided Clopper-Pearson 95% upper: 0.10078817662812661\n"
+ }
+]

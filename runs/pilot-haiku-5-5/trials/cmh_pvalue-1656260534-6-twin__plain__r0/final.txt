@@ -1,0 +1,6 @@
+The Cochran-Mantel-Haenszel test (no continuity correction) gives χ² = 14.8311 on 1 degree of freedom, with p ≈ 0.000117583.
+
+I computed it by hand from the four centre tables and cross-checked with statsmodels' `StratifiedTable.test_null_odds(correction=False)`; both agree to machine precision. The pooled Mantel-Haenszel odds ratio for recovery on treatment versus control is about 1.38, so the association is significant at conventional levels.
+
+ANSWER: 0.000117583
+CONFIDENCE: 97

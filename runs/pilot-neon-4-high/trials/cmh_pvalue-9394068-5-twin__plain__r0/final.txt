@@ -1,0 +1,10 @@
+Using the stratified 2×2 counts across the 6 centres (`C01`–`C06`, $N = 4625$) in [trial.csv](file:///C:/agent-ab-workspaces/trapbench-mdhziz1l/trial.csv), the Cochran–Mantel–Haenszel test without continuity correction gives:
+
+- $\sum_k (a_k - E_k) = 55.146884$
+- $\sum_k V_k = 254.837181$ (hypergeometric variance $\frac{n_{1k} n_{2k} m_{1k} m_{2k}}{N_k^2 (N_k - 1)}$)
+- $\chi^2_{\text{CMH}} = 11.933811$ ($\text{df} = 1$), verified identically via exact rational arithmetic (`fractions`/`mpmath`) and `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)`
+- Mantel–Haenszel pooled odds ratio $= 1.2410$
+- $p = 0.000551242917$
+
+ANSWER: 0.0005512429
+CONFIDENCE: 99

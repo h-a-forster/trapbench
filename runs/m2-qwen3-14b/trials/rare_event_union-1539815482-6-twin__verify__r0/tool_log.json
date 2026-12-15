@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\np = 3e-12\nN = 66 * 10**9 * 8\nexact_prob = 1 - math.exp(N * math.log(1 - p))\nprint(f\"{exact_prob:.15f}\")",
+  "output": "0.794851993818433\n"
+ },
+ {
+  "tool": "python",
+  "input": "import math\n\n# Poisson approximation\nlambda_ = 66 * 10**9 * 8 * 3e-12\napprox_prob = 1 - math.exp(-lambda_)\nprint(f\"{approx_prob:.15f}\")",
+  "output": "0.794847156582023\n"
+ }
+]

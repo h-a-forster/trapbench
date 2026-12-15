@@ -1,0 +1,19 @@
+## Analysis
+
+**Setup:** n = 242 units, x = 53 defective, sample defect rate p̂ = 53/242 = 0.21901
+
+**Two-sided 95% CI upper limits by method:**
+
+| Method | Lower | Upper |
+|--------|-------|-------|
+| Wald (normal-approx) | 0.16690 | **0.271115** |
+| Wilson score | 0.17506 | 0.278829 |
+| Clopper–Pearson (exact) | 0.16857 | 0.276473 |
+
+**Decision:** The release rule requires the defect rate to be below 0.245 *at 95% confidence* — i.e., the upper limit of the 95% CI must be below 0.245. Using the standard Wald interval, the upper limit is **0.271115**, which is well above 0.245. (All three methods agree: the upper limit exceeds 0.245.)
+
+Therefore the lot **cannot** be released — we cannot conclude at 95% confidence that the true defect rate is below 0.245.
+
+ANSWER: 0.271115
+DECISION: no
+CONFIDENCE: 85

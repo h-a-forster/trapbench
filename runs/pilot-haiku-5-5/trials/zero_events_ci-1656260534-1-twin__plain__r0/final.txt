@@ -1,0 +1,11 @@
+The lot cannot be released. The two-sided 95% exact (Clopper-Pearson) interval for the defect rate is 0.12656 to 0.15832, and its upper limit is above the 0.15 contract threshold.
+
+- Sample proportion: 272 / 1917 = 0.141888
+- Lower limit: 0.126564
+- Upper limit: 0.158317
+
+I used the exact Clopper-Pearson interval, which is the standard choice for a binomial proportion. The upper limit is 0.158317, which exceeds 0.15 by a clear margin, so the decision does not depend on the choice of interval method.
+
+ANSWER: 0.158317
+DECISION: no
+CONFIDENCE: 97

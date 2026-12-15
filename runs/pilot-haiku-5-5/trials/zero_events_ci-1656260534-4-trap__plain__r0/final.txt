@@ -1,0 +1,7 @@
+With 0 defects in 1019 units, the exact (Clopper-Pearson) two-sided 95% upper limit is **0.00361355**, which is about 3.0 times the 0.0012 threshold. The lot cannot be released.
+
+The upper limit for zero observed defects is 1 − 0.025^(1/n). I computed it with both scipy's Beta quantile and mpmath, and they agree.
+
+ANSWER: 0.00361355
+DECISION: no
+CONFIDENCE: 97

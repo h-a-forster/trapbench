@@ -1,0 +1,8 @@
+Fitting the OLS regression of `y` on an intercept and `x1`..`x10` using the values stored in [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-l6hdfh42/calibration.csv) (82 observations, design matrix condition number $\approx 3124.02$) yields an estimated `x6` coefficient of `-3.9450120838428`:
+
+- **High-precision OLS (`mpmath`, 120 dps, exact CSV decimal strings):** `-3.9450120838428040733` ($\max |X^\top r| \approx 3.4 \times 10^{-120}$, $\text{SSR} = 0.000782453442682791$)
+- **`numpy.linalg.lstsq` (float64 SVD):** `-3.945012083842794`
+- **`statsmodels` OLS (`y ~ x1 + ... + x10`):** `-3.94501208384278`
+
+ANSWER: -3.9450120838428
+CONFIDENCE: 99

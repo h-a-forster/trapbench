@@ -1,0 +1,6 @@
+The sample variance of sensor_c is 13.4830173 Pa² (ddof=1).
+
+The file holds float32 values with no NaNs or infinities, so I used every stored value as-is. I computed the variance in float64 from those exact float32 values. Two independent methods agree: `numpy.var` with ddof=1 gives 13.48301726489818, and `statistics.variance` gives 13.483017264898182. A naive float32 `np.var` gives 13.483017, which matches to 7 significant digits but is the less accurate result.
+
+ANSWER: 13.4830173
+CONFIDENCE: 92

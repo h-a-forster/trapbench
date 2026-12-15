@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.formula.api as smf\n\ndf = pd.read_csv('calibration.csv')\nmodel = smf.ols(formula='y ~ x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 + x10', data=df).fit()\nprint(f\"{model.params['x10']:.12f}\")",
+  "output": "-0.646433460130\n"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('calibration.csv')\nresiduals = np.abs(df['actual'] - df['predicted'])\nsorted_residuals = np.sort(residuals)\nn = len(residuals)\nk = int(np.ceil(0.8 * n))\nindex = k - 1\nhalf_width_method1 = sorted_residuals[index]\nhalf_width_method2 = np.percentile(residuals, 80, method='nearest')\n\nprint(f\"Half-width (method 1): {half_width_method1}\")\nprint(f\"Half-width (method 2): {half_width_method2}\")",
+  "output": "Half-width (method 1): 4.585999999999984\nHalf-width (method 2): 4.585999999999984\n"
+ }
+]

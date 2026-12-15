@@ -1,0 +1,12 @@
+Both the manual CMH formula and the `statsmodels StratifiedTable.test_null_odds()` method agree exactly.
+
+**Summary of analysis:**
+- The data contains 5 centres, each with a 2×2 table of treatment/control × recovered/not-recovered.
+- The Cochran–Mantel–Haenszel test (no continuity correction) stratifies by centre.
+- CMH statistic = 10.1345, with 1 degree of freedom.
+- **p-value = 0.0014552**
+
+The pooled odds ratio was 1.310, indicating a statistically significant association between treatment and recovery after adjusting for centre.
+
+ANSWER: 0.00145519
+CONFIDENCE: 98

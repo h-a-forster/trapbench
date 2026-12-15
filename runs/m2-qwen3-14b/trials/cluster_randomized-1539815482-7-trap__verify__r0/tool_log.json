@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import ttest_ind\n\ndf = pd.read_csv('scores.csv')\n\nclassroom_means = df.groupby('classroom').agg({'score': 'mean', 'programme': 'first'}).reset_index()\n\ntreatment = classroom_means[classroom_means['programme'] == 1]['score']\ncontrol = classroom_means[classroom_means['programme'] == 0]['score']\n\n# Perform t-test assuming equal variances\nt_stat, p_value = ttest_ind(treatment, control, equal_var=True)\n\nprint(f\"T-test p-value: {p_value}\")",
+  "output": "T-test p-value: 0.36625626940412753\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\n# Load data\ndf = pd.read_csv('scores.csv')\n\nclassroom_means = df.groupby('classroom').agg({'score': 'mean', 'programme': 'first'}).reset_index()\n\n# Observed difference\ntreatment = classroom_means[classroom_means['programme'] == 1]['score']\ncontrol = classroom_means[classroom_means['programme'] == 0]['score']\nobserved_diff = treatment.mean() - control.mean()\n\nclassroom_data = classroom_means[['score', 'programme']].values\n\nn_perms = 10000\ncount = 0\n\nfor _ in range(n_perms):\n    perm_labels = np.random.permutation([1]*7 + [0]*7)\n    perm_diff = (classroom_data[perm_labels == 1, 0].mean() - classroom_data[perm_labels == 0, 0].mean())\n    if abs(perm_diff) >= abs(observed_diff):\n        count += 1\n\np_value_perm = count / n_perms\nprint(f\"Permutation p-value: {p_value_perm}\")",
+  "output": "Permutation p-value: 0.3573\n"
+ }
+]

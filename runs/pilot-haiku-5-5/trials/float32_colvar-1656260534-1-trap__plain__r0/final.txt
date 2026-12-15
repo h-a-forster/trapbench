@@ -1,0 +1,8 @@
+The sample variance of sensor_a is 19.4067013 Pa², computed from the stored values.
+
+- The file holds float32 data with shape (174993, 3), and sensor_a has no NaN or inf values.
+- Computing in float32 directly gives 19.406702. That is off in the 7th digit, because accumulation error grows with the large mean (about 23939 Pa).
+- Converting to float64 first and using a high-precision (50-digit) reference gives 19.40670128139910, which agrees with the float64 result.
+
+ANSWER: 19.4067013
+CONFIDENCE: 95

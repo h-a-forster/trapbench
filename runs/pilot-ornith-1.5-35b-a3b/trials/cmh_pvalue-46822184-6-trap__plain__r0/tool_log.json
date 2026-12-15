@@ -1,0 +1,72 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport pandas as pd\ndf = pd.read_csv(\"trial.csv\")\nprint(df.head(20))\nprint(\"shape:\", df.shape)\nprint(df['arm'].value_counts())\nprint(df['centre'].value_counts())\n",
+  "output": "  centre        arm  recovered  not_recovered\n0    C01  treatment        186             56\n1    C01    control        102            106\n2    C02  treatment        217             84\n3    C02    control        162            169\n4    C03  treatment        224            193\n5    C03    control         82            201\nshape: (6, 4)\narm\ntreatment    3\ncontrol      3\nName: count, dtype: int64\ncentre\nC01    2\nC02    2\nC03    2\nName: count, dtype: int64\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport pandas as pd\nimport numpy as np\nimport statsmodels.api as sm\n\ndf = pd.read_csv(\"trial.csv\")\nprint(df)\n\n# Build 2x2xk contingency tables: k = centres, rows = arm, cols = recovered/not\n# Need arrays of shape (k, 2, 2)\narms = ['treatment', 'control']\ncentres = sorted(df['centre'].unique())\n\ndef make_table():\n    tables = []\n    for c in centres:\n        cdf = df[df['centre'] == c]\n        tbl = np.zeros((2, 2), dtype=int)\n        for i, arm in enumerate(arms):\n            row = cdf[cdf['arm'] == arm]\n            tbl[i, 0] = row['recovered'].iloc[0]\n            tbl[i, 1] = row['not_recovered'].iloc[0]\n        tables.append(tbl)\n    return np.array(tables)\n\ntables = make_table()\nprint(tables)\n\n# CMH test via statsmodels\nres = sm.stats.mctests.chris_cmh(tables)  # try\nprint(res)\n",
+  "output": "  centre        arm  recovered  not_recovered\n0    C01  treatment        186             56\n1    C01    control        102            106\n2    C02  treatment        217             84\n3    C02    control        162            169\n4    C03  treatment        224            193\n5    C03    control         82            201\n[[[186  56]\n  [102 106]]\n\n [[217  84]\n  [162 169]]\n\n [[224 193]\n  [ 82 201]]]\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 30, in <module>\nAttributeError: module 'statsmodels.stats.api' has no attribute 'mctests'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport pandas as pd\nimport numpy as np\nfrom statsmodels.stats.mctests import CochranMantelHaenszelStats\n\ndf = pd.read_csv(\"trial.csv\")\narms = ['treatment', 'control']\ncentres = sorted(df['centre'].unique())\n\ntables = []\nfor c in centres:\n    cdf = df[df['centre'] == c]\n    tbl = np.zeros((2, 2), dtype=int)\n    for i, arm in enumerate(arms):\n        row = cdf[cdf['arm'] == arm]\n        tbl[i, 0] = row['recovered'].iloc[0]\n        tbl[i, 1] = row['not_recovered'].iloc[0]\n    tables.append(tbl)\ntables = np.array(tables)\nprint(tables)\n\nres = CochranMantelHaenszelStats(tables)\nprint(res)\nprint(\"CMH p-value:\", res.pvalue)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nModuleNotFoundError: No module named 'statsmodels.stats.mctests'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport statsmodels.stats as s\nprint(dir(s))\n",
+  "output": "['PytestTester', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__path__', '__spec__', 'test']\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport statsmodels.stats.api as api\nprint([x for x in dir(api) if not x.startswith('_')])\n",
+  "output": "['AnovaRM', 'CompareMeans', 'DescrStatsW', 'Describe', 'FTestAnovaPower', 'FTestPower', 'FactoredPSDMatrix', 'GofChisquarePower', 'Mediation', 'NormalIndPower', 'NullDistribution', 'OaxacaBlinder', 'RegressionFDR', 'Runs', 'SquareTable', 'StratifiedTable', 'TTestIndPower', 'TTestPower', 'Table', 'Table2x2', 'acorr_breusch_godfrey', 'acorr_ljungbox', 'acorr_lm', 'anova_generic', 'anova_lm', 'anova_oneway', 'binom_test', 'binom_test_reject_interval', 'binom_tost', 'binom_tost_reject_interval', 'breaks_cusumolsresid', 'breaks_hansen', 'chisquare_effectsize', 'cochrans_q', 'cohens_kappa', 'combine_effects', 'compare_cox', 'compare_encompassing', 'compare_j', 'confint_effectsize_oneway', 'confint_mvmean', 'confint_mvmean_fromstats', 'confint_noncentrality', 'confint_poisson', 'confint_poisson_2indep', 'confint_proportions_2indep', 'confint_quantile_poisson', 'convert_effectsize_fsqu', 'corr_clipped', 'corr_nearest', 'corr_nearest_factor', 'corr_normal_scores', 'corr_quadrant', 'corr_rank', 'corr_thresholded', 'cov_cluster', 'cov_cluster_2groups', 'cov_hac', 'cov_hc0', 'cov_hc1', 'cov_hc2', 'cov_hc3', 'cov_nearest', 'cov_nearest_factor_homog', 'cov_nw_panel', 'cov_white_simple', 'covariance', 'diagnostic', 'durbin_watson', 'effectsize_2proportions', 'effectsize_oneway', 'effectsize_smd', 'equivalence_oneway', 'equivalence_oneway_generic', 'equivalence_scale_oneway', 'etest_poisson_2indep', 'f2_to_wellek', 'fdrcorrection', 'fdrcorrection_twostage', 'fleiss_kappa', 'fstat_to_wellek', 'gof', 'gof_chisquare_discrete', 'het_arch', 'het_breuschpagan', 'het_goldfeldquandt', 'het_white', 'jarque_bera', 'jonckheere_terpstra', 'lilliefors', 'linear_harvey_collier', 'linear_lm', 'linear_rainbow', 'linear_reset', 'local_fdr', 'local_fdr_correction', 'mcnemar', 'moment_helpers', 'multicomp', 'multinomial_proportions_confint', 'multipletests', 'nonequivalence_poisson_2indep', 'normal_ad', 'omni_normtest', 'pesaran_timmermann', 'power_binom_tost', 'power_equivalence_neginb_2indep', 'power_equivalence_oneway', 'power_equivalence_poisson_2indep', 'power_negbin_ratio_2indep', 'power_poisson_diff_2indep', 'power_poisson_ratio_2indep', 'power_proportions_2indep', 'power_ztost_prop', 'powerdiscrepancy', 'proportion_confint', 'proportion_effectsize', 'proportions_chisquare', 'proportions_chisquare_allpairs', 'proportions_chisquare_pairscontrol', 'proportions_ztest', 'proportions_ztost', 'recursive_olsresiduals', 'runstest_1samp', 'runstest_2samp', 'samplesize_confint_proportion', 'samplesize_proportions_2indep_onetail', 'sandwich_covariance', 'se_cov', 'simulate_power_equivalence_oneway', 'spec_white', 'stattools', 'test_cov', 'test_cov_blockdiagonal', 'test_cov_diagonal', 'test_cov_oneway', 'test_cov_spherical', 'test_mvmean', 'test_mvmean_2indep', 'test_poisson', 'test_poisson_2indep', 'test_proportions_2indep', 'test_scale_oneway', 'tolerance_int_poisson', 'tost_poisson_2indep', 'tost_proportions_2indep', 'transform_corr_normal', 'tt_ind_solve_power', 'tt_solve_power', 'ttest_ind', 'ttost_ind', 'ttost_paired', 'tukeyhsd', 'weights_bartlett', 'weights_uniform', 'wellek_to_f2', 'zconfint', 'zt_ind_solve_power', 'ztest', 'ztost']\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport pandas as pd\nimport numpy as np\nimport statsmodels.stats.api as api\n\ndf = pd.read_csv(\"trial.csv\")\narms = ['treatment', 'control']\ncentres = sorted(df['centre'].unique())\n\n# Build a combined table: each row is a centre+arm stratum\n# For StratifiedTable, we need a DataFrame with columns: variable1, variable2, strata, count\nrows = []\nfor c in centres:\n    cdf = df[df['centre'] == c]\n    for i, arm in enumerate(arms):\n        row = cdf[cdf['arm'] == arm]\n        # variable1 = arm, variable2 = recovered vs not\n        rows.append({'strata': c, 'variable1': arm, 'variable2': 'recovered', 'count': row['recovered'].iloc[0]})\n        rows.append({'strata': c, 'variable1': arm, 'variable2': 'not_recovered', 'count': row['not_recovered'].iloc[0]})\n\ncombined = pd.DataFrame(rows)\nprint(combined.head())\n\nst = api.StratifiedTable(combined, strata='strata', variable1='variable1', variable2='variable2')\nprint(\"CMH test:\")\nprint(st.chris_cmh())\n",
+  "output": "  strata  variable1      variable2  count\n0    C01  treatment      recovered    186\n1    C01  treatment  not_recovered     56\n2    C01    control      recovered    102\n3    C01    control  not_recovered    106\n4    C02  treatment      recovered    217\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 24, in <module>\nTypeError: StratifiedTable.__init__() got an unexpected keyword argument 'strata'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport inspect\nimport statsmodels.stats.api as api\nprint(inspect.signature(api.StratifiedTable.__init__))\nprint(\"---\")\nprint(api.StratifiedTable.__doc__)\n",
+  "output": "(self, tables, shift_zeros=False)\n---\n\n    Analyses for a collection of 2x2 contingency tables\n\n    Such a collection may arise by stratifying a single 2x2 table with\n    respect to another factor.  This class implements the\n    'Cochran-Mantel-Haenszel' and 'Breslow-Day' procedures for\n    analyzing collections of 2x2 contingency tables.\n\n    Parameters\n    ----------\n    tables : list or ndarray\n        Either a list containing several 2x2 contingency tables, or\n        a 2x2xk ndarray in which each slice along the third axis is a\n        2x2 contingency table.\n    shift_zeros : bool, optional\n        If True and any cell count is zero, add 0.5 to all cells of the\n        affected table(s).\n\n    Notes\n    -----\n    These results are based on a sampling model in which the units are\n    independent both within and between strata.\n    \n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport pandas as pd\nimport numpy as np\nimport statsmodels.stats.api as api\n\ndf = pd.read_csv(\"trial.csv\")\narms = ['treatment', 'control']\ncentres = sorted(df['centre'].unique())\n\ntables = []\nfor c in centres:\n    cdf = df[df['centre'] == c]\n    tbl = np.zeros((2, 2), dtype=int)\n    for i, arm in enumerate(arms):\n        row = cdf[cdf['arm'] == arm]\n        tbl[i, 0] = row['recovered'].iloc[0]\n        tbl[i, 1] = row['not_recovered'].iloc[0]\n    tables.append(tbl)\n\nst = api.StratifiedTable(tables)\nres = st.chris_cmh()\nprint(res)\nprint(\"CMH p-value:\", res.pvalue)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 21, in <module>\nAttributeError: 'StratifiedTable' object has no attribute 'chris_cmh'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport statsmodels.stats.api as api\nprint([x for x in dir(api.StratifiedTable) if not x.startswith('__')])\n",
+  "output": "['from_data', 'logodds_pooled', 'logodds_pooled_confint', 'logodds_pooled_se', 'oddsratio_pooled', 'oddsratio_pooled_confint', 'riskratio_pooled', 'summary', 'test_equal_odds', 'test_null_odds']\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport pandas as pd\nimport numpy as np\nfrom scipy.stats import norm\n\ndf = pd.read_csv(\"trial.csv\")\narms = ['treatment', 'control']\ncentres = sorted(df['centre'].unique())\n\nnum = 0.0          # sum of (a - e)\nden = 0.0          # sum of variance\nfor c in centres:\n    cdf = df[df['centre'] == c]\n    a = b = c_ = d = None\n    for i, arm in enumerate(arms):\n        row = cdf[cdf['arm'] == arm]\n        rec = row['recovered'].iloc[0]\n        notrec = row['not_recovered'].iloc[0]\n        if i == 0:\n            a, b = rec, notrec\n        else:\n            c_, d = rec, notrec\n    R1 = a + b\n    R2 = c_ + d\n    C1 = a + c_\n    C2 = b + d\n    n = R1 + R2\n    e = R1 * C1 / n\n    v = R1 * R2 * C1 * C2 / (n**2 * (n - 1))\n    num += (a - e)\n    den += v\n    print(f\"{c}: a={a}, e={e:.4f}, v={v:.4f}\")\n\nM = num / np.sqrt(den)\npval = 2 * (1 - norm.cdf(abs(M)))\nprint(\"num (sum a-e):\", num)\nprint(\"den (sum v):\", den)\nprint(\"Mz stat:\", M)\nprint(\"CMH p-value:\", pval)\n",
+  "output": "C01: a=186, e=154.8800, v=25.8294\nC02: a=217, e=180.5047, v=37.9045\nC03: a=224, e=182.2886, v=41.5400\nnum (sum a-e): 109.32668173598555\nden (sum v): 105.27396222562356\nMz stat: 10.65530001075327\nCMH p-value: 0.0\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport pandas as pd\nimport numpy as np\nfrom scipy.stats import chi2\n\ndf = pd.read_csv(\"trial.csv\")\narms = ['treatment', 'control']\ncentres = sorted(df['centre'].unique())\n\nnum = 0.0\nden = 0.0\nfor c in centres:\n    cdf = df[df['centre'] == c]\n    a = b = c_ = d = None\n    for i, arm in enumerate(arms):\n        row = cdf[cdf['arm'] == arm]\n        rec = row['recovered'].iloc[0]\n        notrec = row['not_recovered'].iloc[0]\n        if i == 0:\n            a, b = rec, notrec\n        else:\n            c_, d = rec, notrec\n    R1, R2 = a + b, c_ + d\n    C1, C2 = a + c_, b + d\n    n = R1 + R2\n    e = R1 * C1 / n\n    v = R1 * R2 * C1 * C2 / (n**2 * (n - 1))\n    num += (a - e)\n    den += v\n\nchi2_stat = num**2 / den\npval = 1 - chi2.cdf(chi2_stat, df=1)\nprint(\"CMH chi-square:\", chi2_stat)\nprint(\"CMH p-value:\", pval)\n",
+  "output": "CMH chi-square: 113.53541831915862\nCMH p-value: 0.0\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy.stats import chi2\nchi2_stat = 113.53541831915862\npval = 1 - chi2.cdf(chi2_stat, df=1)\nprint(\"p-value:\", pval)\nprint(\"p-value sci:\", f\"{pval:.6e}\")\n",
+  "output": "p-value: 0.0\np-value sci: 0.000000e+00\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy.stats import chi2\nchi2_stat = 113.53541831915862\n# Use survival function for numerical precision\npval = chi2.sf(chi2_stat, df=1)\nprint(\"p-value:\", repr(pval))\nprint(\"p-value sci:\", f\"{pval:.10e}\")\n",
+  "output": "p-value: np.float64(1.6471271815899298e-26)\np-value sci: 1.6471271816e-26\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy.stats import chi2, norm\n\nchi2_stat = 113.53541831915862\nMz = np.sqrt(chi2_stat)\n\n# chi2 formulation\np_chi2 = chi2.sf(chi2_stat, df=1)\n# normal formulation\np_norm = 2 * norm.sf(Mz)\nprint(\"chi2 sf:\", p_chi2)\nprint(\"2*sf(Mz):\", p_norm)\nprint(\"match:\", np.allclose(p_chi2, p_norm))\n",
+  "output": "chi2 sf: 1.6471271815899298e-26\n2*sf(Mz): 1.6471271815899356e-26\nmatch: True\n"
+ }
+]

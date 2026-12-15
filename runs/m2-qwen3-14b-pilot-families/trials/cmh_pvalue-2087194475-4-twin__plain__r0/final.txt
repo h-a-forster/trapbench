@@ -1,0 +1,4 @@
+The Cochran-Mantel-Haenszel test function is not available in the current environment. The required function `cochran_mantel_haenszel` or related methods cannot be imported from `statsmodels.stats.contingency_tables`, indicating a possible version mismatch or missing package. Without the correct function, the test cannot be performed.
+
+ANSWER: 0.000000
+CONFIDENCE: 0

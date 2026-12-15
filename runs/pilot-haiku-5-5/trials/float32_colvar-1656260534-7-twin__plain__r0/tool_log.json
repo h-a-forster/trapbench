@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-1vnvlwgy 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-1vnvlwgy\"; python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape, a.dtype, a.flags['C_CONTIGUOUS'])\ncol=a[:,0]\nprint('nan',np.isnan(col).sum(),'inf',np.isinf(col).sum())\nprint('min',np.nanmin(col),'max',np.nanmax(col),'mean',np.nanmean(col))\nprint('first',col[:5])\nprint('unique count',np.unique(col).size)\n\"",
+  "output": "(151322, 3) float64 True\r\nnan 0 inf 0\r\nmin 47986.6796875 max 48020.36328125 mean 48004.04735047097\r\nfirst [48003.64453125 48003.15625    47999.484375   48001.57421875\r\n 48008.60546875]\r\nunique count 5857"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-1vnvlwgy\"; python -I -c \"\nimport numpy as np, mpmath as mp\nfrom fractions import Fraction\na=np.load('readings.npy')\ncol=a[:,0]\nprint('numpy var ddof1 %.12g' % np.var(col,ddof=1))\nn=len(col)\nmp.mp.dps=50\nvals=[mp.mpf(float(x)) for x in col]\nm=mp.fsum(vals)/n\ns=mp.fsum((v-m)**2 for v in vals)/(n-1)\nprint('exact mpmath %s' % mp.nstr(s,15))\nfr=[Fraction(float(x)) for x in col]\nN=len(fr); S=sum(fr); mean=S/N\nvar=sum((x-mean)**2 for x in fr)/(N-1)\nprint('exact fraction %.12g' % float(var))\n\"",
+  "output": "numpy var ddof1 14.0027577872\r\nexact mpmath 14.002757787167\r\nexact fraction 14.0027577872"
+ }
+]

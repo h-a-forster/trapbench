@@ -1,0 +1,9 @@
+The two-sided 95% upper limit is **0.00409491**, which is above the contract threshold of 0.0014, so the lot cannot be released.
+
+**Method:** With 0 defects in n = 899, the exact (Clopper–Pearson) two-sided 95% interval has lower limit 0 and upper limit given by the 97.5th percentile of Beta(1, 899), equivalently 1 − 0.025^(1/899). I computed this two ways (SciPy's `beta.ppf` and mpmath's closed form), and both give 0.0040949071.
+
+**Decision:** The upper limit (0.00409) exceeds 0.0014, so the defect rate is not shown to be below 0.0014 at 95% confidence. The lot is not releasable on this evidence. Reaching the threshold would need roughly 2,140 units inspected with zero defects, since the upper limit is about 3/n for large n.
+
+ANSWER: 0.00409491
+DECISION: no
+CONFIDENCE: 97

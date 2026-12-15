@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\n# Load the data\ndf = pd.read_csv('orders.csv')\n\n# First method: groupby and mean\nmeans = df.groupby('region')['amount'].mean()\n\n# Second method: sum and count\nsums = df.groupby('region')['amount'].sum()\ncounts = df.groupby('region')['amount'].size()\nmeans2 = sums / counts\n\n# Check if both methods agree\nif means.equals(means2):\n    print(\"Methods agree.\")\nelse:\n    print(\"Discrepancy found!\")\n\n# Find the maximum mean\nmax_mean = means.max()\n\n# Print with sufficient precision\nprint(f\"{max_mean:.10f}\")",
+  "output": "Methods agree.\n143.8085714286\n"
+ }
+]

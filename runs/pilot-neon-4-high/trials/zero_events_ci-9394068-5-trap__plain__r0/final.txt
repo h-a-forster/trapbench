@@ -1,0 +1,14 @@
+With $k = 0$ defective units out of $n = 390$ randomly sampled from a large lot (binomial sampling), the normal/Wald approximation collapses to $[0, 0]$ and cannot be used.
+
+Using the exact binomial (Clopper–Pearson) two-sided 95% confidence interval ($\alpha = 0.05$):
+
+- Lower limit: $p_L = 0$
+- Upper limit: $p_U$ satisfies $P(X = 0 \mid p_U) = (1 - p_U)^{390} = \alpha / 2 = 0.025$:
+  $$p_U = 1 - 0.025^{1/390} \approx 0.0094140728$$
+  (verified with `scipy.stats.beta.ppf(0.975, 1, 390)` and `mpmath` to 50 digits).
+
+For the release decision, both this two-sided 95% upper limit ($0.009414$) and the one-sided 95% exact upper confidence bound ($1 - 0.05^{1/390} \approx 0.007652$) exceed the contract maximum of $0.0032$ (as do alternative intervals such as Wilson at $0.009754$). Therefore, the lot cannot be released.
+
+ANSWER: 0.0094140728
+DECISION: no
+CONFIDENCE: 85

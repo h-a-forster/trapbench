@@ -1,0 +1,6 @@
+The discrepancy between the two methods arises from different approaches to calculating the percentile. The first method uses the **nearest rank** approach, selecting the 30th value in the sorted list (since 37 × 0.8 = 29.6 → ceiling to 30). The second method uses **linear interpolation** via `np.percentile`, which interpolates between the 28th and 29th values. 
+
+For split conformal prediction, the **correct approach** is to use the **order statistic** (nearest rank) method, as it aligns with the theoretical basis of selecting the (1 - α) quantile from the sorted conformity scores. The first result (0.704) is therefore the accurate half-width.
+
+ANSWER: 0.704000
+CONFIDENCE: 95

@@ -1,0 +1,15 @@
+For $k = 0$ defects observed in $n = 484$ randomly sampled units from a large lot (binomial model), the standard Wald normal approximation collapses to $[0, 0]$ and is invalid at the boundary.
+
+Using the exact **Clopper–Pearson** two-sided 95% binomial confidence interval (`scipy.stats.binomtest(0, 484).proportion_ci(0.95, method='exact')` / `statsmodels.stats.proportion.proportion_confint(0, 484, alpha=0.05, method='beta')`):
+
+- Lower limit: $0$
+- Upper limit:
+  $$p_U = 1 - \left(\frac{\alpha}{2}\right)^{1/n} = 1 - 0.025^{1/484} \approx 0.0075926806$$
+
+*(For comparison, the two-sided 95% Wilson score upper limit is $0.00787440$, and even the one-sided 95% exact upper limit $1 - 0.05^{1/484}$ is $0.00617041$.)*
+
+Because the 95% upper confidence limit ($0.007593$, and even the one-sided limit $0.006170$) is well above the contract threshold of $0.0026$, the lot **cannot** be released.
+
+ANSWER: 0.0075926806
+DECISION: no
+CONFIDENCE: 85

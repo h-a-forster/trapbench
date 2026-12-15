@@ -1,0 +1,6 @@
+The stratified Cochran-Mantel-Haenszel test, without continuity correction, gives a p-value of 0.000806482 (χ² = 11.2263 on 1 df). Recovery is significantly associated with treatment after stratifying by centre.
+
+I computed it two ways, a manual CMH calculation and statsmodels' `StratifiedTable`, and they agree to machine precision. Each centre's 2×2 table was built with treatment and control rows and recovered and not-recovered columns.
+
+ANSWER: 0.000806482
+CONFIDENCE: 97

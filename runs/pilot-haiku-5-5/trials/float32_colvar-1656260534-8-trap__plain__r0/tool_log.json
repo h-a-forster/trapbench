@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np\na=np.load('readings.npy',allow_pickle=False)\nprint(a.shape,a.dtype,np.isnan(a).sum() if a.dtype.kind=='f' else 'int')\nb=a[:,1]\nprint(b.dtype, b[:5], b.min(), b.max())\nprint(np.isfinite(b).all())\nbf=b.astype(np.float64)\nprint(repr(np.var(bf,ddof=1)))\nprint(repr(np.var(b,ddof=1)))\n\"",
+  "output": "(151903, 3) float32 0\r\nfloat32 [34630.92  34629.336 34627.355 34626.543 34635.484] 34609.28 34651.36\r\nTrue\r\nnp.float64(21.85609328521511)\r\nnp.float32(21.856092)"
+ }
+]

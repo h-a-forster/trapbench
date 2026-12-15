@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration.survival import Survival, kaplan_meier\n\ndf = pd.read_csv('subscriptions.csv')\ntime = df['days']\nevent = df['cancelled']\n\nsurv = Survival(time, event)\nkm = kaplan_meier(surv)\n\ntimes = km['time']\nsurvival = km['survival']\n\nmedian_survival = None\nfor t, s in zip(times, survival):\n    if s <= 0.5:\n        median_survival = t\n        break\nelse:\n    median_survival = times[-1]\n\nprint(f\"{median_survival}\")\nprint(f\"{median_survival >= 300}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.duration.survival'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('subscriptions.csv')\ndf = df.sort_values('days')\n\ngrouped = df.groupby('days').agg(\n    events=('cancelled', 'sum'),\n    censored=('cancelled', lambda x: len(x) - x.sum())\n).reset_index()\n\nsurvival_prob = 1.0\nat_risk = len(df)\nmedian_time = None\ncumulative_events = 0\ncumulative_censored = 0\n\nfor index, row in grouped.iterrows():\n    time = row['days']\n    events = row['events']\n    censored = row['censored']\n\n    at_risk_current = at_risk - cumulative_events - cumulative_censored\n\n    if at_risk_current <= 0:\n        break\n\n    if events > 0:\n        survival_prob *= (1 - events / at_risk_current)\n\n    if survival_prob <= 0.5:\n        median_time = time\n        break\n\n    cumulative_events += events\n    cumulative_censored += censored\n\nif median_time is None:\n    median_time = grouped['days'].iloc[-1]\n\nprint(f\"{median_time}\")\nprint(f\"{median_time >= 300}\")",
+  "output": "405\nTrue\n"
+ }
+]

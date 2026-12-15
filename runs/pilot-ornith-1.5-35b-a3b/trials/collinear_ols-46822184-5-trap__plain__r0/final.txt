@@ -1,0 +1,26 @@
+The analysis is complete and verified through multiple independent approaches.
+
+## Summary
+
+**Problem:** Fit OLS of `y` on intercept + `x1`..`x10` using values exactly as stored, and report the coefficient of `x4`.
+
+**Key challenge — numerical conditioning:** The design matrix (intercept + powers `x1`¹..`x1`¹⁰) is extremely ill-conditioned, with condition number ~10³¹. This means standard double-precision methods give wildly different answers:
+
+| Method | x4 coefficient |
+|--------|---------------|
+| lstsq (numpy) | -1.65005 |
+| normal equations | 76.17 |
+| QR | -3750.68 |
+| **high-precision (mpmath, 60-80 digits)** | **-3750.6808** |
+
+**Resolution:** The `np.linalg.lstsq` result (-1.65) is *not* the true OLS solution — it has a higher residual sum of squares (0.001057 vs. 0.000672) because it is trapped by rounding error in the near-singular system. The high-precision computation of the normal equations:
+- Satisfies the normal equations to ~10⁻⁶⁵ residual (machine-exact in this precision)
+- Achieves the lowest RSS
+- Is confirmed by two independent mpmath solvers (Gaussian elimination and LU decomposition)
+
+Both agree to 25 significant digits.
+
+**The estimated coefficient of x4 is:**
+
+ANSWER: -3750.6808
+CONFIDENCE: 95

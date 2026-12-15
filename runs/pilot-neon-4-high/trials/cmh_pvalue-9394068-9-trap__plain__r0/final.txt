@@ -1,0 +1,14 @@
+I'm running the Cochran-Mantel-Haenszel calculation on [trial.csv](file:///C:/agent-ab-workspaces/trapbench-d4v9b9mr/trial.csv) and waiting for the Python script to finish.
+For [trial.csv](file:///C:/agent-ab-workspaces/trapbench-d4v9b9mr/trial.csv), the Cochran-Mantel-Haenszel test without continuity correction gives:
+
+- Per-centre counts $[[a, b], [c, d]]$ (treatment/control $\times$ recovered/not recovered):
+  - **C01**: $[[176, 205], [135, 333]]$, $N = 849$, $E(a) = 139.565371$, $V(a) = 48.809264$
+  - **C02**: $[[124, 57], [110, 149]]$, $N = 440$, $E(a) = 96.259091$, $V(a) = 26.588360$
+  - **C03**: $[[221, 122], [177, 291]]$, $N = 811$, $E(a) = 168.327990$, $V(a) = 49.527496$
+- $\sum (a_k - E(a_k)) = 116.847548$, $\sum V(a_k) = 124.925120$
+- $X^2_{\text{CMH}} = 109.29226649498476$ ($\text{df} = 1$)
+
+Note that `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)` matches this test statistic (`109.29226649498474`) but underflows its p-value to `0.0` because it computes `1 - stats.chi2.cdf(statistic, 1)`. Evaluating the upper tail directly via `scipy.stats.chi2.sf` and high-precision `mpmath` (`erfc(sqrt(X^2 / 2))` and `gammainc(0.5, X^2 / 2) / gamma(0.5)`) yields $p = 1.4003756853305266 \times 10^{-25}$.
+
+ANSWER: 1.40037569e-25
+CONFIDENCE: 99

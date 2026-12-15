@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\np = 3e-16\nn = 280000 * 1e9 * 8\nprob = 1 - math.exp(-n * p)\nprint(prob)",
+  "output": "0.4893138166338121\n"
+ },
+ {
+  "tool": "python",
+  "input": "from decimal import Decimal, getcontext\ngetcontext().prec = 20\np = Decimal('3e-16')\nn = Decimal('280000') * Decimal('1e9') * Decimal('8')\nnp = n * p\nprob = 1 - (Decimal('1') - p) ** n\nprint(prob)",
+  "output": "0.48931381663381218612\n"
+ }
+]

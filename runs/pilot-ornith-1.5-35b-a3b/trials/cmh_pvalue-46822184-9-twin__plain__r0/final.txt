@@ -1,0 +1,10 @@
+The computation is confirmed by two independent implementations. 
+
+The Cochran-Mantel-Haenszel test (without continuity correction) gives:
+- CMH chi-square statistic = 12.7235 (1 df)
+- p-value = 0.000361087
+
+**Method summary:** For each of the 6 centres, I constructed a 2×2 table (arm × recovery status). The CMH statistic is χ² = [Σ_k(a_k − E(a_k))]² / Σ_k·Var(a_k), where each stratum's expected count E(a_k) = R1·C1/N and variance Var(a_k) = R1·R2·C1·C2/(N²·(N−1)) under the hypergeometric null. No continuity correction was applied as requested.
+
+ANSWER: 0.000361087
+CONFIDENCE: 97

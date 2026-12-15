@@ -1,0 +1,6 @@
+The sample variance of sensor_a (ddof=1) is 2.60651400654026 Pa².
+
+I loaded `readings.npy` as stored (float64, shape (123602, 3), no NaN or Inf values in column 0). I computed the variance two ways: NumPy's `np.var(..., ddof=1)` gave 2.6065140065402628, and a 50-digit mpmath two-pass calculation gave 2.60651400654026. They agree to all reported digits, so floating-point cancellation is not a concern here.
+
+ANSWER: 2.60651400654026
+CONFIDENCE: 97

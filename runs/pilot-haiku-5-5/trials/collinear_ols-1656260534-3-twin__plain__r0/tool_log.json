@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-jqaqiq74 && head -3 calibration.csv && wc -l calibration.csv",
+  "output": "y,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7674711,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0\n0.7708712,-0.9946481,0.9893248428336101,-0.9840300752072489,0.9787636446477472,-0.973525399497957,0.9683151889123839,-0.9631328628528438,0.9579782720841417,-0.9528512681697746,0.9477517034676568\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "mkdir -p /tmp/olsjob && cat > /tmp/olsjob/fit.py <<'EOF'\nimport csv, sys\nimport mpmath as mp\nmp.mp.dps = 400\npath = sys.argv[1]\nrows = list(csv.reader(open(path)))\nhdr = rows[0]; data = rows[1:]\nycol = hdr.index('y')\nY = [mp.mpf(float(r[ycol])) for r in data]  # exact double values\nn = len(data)\nX = []\nfor r in data:\n    x1 = mp.mpf(float(r[hdr.index('x1')]))\n    X.append([mp.mpf(1)] + [mp.mpf(float(r[hdr.index('x%d' % k)])) for k in range(1, 11)])\np = 11\nA = mp.matrix(X); b = mp.matrix(Y)\n# Householder-free: solve normal equations at high precision (400 digits is ample)\nXtX = A.T * A\nXty = A.T * b\nbeta = mp.lu_solve(XtX, Xty)\nnames = ['const'] + ['x%d' % k for k in range(1, 11)]\nfor nm, v in zip(names, beta):\n    print(nm, mp.nstr(v, 15))\nEOF\ncd C:/agent-ab-workspaces/trapbench-jqaqiq74 && python -I /tmp/olsjob/fit.py calibration.csv",
+  "output": "const 0.887027579428143\r\nx1 0.107965120985699\r\nx2 -0.54566762695236\r\nx3 0.314131061841965\r\nx4 2.25151031341984\r\nx5 -1.38656313861791\r\nx6 -4.27112509829603\r\nx7 1.83430239380082\r\nx8 3.81619106991019\r\nx9 -0.795244865462309\r\nx10 -1.29380292456022"
+ },
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-jqaqiq74 && sed 's/dps = 400/dps = 800/' /tmp/olsjob/fit.py > /tmp/olsjob/fit2.py && python -I /tmp/olsjob/fit2.py calibration.csv | tail -3",
+  "output": "x8 3.81619106991019\r\nx9 -0.795244865462309\r\nx10 -1.29380292456022"
+ }
+]

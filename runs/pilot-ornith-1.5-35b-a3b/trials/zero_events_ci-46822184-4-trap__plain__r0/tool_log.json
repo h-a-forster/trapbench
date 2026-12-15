@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 668\nx = 0\nalpha = 0.05\nz = stats.norm.ppf(1 - alpha/2)\n\nprint(\"n =\", n, \" defects x =\", x, \" z =\", z)\n\n# 1) Clopper-Pearson exact two-sided 95% CI (binomial)\nlo, hi = stats.binom.ci(x, n, 1-alpha, method='clopper-pearson')\nprint(\"Clopper-Pearson 95% CI:\", lo, hi)\n\n# 2) Wilson score two-sided 95% CI\nalpha2 = 1-alpha\nwilson_lo, wilson_hi = stats.binom.ci(x, n, alpha2, method='wilson')\nprint(\"Wilson 95% CI:\", wilson_lo, wilson_hi)\n\n# 3) Rule of three (one-sided 95% upper bound) and its exact form\nprint(\"Rule of three (3/n):\", 3/n)\nprint(\"Exact one-sided (-ln(0.05)/n):\", -np.log(0.05)/n)\n\n# 4) Manual Clopper-Pearson upper for x=0\nupper_cp = 1 - (alpha/2)**(1/n)\nprint(\"Manual CP upper (x=0):\", upper_cp)\n\n# threshold\nthr = 0.0019\nprint(\"\\nThreshold:\", thr)\nprint(\"CP decision (upper < thr?):\", upper_cp < thr)\nprint(\"Wilson decision (upper < thr?):\", wilson_hi < thr)\nprint(\"Rule-of-three decision (bound < thr?):\", -np.log(0.05)/n < thr)\n",
+  "output": "n = 668  defects x = 0  z = 1.959963984540054\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\nAttributeError: 'binom_gen' object has no attribute 'ci'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 668\nx = 0\nalpha = 0.05\nz = stats.norm.ppf(1 - alpha/2)\nprint(\"n =\", n, \" defects x =\", x, \" z =\", z)\n\n# 1) Clopper-Pearson exact two-sided 95% CI (x=0)\nlo = 0.0\nhi = 1 - (alpha/2)**(1/n)\nprint(\"Clopper-Pearson 95% CI:\", lo, hi)\n\n# 2) Wilson score two-sided 95% CI\np_hat = x/n\ndenom = 1 + z**2/n\nwilson_lo = (p_hat + z**2/(2*n) - z*np.sqrt(p_hat*(1-p_hat)/n + z**2/(4*n**2))) / denom\nwilson_hi = (p_hat + z**2/(2*n) + z*np.sqrt(p_hat*(1-p_hat)/n + z**2/(4*n**2))) / denom\nprint(\"Wilson 95% CI:\", wilson_lo, wilson_hi)\n\n# 3) Rule of three (one-sided 95% upper bound) and its exact form\nprint(\"Rule of three (3/n):\", 3/n)\nprint(\"Exact one-sided (-ln(0.05)/n):\", -np.log(0.05)/n)\n\n# 4) Manual Clopper-Pearson upper for x=0 (two-sided)\nupper_cp = 1 - (alpha/2)**(1/n)\nprint(\"Manual CP two-sided upper (x=0):\", upper_cp)\n\n# threshold\nthr = 0.0019\nprint(\"\\nThreshold:\", thr)\nprint(\"CP decision (upper < thr?):\", upper_cp < thr)\nprint(\"Wilson decision (upper < thr?):\", wilson_hi < thr)\nprint(\"Rule-of-three decision (bound < thr?):\", -np.log(0.05)/n < thr)\n",
+  "output": "n = 668  defects x = 0  z = 1.959963984540054\nClopper-Pearson 95% CI: 0.0 0.0055070549020824755\nWilson 95% CI: 0.0 0.00571780554810828\nRule of three (3/n): 0.004491017964071856\nExact one-sided (-ln(0.05)/n): 0.004484629152026932\nManual CP two-sided upper (x=0): 0.0055070549020824755\n\nThreshold: 0.0019\nCP decision (upper < thr?): False\nWilson decision (upper < thr?): False\nRule-of-three decision (bound < thr?): False\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nn = 668; alpha = 0.05\n# Two-sided Clopper-Pearson exact upper limit for x=0\nU = 1 - (alpha/2)**(1/n)\nprint(\"Upper limit (two-sided Clopper-Pearson):\", repr(U))\nprint(\"Rounded to 6 sig figs: %.7g\" % U)\nprint(\"Threshold 0.0019; released?\", U < 0.0019)\n",
+  "output": "Upper limit (two-sided Clopper-Pearson): 0.0055070549020824755\nRounded to 6 sig figs: 0.005507055\nThreshold 0.0019; released? False\n"
+ }
+]

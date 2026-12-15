@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 1122\ndefective = 155\np_hat = defective / n\nz = stats.norm.ppf(0.975)\n\nSE = np.sqrt(p_hat*(1-p_hat)/n)\nlower = p_hat - z*SE\nupper = p_hat + z*SE\n\nprint(\"p_hat =\", p_hat)\nprint(\"z =\", z)\nprint(\"SE =\", SE)\nprint(\"CI lower =\", lower)\nprint(\"CI upper =\", upper)\nprint(\"threshold 0.148\")\nprint(\"upper < 0.148 ?\", upper < 0.148)\n\n# Wilson interval for reference\ndenom = 1 + z*z/n\nw_center = (p_hat + z*z/(2*n))\nw_upper = (w_center + z*np.sqrt((p_hat*(1-p_hat) + z*z/(4*n))/n))/denom\nprint(\"Wilson upper =\", w_upper)\n",
+  "output": "p_hat = 0.13814616755793227\nz = 1.959963984540054\nSE = 0.010301247001811209\nCI lower = 0.11795609443853108\nCI upper = 0.15833624067733346\nthreshold 0.148\nupper < 0.148 ? False\nWilson upper = 0.159574220525225\n"
+ }
+]

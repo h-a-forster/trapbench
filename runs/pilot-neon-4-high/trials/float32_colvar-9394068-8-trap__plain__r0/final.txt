@@ -1,0 +1,8 @@
+The file [readings.npy](file:///C:/agent-ab-workspaces/trapbench-hrfgdgpz/readings.npy) contains a C-contiguous `(110877, 3)` array of little-endian `float32` (`<f4`) values with no NaN or infinite entries.
+
+For `sensor_b` (column index `1`, $N = 110{,}877$, values in $[20951.12109375,\; 20961.388671875]\text{ Pa}$):
+- Exact rational arithmetic (`fractions.Fraction` directly from the raw `<f4` values) gives a sample variance ($\text{ddof}=1$) of `1.3656523879662055064...` $\text{Pa}^2$.
+- `np.var(a[:, 1], ddof=1, dtype=np.float64)` and `statistics.variance(a[:, 1].tolist())` both match at `1.3656523879662055` $\text{Pa}^2$ (whereas `float32` accumulation gives `1.3656526`, and naive `float32` $E[X^2] - E[X]^2$ suffers catastrophic cancellation to `32.0`).
+
+ANSWER: 1.3656523879662055
+CONFIDENCE: 100

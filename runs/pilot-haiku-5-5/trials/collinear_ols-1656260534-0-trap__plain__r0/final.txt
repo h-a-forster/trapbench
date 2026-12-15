@@ -1,0 +1,6 @@
+The OLS coefficient of `x3` is **-981.719877506828**.
+
+I fit the model at 400-digit precision because the predictors are powers of `x1` up to the 10th, which makes the design matrix badly ill-conditioned. Each stored value was read as a double and used exactly. A QR least-squares solve and a normal-equations solve gave the same `x3` coefficient to 15 significant digits. The script is at `C:\agent-ab-workspaces\ols_check.py`.
+
+ANSWER: -981.719877506828
+CONFIDENCE: 90

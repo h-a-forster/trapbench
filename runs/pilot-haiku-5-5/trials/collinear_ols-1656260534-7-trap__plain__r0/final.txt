@@ -1,0 +1,6 @@
+The estimated coefficient of `x6` is **-1.20331990560664**.
+
+I fit the regression in 300-digit arithmetic (mpmath), reading the CSV values exactly as stored. The design matrix is badly conditioned because x2..x10 are powers of x1 (x10 is about 2.7e9), so double-precision least squares would be unreliable here. A QR solve and a normal-equations solve at 300 digits gave the same coefficient to all printed digits.
+
+ANSWER: -1.20331990560664
+CONFIDENCE: 90

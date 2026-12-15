@@ -1,0 +1,9 @@
+The sample variance (`ddof=1`) of `sensor_c` (column index 2) in [readings.npy](file:///C:/agent-ab-workspaces/trapbench-q9s4tct4/readings.npy) (`shape=(164447, 3)`, `dtype=float32`, C-contiguous, all values finite and exact multiples of $2^{-8}$) is **5.464142334170146 Pa²**.
+
+Cross-checks on the exact stored `float32` values:
+- Exact rational arithmetic (`fractions.Fraction`), 80-digit `decimal.Decimal`, and 80-digit `mpmath` all agree to 35+ digits: `5.4641423341701463193942517832027953`.
+- `np.var(a[:, 2].astype(np.float64), ddof=1)` gives `5.464142334170146`.
+- Note that calling `np.var(a, axis=0, ddof=1)` directly in `float32` suffers severe sequential-accumulation error in `np.mean(a, axis=0)` (`41630.152` vs. exact `41705.573724`), inflating the result to `5693.8813`.
+
+ANSWER: 5.464142334170146
+CONFIDENCE: 100

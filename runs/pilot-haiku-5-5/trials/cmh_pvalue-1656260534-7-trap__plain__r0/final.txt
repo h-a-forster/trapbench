@@ -1,0 +1,8 @@
+The Cochran-Mantel-Haenszel test (no continuity correction) gives a p-value of about 1.098e-29, so recovery is strongly associated with treatment after stratifying by centre.
+
+- **Test statistic:** χ² = 128.0433 on 1 degree of freedom.
+- **Pooled odds ratio:** about 3.22 (treatment vs control).
+- **Method:** I computed the statistic by hand from the stratum tables and cross-checked it against statsmodels, which agreed. statsmodels printed a p-value of exactly 0.0 because its underflow handling rounds the tail, so I used the hand-computed value.
+
+ANSWER: 1.098232e-29
+CONFIDENCE: 90

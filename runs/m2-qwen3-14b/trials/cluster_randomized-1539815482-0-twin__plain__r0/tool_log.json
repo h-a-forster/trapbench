@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import ttest_ind\n\ndf = pd.read_csv('scores.csv')\n\nclassroom_data = df.groupby('classroom').agg(\n    mean_score=('score', 'mean'),\n    programme=('programme', 'first')\n).reset_index()\n\nprogramme_1 = classroom_data[classroom_data['programme'] == 1]['mean_score']\nprogramme_0 = classroom_data[classroom_data['programme'] == 0]['mean_score']\n\n_, p_value = ttest_ind(programme_1, programme_0, equal_var=False)\nprint(f\"{p_value:.10f}\")",
+  "output": "0.0000004438\n"
+ }
+]

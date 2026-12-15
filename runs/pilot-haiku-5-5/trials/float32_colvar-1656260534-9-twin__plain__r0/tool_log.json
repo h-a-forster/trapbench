@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape, a.dtype, a.flags['C_CONTIGUOUS'], a.dtype.byteorder)\nx=a[:,0]\nprint('nan',np.isnan(x).sum(),'inf',np.isinf(x).sum())\nprint('min',np.nanmin(x),'max',np.nanmax(x),'mean',np.nanmean(x))\nprint(x[:5])\n\"",
+  "output": "(123602, 3) float64 True =\r\nnan 0 inf 0\r\nmin 16451.36328125 max 16466.26171875 mean 16457.977044879306\r\n[16457.33984375 16455.60351562 16458.82617188 16458.78125\r\n 16457.16015625]"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np, mpmath as mp\nfrom fractions import Fraction\na=np.load('readings.npy')\nx=a[:,0]\nprint('numpy var ddof1', repr(float(np.var(x,ddof=1))))\nmp.mp.dps=50\nvals=[mp.mpf(float(v)) for v in x]\nn=len(vals); m=mp.fsum(vals)/n\ns=mp.fsum((v-m)**2 for v in vals)/(n-1)\nprint('mpmath exact', mp.nstr(s,15))\nprint('n',n)\n\"",
+  "output": "numpy var ddof1 2.6065140065402628\r\nmpmath exact 2.60651400654026\r\nn 123602"
+ }
+]

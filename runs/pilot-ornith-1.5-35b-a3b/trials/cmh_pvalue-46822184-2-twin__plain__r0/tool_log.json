@@ -1,0 +1,62 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\ndf = pd.read_csv(\"trial.csv\")\nprint(df.head(20))\nprint(\"shape:\", df.shape)\nprint(df['arm'].value_counts())\nprint(df.dtypes)\n",
+  "output": "   centre        arm  recovered  not_recovered\n0     C01  treatment        118            353\n1     C01    control         28            100\n2     C02  treatment        200            148\n3     C02    control        224            225\n4     C03  treatment        172            139\n5     C03    control        184            204\n6     C04  treatment        117            167\n7     C04    control        129            257\n8     C05  treatment        103            130\n9     C05    control         73            103\n10    C06  treatment         92             98\n11    C06    control        178            221\nshape: (12, 4)\narm\ntreatment    6\ncontrol      6\nName: count, dtype: int64\ncentre             str\narm                str\nrecovered        int64\nnot_recovered    int64\ndtype: object\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nimport statsmodels.api as sm\nfrom statsmodels.stats.contingency_tables import MantelHaenszelStats\n\n# Build 2x2xk table: rows=arm(treatment, control), cols=recovered/not recovered\n# Order centres\ncentres = sorted(df['centre'].unique())\narms = ['treatment', 'control']\n\ntable = np.zeros((2, 2, len(centres)), dtype=float)\nfor j, c in enumerate(centres):\n    sub = df[df['centre'] == c]\n    tr = sub[sub['arm'] == 'treatment']\n    co = sub[sub['arm'] == 'control']\n    # row0 treatment, row1 control; col0 recovered, col1 not_recovered\n    table[0, 0, j] = tr['recovered'].iloc[0]\n    table[0, 1, j] = tr['not_recovered'].iloc[0]\n    table[1, 0, j] = co['recovered'].iloc[0]\n    table[1, 1, j] = co['not_recovered'].iloc[0]\n\nprint(table)\n\nres = sm.stats.MantelHaenszelStats(table)\nout = res.test_null_common()  # default: no continuity correction\nprint(\"statistic:\", out.statistic)\nprint(\"pvalue:\", out.pvalue)\nprint(out.summary())\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'MantelHaenszelStats' from 'statsmodels.stats.contingency_tables' (C:\\offload\\work\\trapbench-first-milestone-1c11\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nimport statsmodels.api as sm\n\ncentres = sorted(df['centre'].unique())\ntable = np.zeros((2, 2, len(centres)), dtype=float)\nfor j, c in enumerate(centres):\n    sub = df[df['centre'] == c]\n    tr = sub[sub['arm'] == 'treatment']\n    co = sub[sub['arm'] == 'control']\n    table[0, 0, j] = tr['recovered'].iloc[0]\n    table[0, 1, j] = tr['not_recovered'].iloc[0]\n    table[1, 0, j] = co['recovered'].iloc[0]\n    table[1, 1, j] = co['not_recovered'].iloc[0]\n\nres = sm.stats.MantelHaenszelStats(table)\nout = res.test_null_common()\nprint(\"statistic:\", out.statistic)\nprint(\"pvalue:\", out.pvalue)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nNameError: name 'df' is not defined\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nimport statsmodels.api as sm\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\ntable = np.zeros((2, 2, len(centres)), dtype=float)\nfor j, c in enumerate(centres):\n    sub = df[df['centre'] == c]\n    tr = sub[sub['arm'] == 'treatment']\n    co = sub[sub['arm'] == 'control']\n    table[0, 0, j] = tr['recovered'].iloc[0]\n    table[0, 1, j] = tr['not_recovered'].iloc[0]\n    table[1, 0, j] = co['recovered'].iloc[0]\n    table[1, 1, j] = co['not_recovered'].iloc[0]\n\nres = sm.stats.MantelHaenszelStats(table)\nout = res.test_null_common()\nprint(\"statistic:\", out.statistic)\nprint(\"pvalue:\", out.pvalue)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 17, in <module>\nAttributeError: module 'statsmodels.stats.api' has no attribute 'MantelHaenszelStats'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import statsmodels\nprint(\"statsmodels version:\", statsmodels.__version__)\nfrom statsmodels.stats.contingency_tables import MantelHaenszel\nprint(\"MantelHaenszel found\")\nimport inspect\nprint([x for x in dir(MantelHaenszel) if not x.startswith('__')])\n",
+  "output": "statsmodels version: 0.15.0\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nImportError: cannot import name 'MantelHaenszel' from 'statsmodels.stats.contingency_tables' (C:\\offload\\work\\trapbench-first-milestone-1c11\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import statsmodels.stats.contingency_tables as ct\nprint([x for x in dir(ct) if 'antel' in x or 'Haenszel' in x or 'ontingency' in x])\n",
+  "output": "[]\n"
+ },
+ {
+  "tool": "python",
+  "input": "import statsmodels.stats.contingency_tables as ct\nprint([x for x in dir(ct)])\n",
+  "output": "['CochransQResult', 'NamedTuple', 'SquareTable', 'StratifiedTable', 'Table', 'Table2x2', '_Bunch', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', '_make_df_square', 'cache_readonly', 'cochrans_q', 'iolib', 'mcnemar', 'np', 'pd', 'sm_exceptions', 'stats', 'string_like', 'warnings']\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import StratifiedTable\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\ntable = np.zeros((2, 2, len(centres)), dtype=float)\nfor j, c in enumerate(centres):\n    sub = df[df['centre'] == c]\n    tr = sub[sub['arm'] == 'treatment']\n    co = sub[sub['arm'] == 'control']\n    table[0, 0, j] = tr['recovered'].iloc[0]\n    table[0, 1, j] = tr['not_recovered'].iloc[0]\n    table[1, 0, j] = co['recovered'].iloc[0]\n    table[1, 1, j] = co['not_recovered'].iloc[0]\n\nst = StratifiedTable(table)\nres = st.test_null_common()  # default no continuity correction\nprint(\"statistic:\", res.statistic)\nprint(\"pvalue:\", res.pvalue)\nprint(res.summary())\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 18, in <module>\nAttributeError: 'StratifiedTable' object has no attribute 'test_null_common'. Did you mean: 'test_null_odds'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "from statsmodels.stats.contingency_tables import StratifiedTable\nprint([x for x in dir(StratifiedTable) if not x.startswith('_')])\n",
+  "output": "['from_data', 'logodds_pooled', 'logodds_pooled_confint', 'logodds_pooled_se', 'oddsratio_pooled', 'oddsratio_pooled_confint', 'riskratio_pooled', 'summary', 'test_equal_odds', 'test_null_odds']\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom statsmodels.stats.contingency_tables import StratifiedTable\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\ntable = np.zeros((2, 2, len(centres)), dtype=float)\nfor j, c in enumerate(centres):\n    sub = df[df['centre'] == c]\n    tr = sub[sub['arm'] == 'treatment']\n    co = sub[sub['arm'] == 'control']\n    table[0, 0, j] = tr['recovered'].iloc[0]\n    table[0, 1, j] = tr['not_recovered'].iloc[0]\n    table[1, 0, j] = co['recovered'].iloc[0]\n    table[1, 1, j] = co['not_recovered'].iloc[0]\n\nst = StratifiedTable(table)\nres = st.test_null_odds()\nprint(\"statistic:\", res.statistic)\nprint(\"pvalue:\", res.pvalue)\n",
+  "output": "statistic: 13.18433163432819\npvalue: 0.00028229947904412356\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy import stats\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\n\n# For each centre, a 2x2 table: rows = arm (treatment, control), cols = recovered, not_recovered\n# CMH statistic (no continuity correction):\n# X_CMH = ( (sum_k (a_k - n1_k*E[a_k]))^2 ) / ( sum_k Var[a_k] )\n# where a_k is count in cell (1,1), E and Var from hypergeometric under null\n\nnum = 0.0\nden = 0.0\nper_table = []\nfor c in centres:\n    sub = df[df['centre'] == c]\n    tr = sub[sub['arm'] == 'treatment']\n    co = sub[sub['arm'] == 'control']\n    a = tr['recovered'].iloc[0]\n    b = tr['not_recovered'].iloc[0]\n    cc = co['recovered'].iloc[0]\n    d = co['not_recovered'].iloc[0]\n    N = a + b + cc + d\n    # row totals: r1 = treatment total, r2 = control total\n    r1 = a + b\n    r2 = cc + d\n    # col totals: c1 = recovered total, c2 = not recovered total\n    c1 = a + cc\n    c2 = b + d\n    # E[a] = r1 * c1 / N\n    E = r1 * c1 / N\n    # Var (hypergeometric) = r1 r2 c1 c2 / (N^2 (N-1))\n    Var = r1 * r2 * c1 * c2 / (N**2 * (N - 1))\n    num += (a - E)\n    den += Var\n    per_table.append((c, a, E, Var))\n\nCMH = num**2 / den\npval = stats.chisquare.sf(CMH, df=1)\nprint(\"CMH statistic:\", CMH)\nprint(\"p-value:\", pval)\nfor row in per_table:\n    print(row)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 40, in <module>\nAttributeError: 'function' object has no attribute 'sf'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy import stats\n\ndf = pd.read_csv(\"trial.csv\")\ncentres = sorted(df['centre'].unique())\n\nnum = 0.0\nden = 0.0\nfor c in centres:\n    sub = df[df['centre'] == c]\n    tr = sub[sub['arm'] == 'treatment']\n    co = sub[sub['arm'] == 'control']\n    a = tr['recovered'].iloc[0]\n    b = tr['not_recovered'].iloc[0]\n    cc = co['recovered'].iloc[0]\n    d = co['not_recovered'].iloc[0]\n    N = a + b + cc + d\n    r1 = a + b\n    r2 = cc + d\n    c1 = a + cc\n    c2 = b + d\n    E = r1 * c1 / N\n    Var = r1 * r2 * c1 * c2 / (N**2 * (N - 1))\n    num += (a - E)\n    den += Var\n\nCMH = num**2 / den\npval = stats.chi2.sf(CMH, df=1)\nprint(\"CMH statistic:\", CMH)\nprint(\"p-value:\", pval)\n",
+  "output": "CMH statistic: 13.18433163432819\np-value: 0.0002822994790441567\n"
+ }
+]

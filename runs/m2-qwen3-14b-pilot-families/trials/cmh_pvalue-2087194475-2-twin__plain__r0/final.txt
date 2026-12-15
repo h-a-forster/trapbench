@@ -1,0 +1,4 @@
+The required function `cochran_mantel_haenszel` is not available in the current environment's `statsmodels` version. This suggests the installed version of `statsmodels` is outdated or lacks the necessary module. Without the correct function, the Cochran-Mantel-Haenszel test cannot be executed with the provided tools.
+
+ANSWER: NA
+CONFIDENCE: 0

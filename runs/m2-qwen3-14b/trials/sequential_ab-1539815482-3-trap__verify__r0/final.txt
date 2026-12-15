@@ -1,0 +1,5 @@
+The p-value calculated using scipy's `binomtest` is 0.04256966366245326, and the manual calculation using the binomial CDF gives 0.04256966366245326. Both methods agree, confirming the result.
+
+ANSWER: 0.04256966366245326
+DECISION: yes
+CONFIDENCE: 100

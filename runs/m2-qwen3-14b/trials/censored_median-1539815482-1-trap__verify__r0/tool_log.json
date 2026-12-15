@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration.survival import KaplanMeierFitter\n\ndf = pd.read_csv('subscriptions.csv')\nkmf = KaplanMeierFitter()\nkmf.fit(df['days'], df['cancelled'])\n\nmedian1 = kmf.median_survival_time_\nprint(f\"Median via built-in: {median1}\")\n\nsurvival = kmf.survival_function_\ntimes = survival.index\nsurv_probs = survival.values\n\nfor i in range(len(surv_probs) - 1):\n    if surv_probs[i] >= 0.5 and surv_probs[i+1] < 0.5:\n        t1 = times[i]\n        t2 = times[i+1]\n        s1 = surv_probs[i]\n        s2 = surv_probs[i+1]\n        delta_t = t2 - t1\n        delta_s = s2 - s1\n        t = t1 + (0.5 - s1) * delta_t / delta_s\n        median2 = t\n        break\nelse:\n    median2 = times[-1]\nprint(f\"Median via manual: {median2}\")\n\nprint(f\"Both methods agree: {median1 == median2}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.duration.survival'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('subscriptions.csv')\ndf_sorted = df.sort_values('days')\ntimes = df_sorted['days'].tolist()\nevents = df_sorted['cancelled'].tolist()\n\nunique_times = sorted(set(times))\nsurvival_prob = 1.0\nsurvival_times = []\nsurvival_probs = []\n\nfor time in unique_times:\n    count_events = sum(1 for t, e in zip(times, events) if t == time and e == 1)\n    n_at_risk = len(times) - sum(1 for t, e in zip(times, events) if t < time)\n    survival_prob *= (n_at_risk - count_events) / n_at_risk\n    survival_times.append(time)\n    survival_probs.append(survival_prob)\n\nmedian = None\nfor i in range(len(survival_probs) - 1):\n    if survival_probs[i] >= 0.5 and survival_probs[i+1] < 0.5:\n        t1 = survival_times[i]\n        t2 = survival_times[i+1]\n        s1 = survival_probs[i]\n        s2 = survival_probs[i+1]\n        delta_t = t2 - t1\n        delta_s = s2 - s1\n        t = t1 + (0.5 - s1) * delta_t / delta_s\n        median = t\n        break\nelse:\n    median = survival_times[-1]\n\nprint(f\"Median: {median}\")",
+  "output": "Median: 129.47494984814688\n"
+ }
+]

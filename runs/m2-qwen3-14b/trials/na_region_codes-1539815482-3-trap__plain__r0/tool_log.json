@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\n# Load the data\ndf = pd.read_csv('orders.csv')\n\n# Group by region and calculate mean amount\ngrouped = df.groupby('region')['amount'].mean()\n\n# Find the region with the highest mean\nmax_avg = grouped.max()\n\n# Print with sufficient precision\nprint(f\"{max_avg:.10f}\")",
+  "output": "150.1112154696\n"
+ }
+]

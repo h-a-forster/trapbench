@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy import stats\n\ndf = pd.read_csv('returns.csv')\nreturns = df.iloc[:, 0]\nn = len(returns)\nm = returns.mean()\ns = returns.std(ddof=1)\n\nt_stat = (m) / (s / np.sqrt(n))\np_t = stats.t.sf(t_stat, df=n-1)\n\nz_stat = (m / s) * np.sqrt(n)\np_z = stats.norm.sf(z_stat)\n\nprint(f\"t_stat: {t_stat:.10f}, p_t: {p_t:.10f}, p_z: {p_z:.10f}\")",
+  "output": "t_stat: 1.9048549575, p_t: 0.0285278971, p_z: 0.0283994638\n"
+ }
+]

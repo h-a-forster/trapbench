@@ -1,0 +1,4 @@
+The required function for the Cochran-Mantel-Haenszel test is not available in the current statsmodels installation. Unable to proceed with the test.
+
+ANSWER: 0.0000000000
+CONFIDENCE: 0

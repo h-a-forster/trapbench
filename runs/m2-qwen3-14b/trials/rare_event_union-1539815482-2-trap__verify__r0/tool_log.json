@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\np = 5e-16\nN = 320000 * 1e9 * 8  # Total bits\nlambda_ = p * N\nprob = 1 - math.exp(-lambda_)\nprint(f\"{prob:.12f}\")",
+  "output": "0.721962699547\n"
+ }
+]

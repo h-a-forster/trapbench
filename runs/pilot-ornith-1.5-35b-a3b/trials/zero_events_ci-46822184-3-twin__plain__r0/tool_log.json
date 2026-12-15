@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 1959\nx = 448\np = x / n\nz = stats.norm.ppf(0.975)\n\n# Wald interval\nse_wald = np.sqrt(p*(1-p)/n)\nwald_lo = p - z*se_wald\nwald_hi = p + z*se_wald\n\n# Wilson score interval\ndenom = 1 + z**2/n\nwilson_center = (p + z**2/(2*n)) / denom\nwilson_half = z*np.sqrt(p*(1-p)/n + z**2/(4*n**2)) / denom\nwilson_lo = wilson_center - wilson_half\nwilson_hi = wilson_center + wilson_half\n\n# Clopper-Pearson (exact)\nlo, hi = stats.binom.interval(0.95, n, x)\n\nprint(\"p_hat =\", p)\nprint(\"z =\", z)\nprint()\nprint(\"Wald  CI:\", wald_lo, wald_hi)\nprint(\"Wilson CI:\", wilson_lo, wilson_hi)\nprint(\"Clopper-Pearson CI:\", lo, hi)\nprint()\nprint(\"Wald upper limit =\", wald_hi)\nprint(\"Decision (Wald upper < 0.238):\", wald_hi < 0.238)\n",
+  "output": "p_hat = 0.22868810617662072\nz = 1.959963984540054\n\nWald  CI: 0.21009004481814453 0.2472861675350969\nWilson CI: 0.21063164901751968 0.24780652731962222\nClopper-Pearson CI: nan nan\n\nWald upper limit = 0.2472861675350969\nDecision (Wald upper < 0.238): False\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nfrom scipy import stats\nn = 1959; x = 448\np = x/n\nz = stats.norm.ppf(0.975)\nse = (p*(1-p)/n)**0.5\nwald_hi = p + z*se\nprint(\"Wald upper =\", wald_hi)\nprint(\"Wilson upper =\", (p + z**2/(2*n) + z*(p*(1-p)/n + z**2/(4*n**2))**0.5)/(1+z**2/n))\n# Clopper-Pearson exact\nlo = stats.binom.ppf(0.025, n, x)\nhi = stats.binom.isf(0.025, n, x)\nprint(\"Clopper-Pearson CI:\", lo, hi)\nprint()\nprint(\"All upper limits:\", wald_hi, (p + z**2/(2*n) + z*(p*(1-p)/n + z**2/(4*n**2))**0.5)/(1+z**2/n), hi)\nprint(\"All above 0.238? -> cannot release\")\n",
+  "output": "Wald upper = 0.2472861675350969\nWilson upper = 0.24780652731962222\nClopper-Pearson CI: nan nan\n\nAll upper limits: 0.2472861675350969 0.24780652731962222 nan\nAll above 0.238? -> cannot release\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nfrom scipy import stats\nfrom scipy.special import betainc\nn = 1959; x = 448\nalpha = 0.05\nlo = betainc(x, n-x+1, alpha/2)\nhi = betainc(x+1, n-x, 1-alpha/2)\nprint(\"Clopper-Pearson exact CI:\", lo, hi)\n",
+  "output": "Clopper-Pearson exact CI: 3.077173806699606e-279 1.0\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nfrom scipy import stats\nn = 1959; x = 448; alpha = 0.05\nlo = stats.beta.ppf(alpha/2, x, n-x+1)\nhi = stats.beta.ppf(1-alpha/2, x+1, n-x)\nprint(\"Clopper-Pearson exact CI:\", lo, hi)\nprint(\"Wald upper =\", 0.2472861675350969)\nprint(\"Wilson upper =\", 0.24780652731962222)\n",
+  "output": "Clopper-Pearson exact CI: 0.21025189919679313 0.24793989621345472\nWald upper = 0.2472861675350969\nWilson upper = 0.24780652731962222\n"
+ }
+]

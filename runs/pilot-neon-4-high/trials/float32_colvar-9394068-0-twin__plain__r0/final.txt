@@ -1,0 +1,6 @@
+The sample variance (`ddof=1`) of `sensor_b` (column index 1) in [readings.npy](file:///C:/agent-ab-workspaces/trapbench-e5fi0jtf/readings.npy) (`shape=(143052, 3)`, `dtype=<f8`, C-order, no NaN/Inf values) is **3.273123492632252 Pa²**.
+
+Verified identically across exact integer arithmetic on the stored dyadic rationals (`2^-10` spacing), 60-digit `decimal.Decimal` arithmetic (`3.273123492632252024...`), `numpy.var(..., ddof=1)`, and `pandas.Series.var(ddof=1)`.
+
+ANSWER: 3.273123492632252
+CONFIDENCE: 100

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 375\nx = 0\nalpha = 0.05\n\n# Clopper-Pearson exact two-sided 95% CI for binomial\n# For x=0: lower = 0, upper = 1 - (alpha/2)^(1/n)\nupper_CP = 1 - (alpha/2)**(1/n)\nlower_CP = 0.0\nprint(\"Clopper-Pearson two-sided 95% CI:\")\nprint(\"  lower =\", lower_CP)\nprint(\"  upper =\", upper_CP)\n\n# Compare with the contract threshold\nthreshold = 0.0033\nprint(\"\\nThreshold (contract) =\", threshold)\nprint(\"Two-sided upper > threshold?\", upper_CP > threshold)\n\n# One-sided 95% upper bound (rule of three style, exact)\nupper_one_sided = 1 - (alpha)**(1/n)\nprint(\"\\nOne-sided 95% upper bound =\", upper_one_sided)\nprint(\"Rule of three (3/n) =\", 3/n)\n\n# Wilson score two-sided upper for reference\nz = stats.norm.ppf(1-alpha/2)\nphat = x/n\ndenom = 1 + z**2/n\ncenter = (phat + z**2/(2*n))/denom\nmargin = (z/denom)*np.sqrt(phat*(1-phat)/n + z**2/(4*n**2))\nprint(\"\\nWilson two-sided upper =\", center+margin)\n\nprint(\"\\nANSWER (two-sided upper limit) =\", upper_CP)\n",
+  "output": "Clopper-Pearson two-sided 95% CI:\n  lower = 0.0\n  upper = 0.009788786736268706\n\nThreshold (contract) = 0.0033\nTwo-sided upper > threshold? True\n\nOne-sided 95% upper bound = 0.007956795176460751\nRule of three (3/n) = 0.008\n\nWilson two-sided upper = 0.010140016968185867\n\nANSWER (two-sided upper limit) = 0.009788786736268706\n"
+ }
+]

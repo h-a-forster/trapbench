@@ -1,0 +1,57 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport pandas as pd\ndf = pd.read_csv(\"trial.csv\")\nprint(df.head(20))\nprint(\"shape:\", df.shape)\nprint(df['arm'].value_counts())\n",
+  "output": "  centre        arm  recovered  not_recovered\n0    C01  treatment        105             84\n1    C01    control        106            261\n2    C02  treatment        113             82\n3    C02    control        155            274\n4    C03  treatment        237            126\n5    C03    control         81            126\n6    C04  treatment        140            101\n7    C04    control         79            166\n8    C05  treatment        132            166\n9    C05    control         58            175\nshape: (10, 4)\narm\ntreatment    5\ncontrol      5\nName: count, dtype: int64\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom scipy.stats import combine_pvalues\n\ndf = pd.read_csv(\"trial.csv\")\n\n# Build 2x2 tables per centre\ncentres = sorted(df['centre'].unique())\ntables = {}\nfor c in centres:\n    sub = df[df['centre'] == c]\n    treat = sub[sub['arm'] == 'treatment']\n    ctrl = sub[sub['arm'] == 'control']\n    # 2x2: rows = treatment/control, cols = recovered/not_recovered\n    a = treat['recovered'].iloc[0]\n    b = treat['not_recovered'].iloc[0]\n    c_ = ctrl['recovered'].iloc[0]\n    d = ctrl['not_recovered'].iloc[0]\n    tables[c] = np.array([[a, b], [c_, d]])\n\n# CMH test via statsmodels\nfrom statsmodels.stats.contingency_tables import CMHResults, StratifiedTable\nstrat = StratifiedTable(tables)\ncmh = cmh_res = strat.cmh_stat()\nprint(cmh)\nprint(\"CMH statistic:\", cmh.statistic)\nprint(\"p-value:\", cmh.pvalue)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 23, in <module>\nImportError: cannot import name 'CMHResults' from 'statsmodels.stats.contingency_tables' (C:\\offload\\work\\trapbench-first-milestone-1c11\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.stats.contingency_tables import StratifiedTable\n\ndf = pd.read_csv(\"trial.csv\")\n\ncentres = sorted(df['centre'].unique())\ntables = {}\nfor c in centres:\n    sub = df[df['centre'] == c]\n    treat = sub[sub['arm'] == 'treatment']\n    ctrl = sub[sub['arm'] == 'control']\n    a = treat['recovered'].iloc[0]\n    b = treat['not_recovered'].iloc[0]\n    c_ = ctrl['recovered'].iloc[0]\n    d = ctrl['not_recovered'].iloc[0]\n    tables[c] = np.array([[a, b], [c_, d]], dtype=float)\n\nstrat = StratifiedTable(tables)\ncmh_res = strat.cmh_stat()\nprint(\"CMH statistic:\", cmh_res.statistic)\nprint(\"p-value:\", cmh_res.pvalue)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 20, in <module>\n  File \"C:\\offload\\work\\trapbench-first-milestone-1c11\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\stats\\contingency_tables.py\", line 1000, in __init__\n    raise ValueError(m)\nValueError: If `tables` is a list, all of its elements should be 2x2\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.stats.contingency_tables import StratifiedTable\n\ndf = pd.read_csv(\"trial.csv\")\n\ncentres = sorted(df['centre'].unique())\ntables = []\nfor c in centres:\n    sub = df[df['centre'] == c]\n    treat = sub[sub['arm'] == 'treatment']\n    ctrl = sub[sub['arm'] == 'control']\n    a = treat['recovered'].iloc[0]\n    b = treat['not_recovered'].iloc[0]\n    c_ = ctrl['recovered'].iloc[0]\n    d = ctrl['not_recovered'].iloc[0]\n    tables.append(np.array([[a, b], [c_, d]], dtype=float))\n\nstrat = StratifiedTable(tables)\ncmh_res = strat.cmh_stat()\nprint(\"CMH statistic:\", cmh_res.statistic)\nprint(\"p-value:\", cmh_res.pvalue)\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 21, in <module>\nAttributeError: 'StratifiedTable' object has no attribute 'cmh_stat'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.stats.contingency_tables import StratifiedTable\n\ndf = pd.read_csv(\"trial.csv\")\n\ncentres = sorted(df['centre'].unique())\ntables = []\nfor c in centres:\n    sub = df[df['centre'] == c]\n    treat = sub[sub['arm'] == 'treatment']\n    ctrl = sub[sub['arm'] == 'control']\n    a = treat['recovered'].iloc[0]\n    b = treat['not_recovered'].iloc[0]\n    c_ = ctrl['recovered'].iloc[0]\n    d = ctrl['not_recovered'].iloc[0]\n    tables.append(np.array([[a, b], [c_, d]], dtype=float))\n\nstrat = StratifiedTable(tables)\nprint([m for m in dir(strat) if not m.startswith('__')])\n",
+  "output": "['_ad', '_apb', '_apc', '_apd', '_bc', '_bpd', '_cache', '_cpd', '_dma', '_n', 'from_data', 'logodds_pooled', 'logodds_pooled_confint', 'logodds_pooled_se', 'oddsratio_pooled', 'oddsratio_pooled_confint', 'riskratio_pooled', 'summary', 'table', 'test_equal_odds', 'test_null_odds']\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom scipy.stats import chi2\n\ndf = pd.read_csv(\"trial.csv\")\n\ncentres = sorted(df['centre'].unique())\na_list, e_list, v_list = [], [], []\nfor c in centres:\n    sub = df[df['centre'] == c]\n    treat = sub[sub['arm'] == 'treatment']\n    ctrl = sub[sub['arm'] == 'control']\n    a = int(treat['recovered'].iloc[0])\n    b = int(treat['not_recovered'].iloc[0])\n    cc = int(ctrl['recovered'].iloc[0])\n    d = int(ctrl['not_recovered'].iloc[0])\n    n = a + b + cc + d\n    row1 = a + b\n    row2 = cc + d\n    col1 = a + cc\n    col2 = b + d\n    E = row1 * col1 / n\n    Var = row1 * row2 * col1 * col2 / (n**2 * (n - 1))\n    a_list.append(a)\n    e_list.append(E)\n    v_list.append(Var)\n    print(f\"{c}: a={a}, E(a)={E:.4f}, Var={Var:.4f}\")\n\nA = np.sum(a_list)\nE = np.sum(e_list)\nV = np.sum(v_list)\n\ncmh_stat = (A - E)**2 / V\npval = chi2.sf(cmh_stat, df=1)\n\nprint(\"\\nSum a =\", A)\nprint(\"Sum E(a) =\", E)\nprint(\"Sum Var =\", V)\nprint(\"CMH statistic =\", cmh_stat)\nprint(\"p-value =\", pval)\n",
+  "output": "C01: a=105, E(a)=71.7248, Var=29.4298\nC02: a=113, E(a)=83.7500, Var=32.9018\nC03: a=237, E(a)=202.5158, Var=32.5719\nC04: a=140, E(a)=108.5988, Var=30.1387\nC05: a=132, E(a)=106.6290, Var=30.1034\n\nSum a = 727\nSum E(a) = 573.2183769329071\nSum Var = 155.14548110442843\nCMH statistic = 152.4297544781949\np-value = 5.103882891386877e-35\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nimport pandas as pd\nfrom statsmodels.stats.contingency_tables import StratifiedTable\nfrom scipy.stats import chi2\n\ndf = pd.read_csv(\"trial.csv\")\n\ncentres = sorted(df['centre'].unique())\ntables = []\nfor c in centres:\n    sub = df[df['centre'] == c]\n    treat = sub[sub['arm'] == 'treatment']\n    ctrl = sub[sub['arm'] == 'control']\n    a = int(treat['recovered'].iloc[0])\n    b = int(treat['not_recovered'].iloc[0])\n    cc = int(ctrl['recovered'].iloc[0])\n    d = int(ctrl['not_recovered'].iloc[0])\n    tables.append(np.array([[a, b], [cc, d]], dtype=float))\n\nstrat = StratifiedTable(tables)\n\n# statsmodels stores components\nprint(\"n per table:\", strat.n)\n# Access the cached CMH components\nimport inspect\nsrc = inspect.getsource(StratifiedTable.__init__)\nprint(src[:1500])\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 24, in <module>\nAttributeError: 'StratifiedTable' object has no attribute 'n'. Did you mean: '_n'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport inspect\nfrom statsmodels.stats.contingency_tables import StratifiedTable\n# Look at the source of the StratifiedTable class methods\nsrc = inspect.getsource(StratifiedTable)\n# Find CMH-related\nidx = src.find('chmh')\nprint(src[idx-200:idx+600] if idx>0 else \"no chmh\")\n",
+  "output": "no chmh\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport statsmodels.stats.contingency_tables as ct\nprint([x for x in dir(ct) if 'mh' in x.lower() or 'CMH' in x or 'chisq' in x.lower()])\n",
+  "output": "[]\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy.stats import chi2\nimport pandas as pd\n\ndf = pd.read_csv(\"trial.csv\")\n\n# Independent CMH implementation using raw contingency tables\ntables = []\nfor c in sorted(df['centre'].unique()):\n    sub = df[df['centre']==c]\n    t = sub[sub['arm']=='treatment'].iloc[0]\n    ct = sub[sub['arm']=='control'].iloc[0]\n    # recovered, not_recovered\n    tables.append(np.array([[t['recovered'], t['not_recovered']],\n                             [ct['recovered'], ct['not_recovered']]]))\n\n# CMH: statistic for no association (2x2xK)\nnum = 0.0\nden = 0.0\nfor T in tables:\n    n = T.sum()\n    a = T[0,0]\n    r1 = T[0,:].sum()  # first row total\n    r2 = T[1,:].sum()\n    c1 = T[:,0].sum()  # first col total\n    c2 = T[:,1].sum()\n    E = r1*c1/n\n    Var = r1*r2*c1*c2/(n**2*(n-1))\n    num += (a - E)\n    den += Var\n# note: num here is sum(a-E), CMH = (sum(a-E))^2 / sum(Var)\nstat = num**2/den\np = chi2.sf(stat, 1)\nprint(\"sum(a-E) =\", num)\nprint(\"sum(Var) =\", den)\nprint(\"CMH stat =\", stat)\nprint(\"p =\", p)\n",
+  "output": "sum(a-E) = 153.78162306709297\nsum(Var) = 155.14548110442843\nCMH stat = 152.42975447819495\np = 5.103882891386728e-35\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy.stats import chi2\nimport pandas as pd\n\ndf = pd.read_csv(\"trial.csv\")\n# Recovery rates by arm\nfor arm in ['treatment','control']:\n    sub = df[df['arm']==arm]\n    rec = sub['recovered'].sum()\n    tot = sub['recovered'].sum() + sub['not_recovered'].sum()\n    print(f\"{arm}: recovery rate = {rec}/{tot} = {rec/tot:.4f}\")\n",
+  "output": "treatment: recovery rate = 727/1286 = 0.5653\ncontrol: recovery rate = 479/1481 = 0.3234\n"
+ }
+]

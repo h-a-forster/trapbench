@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('subscriptions.csv')\nmedian_pandas = df['days'].median()\nprint(f\"Pandas median: {median_pandas}\")\n\n# Using numpy\ndata = np.genfromtxt('subscriptions.csv', delimiter=',', names=True)\nmedian_numpy = np.median(data['days'])\nprint(f\"NumPy median: {median_numpy}\")",
+  "output": "Pandas median: 220.0\nNumPy median: 220.0\n"
+ }
+]

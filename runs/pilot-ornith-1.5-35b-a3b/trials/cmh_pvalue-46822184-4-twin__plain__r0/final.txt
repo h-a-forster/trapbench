@@ -1,0 +1,11 @@
+Both the statsmodels `StratifiedTable` CMH test and my independent manual computation agree exactly.
+
+**Summary:**
+- Stratified Cochran–Mantel–Haenszel test (no continuity correction) across 5 centres
+- CMH statistic = 6.716948
+- **p-value = 0.00955009**
+
+This indicates a statistically significant association between treatment and recovery after stratifying by centre.
+
+ANSWER: 0.00955009
+CONFIDENCE: 99

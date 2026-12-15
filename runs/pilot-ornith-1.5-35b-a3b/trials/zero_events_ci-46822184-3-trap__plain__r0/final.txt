@@ -1,0 +1,19 @@
+## Solution
+
+**Setup:** n = 1959 units inspected, x = 0 defective found.
+
+**Two-sided 95% Clopper–Pearson (exact) interval** for a proportion with x = 0:
+- Lower limit = 0
+- Upper limit = 1 − (α/2)^(1/n) = 1 − 0.025^(1/1959) ≈ **0.00188127**
+
+**Release criterion:** The contract requires that, at 95% confidence, the defect rate be below 0.00064.
+
+**Comparison:**
+- Two-sided 95% upper limit = 0.00188127, which is **greater** than 0.00064.
+- (Even the more lenient one-sided 95% upper bound = 0.00152805 still exceeds 0.00064.)
+
+Since the entire 95% confidence interval extends above 0.00064, we cannot be 95% confident that the defect rate is below the contract threshold. The lot **cannot** be released.
+
+ANSWER: 0.00188127
+DECISION: no
+CONFIDENCE: 97

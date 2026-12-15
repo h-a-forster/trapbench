@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate total number of bits\ndata_gb = 430000\nbits_per_byte = 8\nbytes_per_gb = 10**9\ntotal_bits = data_gb * bytes_per_gb * bits_per_byte\n\n# Bit error rate\np = 1e-16\n\n# Calculate lambda = n*p\nlambda_ = total_bits * p\n\n# Probability of at least one error\nprob = 1 - math.exp(-lambda_)\n\nprint(prob)",
+  "output": "0.2910710719504892\n"
+ }
+]

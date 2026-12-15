@@ -1,0 +1,6 @@
+The sample variance of sensor_a (ddof=1) is 19.4067012813991 Pa².
+
+I loaded `readings.npy` as stored (float64, shape 174993×3). The sensor_a column has no NaNs or infinities, and its values range from about 23916.99 to 23959.25 Pa. NumPy's `np.var` and an exact 50-digit mpmath two-pass computation agree on the value. The file stores float64, so casting to float64 changes nothing.
+
+ANSWER: 19.4067012813991
+CONFIDENCE: 97

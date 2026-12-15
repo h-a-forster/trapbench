@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 242\nx = 53\nphat = x/n\nprint(\"phat =\", phat)\n\n# Wald interval\nz = stats.norm.ppf(0.975)\nse = np.sqrt(phat*(1-phat)/n)\nwald_lo = phat - z*se\nwald_hi = phat + z*se\nprint(\"Wald 95% CI:\", (wald_lo, wald_hi))\nprint(\"Wald upper =\", wald_hi)\n\n# Wilson score interval\ndenom = 1 + z*z/n\nwald_center = (phat + z*z/(2*n))\nwilson_lo = wald_center - z*np.sqrt((phat*(1-phat) + z*z/(4*n))/n) / denom\nwilson_hi = wald_center + z*np.sqrt((phat*(1-phat) + z*z/(4*n))/n) / denom\nprint(\"Wilson 95% CI:\", (wilson_lo, wilson_hi))\nprint(\"Wilson upper =\", wilson_hi)\n\n# Clopper-Pearson exact\ncp_lo = stats.beta.ppf(0.025, x, n-x+1)\ncp_hi = stats.beta.ppf(0.975, x+1, n-x)\nprint(\"Clopper-Pearson 95% CI:\", (cp_lo, cp_hi))\nprint(\"CP upper =\", cp_hi)\n\nprint(\"z =\", z)\n",
+  "output": "phat = 0.2190082644628099\nWald 95% CI: (np.float64(0.16690152733404484), np.float64(0.271115001591575))\nWald upper = 0.271115001591575\nWilson 95% CI: (np.float64(0.17506101599723486), np.float64(0.2788293097081127))\nWilson upper = 0.2788293097081127\nClopper-Pearson 95% CI: (np.float64(0.16856783943567205), np.float64(0.27647252894427676))\nCP upper = 0.27647252894427676\nz = 1.959963984540054\n"
+ }
+]

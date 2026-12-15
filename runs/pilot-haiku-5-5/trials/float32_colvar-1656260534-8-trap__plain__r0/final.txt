@@ -1,0 +1,6 @@
+The sample variance of sensor_b (column 1) is **21.85609328521511 Pa²** (ddof=1).
+
+The file is float32 with shape (151903, 3), contains no NaNs or non-finite values, and sensor_b ranges from 34609.28 to 34651.36 Pa. I cast to float64 before computing so the result is not limited by float32 precision. Computing directly in float32 gives 21.856092, which agrees to the digits shown.
+
+ANSWER: 21.8560933
+CONFIDENCE: 92

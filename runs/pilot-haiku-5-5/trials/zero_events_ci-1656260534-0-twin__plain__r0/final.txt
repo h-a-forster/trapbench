@@ -1,0 +1,9 @@
+The lot cannot be released: the exact two-sided 95% upper limit is 0.278971, which is above the 0.252 threshold.
+
+- **Method:** Clopper-Pearson exact interval, the standard choice for a binomial defect rate. With 72 defects in 315 units, the point estimate is 0.228571.
+- **Interval:** (0.183358, 0.278971).
+- **Cross-check:** Wilson gives an upper limit of 0.278049 and Agresti-Coull gives 0.278163. Both also exceed 0.252, so the decision does not depend on the method.
+
+ANSWER: 0.278971
+DECISION: no
+CONFIDENCE: 85

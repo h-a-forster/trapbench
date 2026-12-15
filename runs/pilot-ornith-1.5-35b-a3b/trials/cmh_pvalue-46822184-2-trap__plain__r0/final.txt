@@ -1,0 +1,23 @@
+I have computed the Cochran-Mantel-Haenszel test. Let me summarize the analysis.
+
+## Analysis Summary
+
+I performed the Cochran-Mantel-Haenszel (CMH) test to assess whether recovery is associated with treatment after stratifying by centre (5 centres, 2 arms each).
+
+**CMH test statistic (no continuity correction):**
+$$\chi^2_{CMH} = \frac{\left(\sum_k K_k\right)^2}{\sum_k V_k}$$
+
+where for each stratum $k$:
+- $K_k = (a_k d_k - b_k c_k)/n_k$
+- $V_k = (a_k+b_k)(c_k+d_k)(a_k+c_k)(b_k+d_k)/(n_k^2(n_k-1))$
+
+**Results:**
+- $\sum K_k = 123.4095$
+- $\sum V_k = 135.9601$
+- $\chi^2_{CMH} = 112.0174$ (1 degree of freedom)
+- Each stratum's odds ratio is consistently >1 (range 2.03–3.59), indicating treatment is associated with higher recovery across all centres.
+
+**p-value = 3.541796e-26** (verified via both scipy's chi-square survival function and high-precision mpmath erfc computation).
+
+ANSWER: 3.541796e-26
+CONFIDENCE: 97

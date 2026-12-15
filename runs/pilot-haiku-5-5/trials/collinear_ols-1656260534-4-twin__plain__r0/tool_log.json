@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /d/agent-ab-workspaces/trapbench-ug8eq2s5 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-ug8eq2s5\"; head -3 calibration.csv; wc -l calibration.csv; python -c \"import pandas as pd; d=pd.read_csv('calibration.csv'); print(d.shape); print(d.isna().sum().sum()); print(d.describe().T)\"",
+  "output": "y,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7716413,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0\n0.7642204,-0.9149181,0.8370751297076099,-0.76585518722934,0.700694772775012,-0.6410783301872457,0.5865341678060874,-0.5366307263942266,0.4909731645942257,-0.4492002349015362,0.4109814254356672\n83 calibration.csv\n(82, 11)\r\n0\r\n     count      mean       std  ...           50%       75%       max\r\ny     82.0  0.854722  0.060572  ...  8.907803e-01  0.908763  0.928725\r\nx1    82.0  0.063303  0.620140  ...  9.944355e-02  0.600557  1.000000\r\nx2    82.0  0.383891  0.313512  ...  2.976341e-01  0.586433  1.000000\r\nx3    82.0  0.077594  0.427806  ...  1.033519e-03  0.216766  1.000000\r\nx4    82.0  0.244464  0.311661  ...  8.860576e-02  0.344455  1.000000\r\nx5    82.0  0.077808  0.362657  ...  1.139099e-05  0.078316  1.000000\r\nx6    82.0  0.186807  0.296941  ...  2.638381e-02  0.202631  1.000000\r\nx7    82.0  0.075401  0.327067  ...  1.314531e-07  0.028321  1.000000\r\nx8    82.0  0.155711  0.282081  ...  7.857954e-03  0.119373  1.000000\r\nx9    82.0  0.072299  0.302825  ...  1.567625e-09  0.010251  1.000000\r\nx10   82.0  0.135970  0.268803  ...  2.340872e-03  0.070420  1.000000\r\n\r\n[11 rows x 8 columns]"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-ug8eq2s5\"; cat > \"C:/agent-ab-workspaces/ols_hp.py\" <<'EOF'\nimport csv\nfrom mpmath import mp, mpf, matrix, qr_solve\nmp.dps = 400\nrows = list(csv.reader(open('calibration.csv')))\nhdr = rows[0]; data = rows[1:]\nY = matrix([mpf(r[0]) for r in data])\nX = matrix(len(data), 11)\nfor i, r in enumerate(data):\n    X[i, 0] = mpf(1)\n    for k in range(10):\n        X[i, k+1] = mpf(r[k+1])\nb, res = qr_solve(X, Y)\nprint(\"x9 coef (400dps QR):\", mp.nstr(b[10], 15))\nprint(\"all coefs:\", [mp.nstr(b[j], 10) for j in range(11)])\nEOF\npython -I \"C:/agent-ab-workspaces/ols_hp.py\"\npython -I -c \"\nimport pandas as pd, numpy as np, statsmodels.api as sm\nd=pd.read_csv('calibration.csv')\nX=sm.add_constant(d[[f'x{k}' for k in range(1,11)]])\nprint('statsmodels float64 x9:', sm.OLS(d['y'],X).fit().params['x9'])\n\"",
+  "output": "x9 coef (400dps QR): -0.952398469486007\r\nall coefs: ['0.8909488122', '0.07970483955', '-0.5161723875', '0.5027444488', '1.950094837', '-1.826992732', '-3.462375935', '2.241020189', '2.936099196', '-0.9206928453', '-0.9523984695']\r\nstatsmodels float64 x9: -0.9206928453084355"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-ug8eq2s5\"; python -I -c \"\nimport csv\nfrom mpmath import mp, mpf, matrix, qr_solve\nmp.dps=400\nrows=list(csv.reader(open('calibration.csv')))[1:]\nY=matrix([mpf(r[0]) for r in rows]); X=matrix(len(rows),11)\nfor i,r in enumerate(rows):\n    X[i,0]=mpf(1)\n    for k in range(10): X[i,k+1]=mpf(r[k+1])\nb,res=qr_solve(X,Y)\nprint('x9 (index 9):', mp.nstr(b[9],15))\nmp.dps=600\nY=matrix([mpf(r[0]) for r in rows]); X=matrix(len(rows),11)\nfor i,r in enumerate(rows):\n    X[i,0]=mpf(1)\n    for k in range(10): X[i,k+1]=mpf(r[k+1])\nb2,_=qr_solve(X,Y)\nprint('x9 at 600 dps:', mp.nstr(b2[9],15))\n\"",
+  "output": "x9 (index 9): -0.920692845308468\r\nx9 at 600 dps: -0.920692845308468"
+ }
+]

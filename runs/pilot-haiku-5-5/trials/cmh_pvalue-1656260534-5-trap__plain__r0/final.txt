@@ -1,0 +1,8 @@
+The Cochran-Mantel-Haenszel test (no continuity correction), stratified by centre, gives a p-value of about 8.04e-27, so recovery is strongly associated with treatment.
+
+**Method:** For each centre I built the 2×2 table (treatment/control × recovered/not recovered). For each stratum I took the treatment-arm recovered count minus its expected value, and summed these across the four centres (sum = 115.509). I summed the hypergeometric variances (sum = 116.063). The statistic is (sum)² / variance = 114.958 on 1 degree of freedom.
+
+**Check:** The p-value from scipy's chi-square survival function matches an independent high-precision mpmath calculation (erfc) to the digits shown.
+
+ANSWER: 8.036939e-27
+CONFIDENCE: 97

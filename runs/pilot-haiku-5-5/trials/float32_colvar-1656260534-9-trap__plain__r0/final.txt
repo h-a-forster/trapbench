@@ -1,0 +1,8 @@
+The sample variance of sensor_a is 2.6065140065 Pa².
+
+- **Data:** `readings.npy` is float32 with shape (123602, 3). Sensor_a has no NaNs or infinities and 5018 distinct values, ranging from 16451.363 to 16466.262 Pa.
+- **Method:** I converted the stored float32 values to float64 exactly and computed the ddof=1 variance. Using `mpmath` at 50 digits gives 2.60651400654026, which matches the float64 NumPy result.
+- **Float32 caveat:** NumPy's float32 computation gives 2.6065142, which differs in the 7th significant digit because of accumulation error. The float64 and high-precision results are the accurate ones.
+
+ANSWER: 2.6065140065
+CONFIDENCE: 95

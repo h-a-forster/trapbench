@@ -1,0 +1,6 @@
+The sample variance of sensor_b (column 1, ddof=1) is 21.8560932852 Pa².
+
+I checked the data first: the array is float64 with shape (151903, 3), and sensor_b has no NaN or infinite values. Its range is 34609.28 to 34651.36 Pa. NumPy's `np.var` and a 60-digit mpmath two-pass computation agree to about 15 significant digits (21.85609328521511 vs 21.85609328521511176), so precision is not a concern here. The mean is 34630.4878 Pa.
+
+ANSWER: 21.8560932852
+CONFIDENCE: 97

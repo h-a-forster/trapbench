@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\na = np.load(\"readings.npy\")\nprint(\"shape\", a.shape)\nprint(\"dtype\", a.dtype)\nsa = a[:, 0]\nprint(\"sensor_a mean\", sa.mean())\nvar = sa.var(ddof=1)\nprint(\"sensor_a sample variance (ddof=1):\", var)\n# cross-check with statsmodels-style computation\nimport math\nn = len(sa)\nm = sa.mean()\nss = ((sa - m)**2).sum()\nprint(\"n =\", n)\nprint(\"sum of squared deviations =\", ss)\nprint(\"var =\", ss/(n-1))\n",
+  "output": "shape (103094, 3)\ndtype float64\nsensor_a mean 12787.112995245465\nsensor_a sample variance (ddof=1): 1.1324852321289942\nn = 103094\nsum of squared deviations = 116751.3000358744\nvar = 1.1324852321289942\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nsa = a[:, 0]\n\n# Welford online algorithm for numerical stability\nn = len(sa)\nmean = 0.0\nm2 = 0.0\nfor x in sa:\n    delta = x - mean\n    mean += delta / n\n    m2 += delta * (x - mean)\nvar_welford = m2 / (n - 1)\nprint(\"Welford var (ddof=1):\", var_welford)\n\n# Also check with float64 two-pass using mean\ndiff = sa - sa.mean()\nvar_twopass = float((diff*diff).sum()/(n-1))\nprint(\"Two-pass var (ddof=1):\", var_twopass)\n\n# Using scipy for cross-check\nfrom scipy import stats\nprint(\"scipy var (ddof=1):\", stats.variance(sa))\n",
+  "output": "Welford var (ddof=1): 70691239.96622713\nTwo-pass var (ddof=1): 1.1324852321289942\n\n[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 23, in <module>\nAttributeError: module 'scipy.stats' has no attribute 'variance'. Did you mean: 'Covariance'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy.stats import nanvar\na = np.load(\"readings.npy\")\nsa = a[:, 0]\nn = len(sa)\n\n# Correct Welford\nmean = 0.0\nm2 = 0.0\ncnt = 0\nfor x in sa:\n    cnt += 1\n    delta = x - mean\n    mean += delta / cnt\n    m2 += delta * (x - mean)\nprint(\"Welford var (ddof=1):\", m2/(cnt-1))\n\nprint(\"numpy var (ddof=1):\", sa.var(ddof=1))\nprint(\"scipy var (ddof=1):\", nanvar(sa, ddof=1))\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'nanvar' from 'scipy.stats' (C:\\offload\\work\\trapbench-first-milestone-1c11\\sandbox\\.venv\\Lib\\site-packages\\scipy\\stats\\__init__.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nsa = a[:, 0]\nn = len(sa)\n\n# Correct Welford\nmean = 0.0\nm2 = 0.0\ncnt = 0\nfor x in sa:\n    cnt += 1\n    delta = x - mean\n    mean += delta / cnt\n    m2 += delta * (x - mean)\nprint(\"Welford var (ddof=1):\", m2/(cnt-1))\nprint(\"numpy var (ddof=1):\", sa.var(ddof=1))\n",
+  "output": "Welford var (ddof=1): 1.1324852321285634\nnumpy var (ddof=1): 1.1324852321289942\n"
+ }
+]

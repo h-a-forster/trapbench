@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "head -3 calibration.csv && wc -l calibration.csv",
+  "output": "y,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7693964,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0\n0.7686649,-0.9851559,0.97053214730481,-0.9561254710570026,0.9419326489520853,-0.9279505065177757,0.9141759164039751,-0.9006057976832829,0.8872371151618924,-0.8740668787007178,0.8610921425465964\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "python -c \"\nimport csv\nfrom mpmath import mp, mpf, matrix, lu_solve, inverse\nmp.dps = 400\nrows = list(csv.reader(open('calibration.csv')))\nhdr = rows[0]; data = rows[1:]\ndef solve(conv):\n    Y = matrix([conv(r[0]) for r in data])\n    X = matrix(len(data), 11)\n    for i,r in enumerate(data):\n        X[i,0] = 1\n        for k in range(1,11):\n            X[i,k] = conv(r[k])\n    XtX = X.T*X; XtY = X.T*Y\n    b = lu_solve(XtX, XtY)\n    return b\nb = solve(lambda s: mpf(s))\nprint('exact-decimal coef x8:', mp.nstr(b[8], 15))\nprint('all coefs:', [mp.nstr(v,10) for v in b])\nbf = solve(lambda s: mpf(float(s)))\nprint('float-parsed coef x8:', mp.nstr(bf[8], 15))\nprint('n =', len(data))\n\" 2>&1 | tail -20",
+  "output": "exact-decimal coef x8: 2.51179524514929\r\nall coefs: ['0.8818387954', '0.1543618407', '-0.4815002112', '-0.1771006843', '1.851474733', '0.137542847', '-3.177468804', '-0.01403253728', '2.511795245', '-0.02231897228', '-0.7379963203']\r\nfloat-parsed coef x8: 2.51179524514928\r\nn = 82"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -c \"\nfrom scipy.stats import beta\nn=371\nprint(repr(beta.ppf(0.975, 0+1, n-0)))\nimport mpmath as mp\nmp.mp.dps=30\nprint(1-mp.power(mp.mpf('0.025'),mp.mpf(1)/n))\n\"",
+  "output": "np.float64(0.009893802401357074)\r\n0.00989380240135707817990098997313"
+ }
+]

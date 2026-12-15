@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.api as sm\n\ndf = pd.read_csv('calibration.csv')\ny = df['y']\nX = df[['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'x9', 'x10']]\nX = sm.add_constant(X)  # Add intercept\n\nmodel = sm.OLS(y, X).fit()\ncoeff_x8 = model.params[8]\n\nprint(f\"{coeff_x8:.10f}\")",
+  "output": "[stderr]\n<stdin>:9: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.\nTraceback (most recent call last):\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 3816, in get_loc\n    return self._engine.get_loc(casted_key)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pandas/_libs/index.pyx\", line 172, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/index.pyx\", line 180, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/index.pyx\", line 671, in pandas._libs.index.StringObjectEngine._check_type\nKeyError: 8\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\series.py\", line 1102, in __getitem__\n    return self._get_value(key)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\series.py\", line 1189, in _get_value\n    loc = self.index.get_loc(label)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 8\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.api as sm\n\ndf = pd.read_csv('calibration.csv')\ny = df['y']\nX = df[['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'x9', 'x10']]\nX = sm.add_constant(X)  # Add intercept\n\nmodel = sm.OLS(y, X).fit()\ncoeff_x8 = model.params['x8']\n\nprint(f\"{coeff_x8:.10f}\")",
+  "output": "0.0052301367\n\n[stderr]\n<stdin>:9: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.\n"
+ }
+]

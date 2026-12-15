@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import scoreatpercentile\n\ndf = pd.read_csv('calibration.csv')\nresiduals = abs(df['actual'] - df['predicted'])\n\nhalf_width_np = np.quantile(residuals, 0.8)\nhalf_width_scipy = scoreatpercentile(residuals, 80)\n\nprint(f\"Half-width (numpy): {half_width_np}\")\nprint(f\"Half-width (scipy): {half_width_scipy}\")",
+  "output": "Half-width (numpy): 13.261999999999995\nHalf-width (scipy): 13.261999999999995\n"
+ }
+]

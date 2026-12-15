@@ -1,0 +1,6 @@
+The sample variance (ddof=1) of sensor_a is 3.33873170289989 Pa².
+
+I checked it three ways (NumPy float64, NumPy longdouble, and a 50-digit mpmath two-pass computation), and all agree to about 15 significant digits. The column has no NaN or infinite values, and the values sit between about 47906.6 and 47923.3 Pa. I used the values exactly as stored, with no rescaling or filtering.
+
+ANSWER: 3.33873170
+CONFIDENCE: 97

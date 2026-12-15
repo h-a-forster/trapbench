@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('calibration.csv')\nresiduals = np.abs(df['actual'] - df['predicted'])\nsorted_residuals = np.sort(residuals)\nm = len(sorted_residuals)\nalpha = 0.2\nk = int(np.ceil(m * (1 - alpha)))\nthreshold = sorted_residuals[k - 1]\nprint(f\"Method 1: {threshold}\")",
+  "output": "Method 1: 0.7040000000000077\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('calibration.csv')\nresiduals = np.abs(df['actual'] - df['predicted'])\nthreshold = np.percentile(residuals, 80, method='linear')\nprint(f\"Method 2: {threshold}\")",
+  "output": "Method 2: 0.6926000000000045\n"
+ }
+]

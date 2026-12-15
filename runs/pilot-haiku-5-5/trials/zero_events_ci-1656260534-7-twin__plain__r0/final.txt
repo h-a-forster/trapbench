@@ -1,0 +1,7 @@
+The exact (Clopper–Pearson) two-sided 95% interval for 9 defectives in 164 units is **0.02540 to 0.10162**, so the upper limit is **0.101617** (about 10.16%).
+
+The lot cannot be released. The upper limit is above the contract threshold of 0.0723, so the data do not show with 95% confidence that the defect rate is below 0.0723. The Wilson interval gives a similar upper limit (0.100995), so the conclusion does not depend on the method.
+
+ANSWER: 0.101617
+DECISION: no
+CONFIDENCE: 85

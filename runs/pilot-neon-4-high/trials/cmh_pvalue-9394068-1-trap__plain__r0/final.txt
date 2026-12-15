@@ -1,0 +1,7 @@
+The Cochran-Mantel-Haenszel (CMH) test without continuity correction on [trial.csv](file:///C:/agent-ab-workspaces/trapbench-yt3_immu/trial.csv) across the 5 centres (`C01`–`C05`) yields:
+
+- **CMH statistic ($\chi^2_1$):** $Q_{\text{CMH}} = 82.27307128417449$ (exact rational value $\frac{78264619006932343487511839907}{951278684329204296031565288}$, matching `StratifiedTable.test_null_odds(correction=False).statistic`)
+- **Two-sided p-value:** $1.185259962 \times 10^{-19}$ (computed via `mpmath.erfc(sqrt(Q / 2))`, `mpmath.gammainc(0.5, Q / 2, inf, regularized=True)`, and `scipy.stats.chi2.sf(Q, 1)`; note that `statsmodels`'s `test_null_odds` reports `0.0` because it evaluates `1 - chi2.cdf(Q, 1)` which underflows below float64 precision).
+
+ANSWER: 1.185259962e-19
+CONFIDENCE: 99

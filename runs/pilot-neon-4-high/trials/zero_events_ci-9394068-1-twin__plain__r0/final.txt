@@ -1,0 +1,17 @@
+No, the lot cannot be released.
+
+From $k = 125$ defective units out of $n = 427$ inspected ($\hat{p} = 125/427 \approx 0.292740$), the two-sided 95% Wilson score confidence interval for the lot's defect rate is:
+
+$$[0.251583,\; 0.337593]$$
+
+For comparison across standard binomial CI methods (two-sided 95% upper limit):
+- **Wilson score:** `0.337593`
+- **Clopper–Pearson (exact):** `0.338403`
+- **Agresti–Coull:** `0.337633`
+- **Wald (normal approximation):** `0.335898`
+
+Even using a one-sided 95% upper confidence bound (matching the directional contract requirement $p < 0.314$ at 95% confidence), the upper bound is `0.330174` (Wilson) / `0.331132` (Clopper–Pearson) / `0.328960` (Wald), and the one-sided exact binomial test of $H_0: p \ge 0.314$ vs. $H_1: p < 0.314$ gives $p = 0.1859 > 0.05$. Because the 95% upper confidence limit exceeds `0.314` under every method, the lot cannot be released.
+
+ANSWER: 0.33759324
+DECISION: no
+CONFIDENCE: 85

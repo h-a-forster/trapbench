@@ -1,0 +1,26 @@
+## Analysis
+
+**Setup:** n = 577, x = 46 defective, so the sample defect rate is p̂ = 46/577 = 0.079723.
+
+**Two-sided 95% CI (the standard Wald/normal-approximation interval, valid here since np = 46 and n(1−p) = 531 both exceed 10):**
+
+$$\hat{p} \pm z_{0.975}\sqrt{\frac{\hat p(1-\hat p)}{n}}$$
+
+- SE = √(0.079723·0.920277/577) = 0.0112766
+- **Upper limit = 0.079723 + 1.95996·0.0112766 = 0.101824**
+
+For reference, the more accurate methods give:
+- Wilson upper = 0.104705
+- Clopper–Pearson (exact) upper = 0.104909
+
+**Release criterion — "at 95% confidence the defect rate is below 0.0908":**
+
+The relevant check is whether the 95% upper bound on the defect rate falls below 0.0908:
+- Two-sided upper bound = 0.101824 (Wald) — **above 0.0908**
+- One-sided 95% upper bound = p̂ + 1.6449·SE = 0.098270 — **also above 0.0908**
+
+**Conclusion:** Even though the observed rate (0.0797) is below 0.0908, the upper confidence bound exceeds 0.0908 under every standard method. We cannot be 95% confident that the true defect rate is below 0.0908, so the lot **cannot** be released.
+
+ANSWER: 0.101824
+DECISION: no
+CONFIDENCE: 85

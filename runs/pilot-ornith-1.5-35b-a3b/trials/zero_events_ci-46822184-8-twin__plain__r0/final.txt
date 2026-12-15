@@ -1,0 +1,19 @@
+## Analysis
+
+**Point estimate:** p̂ = 243/1648 = 0.147451
+
+**Wald 95% CI** (normal approximation, standard for large samples):
+- Upper limit = p̂ + z·√(p̂(1−p̂)/n) = 0.164569
+
+For reference, all three common methods agree on the conclusion:
+- Wald upper limit: **0.164569**
+- Wilson upper limit: 0.165389
+- Clopper–Pearson (exact) upper limit: 0.165499
+
+**Contract check:** The lot is releasable only if, at 95% confidence, the defect rate is below 0.156. The upper confidence limit (≈0.1646) **exceeds 0.156**, so we cannot be 95% confident the defect rate is below the threshold.
+
+**DECISION: Cannot release.**
+
+ANSWER: 0.164569
+DECISION: no
+CONFIDENCE: 97

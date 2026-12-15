@@ -1,0 +1,6 @@
+The Cochran-Mantel-Haenszel test, stratified by centre and without continuity correction, gives χ² = 11.0936 on 1 degree of freedom, so **p ≈ 0.000866263** (two-sided).
+
+I computed the statistic directly from the 2×2 table in each of the six centres, and statsmodels' `StratifiedTable` gave the same value. The pooled Mantel-Haenszel odds ratio for recovery on treatment versus control is about 1.27, so the association is in the direction of the new treatment.
+
+ANSWER: 0.000866262
+CONFIDENCE: 92

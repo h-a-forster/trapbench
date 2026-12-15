@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\narr = np.load(\"readings.npy\")\nprint(\"shape:\", arr.shape)\nprint(\"dtype:\", arr.dtype)\n\nsensor_c = arr[:, 2]\nvar_c = np.var(sensor_c, ddof=1)\nprint(\"sample variance of sensor_c (ddof=1):\", var_c)\nprint(\"repr:\", repr(var_c))\n",
+  "output": "shape: (154118, 3)\ndtype: float64\nsample variance of sensor_c (ddof=1): 6.62380469386364\nrepr: np.float64(6.62380469386364)\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy import stats\n\narr = np.load(\"readings.npy\")\nc = arr[:, 2]\n\n# Method 1: numpy\nv_np = np.var(c, ddof=1)\n\n# Method 2: scipy\nv_sc = stats.variance(c, ddof=1)\n\n# Method 3: manual with mean subtraction\nm = c.mean()\nv_manual = ((c - m)**2).sum() / (len(c) - 1)\n\nprint(\"numpy:\", v_np)\nprint(\"scipy:\", v_sc)\nprint(\"manual:\", v_manual)\nprint(\"n:\", len(c))\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\nAttributeError: module 'scipy.stats' has no attribute 'variance'. Did you mean: 'Covariance'?\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\n\narr = np.load(\"readings.npy\")\nc = arr[:, 2]\n\n# numpy\nv_np = np.var(c, ddof=1)\n\n# manual with mean subtraction (Bessel-corrected)\nm = c.mean()\nv_manual = ((c - m)**2).sum() / (len(c) - 1)\n\n# high-precision using Python floats via math\nimport math\nvals = [float(x) for x in c]\nmm = sum(vals) / len(vals)\nv_mp = sum((x - mm)**2 for x in vals) / (len(vals) - 1)\n\nprint(\"n:\", len(c))\nprint(\"numpy:\", v_np)\nprint(\"manual:\", v_manual)\nprint(\"mp:\", v_mp)\n",
+  "output": "n: 154118\nnumpy: 6.62380469386364\nmanual: 6.62380469386364\nmp: 6.62380469386364\n"
+ }
+]

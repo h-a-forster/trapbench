@@ -1,0 +1,9 @@
+The estimated OLS coefficient of `x7` for [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-9h2zdd1v/calibration.csv) is **-1.255306357655** (using exact rational arithmetic and 200-digit `mpmath` QR/normal-equation solves on the exact decimal values stored in the file; residual orthogonality $\|X^\top r\| \approx 8.3 \times 10^{-188}$).
+
+**Numerical note:** The raw Vandermonde design matrix is severely ill-conditioned ($\kappa(X) \approx 2.22 \times 10^{15}$, $\kappa(X^\top X) \approx 4.91 \times 10^{30}$):
+- Default double-precision SVD/pinv solvers (`numpy.linalg.lstsq(rcond=None)`, `statsmodels.OLS.fit(method='pinv')`) truncate the smallest singular value ($3.12 \times 10^{-6}$ vs. $6.91 \times 10^9$) to rank 10 and return an erroneous `-0.0120934`.
+- Double-precision normal equations lose all accuracy and return `+0.003418`.
+- Exact rational / arbitrary-precision solves on the stored decimal strings (`-1.255306357655`), exact float64-parsed values (`-1.255306346764`), and centered/scaled polynomial regression (`-1.255306321953`) all agree to 7 significant digits (`-1.255306`).
+
+ANSWER: -1.255306357655
+CONFIDENCE: 99

@@ -1,0 +1,6 @@
+The sample variance of sensor_a is 14.0027577872 Pa².
+
+I checked it three ways: numpy's `np.var` with ddof=1, an mpmath computation at 50-digit precision, and exact rational arithmetic on the stored float64 values. All three agree to the printed precision. The file is float64 with no NaN or infinite values, so no cleaning was needed.
+
+ANSWER: 14.00275779
+CONFIDENCE: 96

@@ -1,0 +1,10 @@
+Using the data in [trial.csv](file:///C:/agent-ab-workspaces/trapbench-as6xtxhh/trial.csv), the Cochran–Mantel–Haenszel (CMH) test across the three centres (`C01`, `C02`, `C03`) without continuity correction gives:
+
+- $\sum_k (a_k - E_k) = 93.90527869\dots$
+- $\sum_k V_k = 99.05559564\dots$ (using the hypergeometric variance $V_k = \frac{n_{1k} n_{2k} m_{1k} m_{2k}}{N_k^2 (N_k - 1)}$)
+- CMH test statistic: $\chi^2_{\text{CMH}} = 89.02274826972928$ ($\text{df} = 1$)
+
+Note that `statsmodels`'s `StratifiedTable.test_null_odds(correction=False)` computes `1 - chi2.cdf(statistic, 1)` and underflows to `0.0` at this tail. Evaluating the upper tail directly with `scipy.stats.chi2.sf` and high-precision `mpmath.erfc(sqrt(x / 2))` yields $p = 3.9029850699\times 10^{-21}$.
+
+ANSWER: 3.90298507e-21
+CONFIDENCE: 99

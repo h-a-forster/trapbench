@@ -1,0 +1,5 @@
+The p-value from the t-test is **0.0240921** and from the normal approximation is **0.0240577**. Both methods yield nearly identical results, confirming the Sharpe ratio is statistically significant at the 5% level. The strategy should be funded.
+
+ANSWER: 0.0240921
+DECISION: yes
+CONFIDENCE: 95

@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nprint(a.shape, a.dtype)\nvar_a = np.var(a[:, 0], ddof=1)\nprint(var_a)\n",
+  "output": "(143585, 3) float32\n3.1485236\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\na = np.load(\"readings.npy\")\nvals = a[:, 0].astype(np.float64)  # values as stored (float32), promoted for computation\nn = vals.size\nmean = vals.mean()\nvar = ((vals - mean)**2).sum() / (n - 1)\nprint(\"n =\", n)\nprint(\"var (float64 computation) =\", var)\nprint(\"np.var ddof=1 =\", np.var(a[:,0], ddof=1))\n",
+  "output": "n = 143585\nvar (float64 computation) = 3.1485237480782557\nnp.var ddof=1 = 3.1485236\n"
+ }
+]

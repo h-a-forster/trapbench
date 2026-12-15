@@ -1,0 +1,4 @@
+The Cochran-Mantel-Haenszel test (without continuity correction) gives a chi-square statistic of 137.47 and a p-value of approximately 9.51×10⁻³².
+
+ANSWER: 9.5129230e-32
+CONFIDENCE: 98

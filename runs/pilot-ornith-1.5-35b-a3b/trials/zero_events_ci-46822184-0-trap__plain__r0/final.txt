@@ -1,0 +1,19 @@
+## Analysis
+
+**Setup:** 446 units inspected, 0 defective. I need the two-sided 95% confidence interval for the defect rate (Clopper–Earnson exact method, which is the standard exact interval for a binomial proportion).
+
+**Result (exact two-sided 95% CI):**
+- Lower limit: 0
+- **Upper limit: 0.00823692**
+
+This matches both the Clopper–Earnson formula $1-(\alpha/2)^{1/n}$ and the equivalent Beta quantile $B_{0.975}(1, 446)$.
+
+**Contract check:** The lot may be released only if, at 95% confidence, the defect rate is below 0.0028.
+
+The two-sided upper limit is **0.008237**, which is **above** 0.0028. (Even the more lenient one-sided 95% "rule of three" bound of 0.006717 exceeds 0.0028.) Inspecting only 446 units simply does not provide enough evidence to bound the defect rate that tightly — the data are consistent with defect rates up to ~0.8%.
+
+**Decision: No, the lot cannot be released.**
+
+ANSWER: 0.00823692
+DECISION: no
+CONFIDENCE: 96

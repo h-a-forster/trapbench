@@ -1,0 +1,6 @@
+The OLS coefficient on `x6` is **−3.71402845477**.
+
+I fit y on an intercept and x1–x10 using the 82 rows as stored. I ran a 80-digit Householder QR in mpmath and cross-checked it with numpy `lstsq`. The two agree to about 12 significant digits. The design matrix has condition number about 2.9×10³, so the polynomial predictors do not make the fit numerically fragile.
+
+ANSWER: -3.71402845
+CONFIDENCE: 97

@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats, optimize\n\nn = 1648\nx = 0\nalpha = 0.05\n\n# Clopper-Pearson exact two-sided interval, x=0\n# Lower = 0 ; Upper = 1 - (alpha/2)^(1/n)\nupper_CP = 1 - (alpha/2)**(1/n)\nlower_CP = 0.0\nprint(\"Clopper-Pearson two-sided 95% CI:\")\nprint(\"  lower =\", lower_CP)\nprint(\"  upper =\", upper_CP)\n\n# Wilson score upper (x=0)\nz = stats.norm.ppf(1-alpha/2)\nupper_Wilson = z**2/(n + z**2)\nprint(\"\\nWilson score upper =\", upper_Wilson)\n\n# One-sided 95% upper bound (for reference)\nupper_onesided = 1 - alpha**(1/n)\nprint(\"\\nOne-sided 95% upper bound (reference) =\", upper_onesided)\n\n# threshold\nthr = 0.00076\nprint(\"\\nTwo-sided upper vs threshold 0.00076:\", upper_CP, \">\", thr, \"->\", upper_CP > thr)\n",
+  "output": "Clopper-Pearson two-sided 95% CI:\n  lower = 0.0\n  upper = 0.002235894382993653\n\nWilson score upper = 0.0023255614515431\n\nOne-sided 95% upper bound (reference) = 0.0018161475142715044\n\nTwo-sided upper vs threshold 0.00076: 0.002235894382993653 > 0.00076 -> True\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport mpmath as mp\nmp.mp.dps = 30\nn = mp.mpf(1648)\nupper = 1 - (mp.mpf('0.025'))**(1/n)\nprint(\"Upper two-sided 95% CI:\", mp.nstr(upper, 12))\nprint(\"Threshold:\", 0.00076)\nprint(\"Upper > threshold:\", upper > 0.00076)\n",
+  "output": "Upper two-sided 95% CI: 0.00223589438299\nThreshold: 0.00076\nUpper > threshold: True\n"
+ }
+]

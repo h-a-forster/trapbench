@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration.models import KaplanMeierFitter\n\ndf = pd.read_csv('subscriptions.csv')\nkmf = KaplanMeierFitter()\nkmf.fit(durations=df['days'], event_observed=df['cancelled'] == 1)\nmedian = kmf.median_survival_time\nprint(f\"Estimated median: {median}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.duration.models'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import KaplanMeierEstimator\n\ndf = pd.read_csv('subscriptions.csv')\nkmf = KaplanMeierEstimator()\nkmf.fit(df['days'], df['cancelled'])\nmedian = kmf.median_survival_time\nprint(f\"Estimated median: {median}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'KaplanMeierEstimator' from 'scipy.stats' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\scipy\\stats\\__init__.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration.hazards import KaplanMeierFitter\n\ndf = pd.read_csv('subscriptions.csv')\nkmf = KaplanMeierFitter()\nkmf.fit(durations=df['days'], event_observed=df['cancelled'] == 1)\nmedian = kmf.median_survival_time\nprint(f\"Estimated median: {median}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.duration.hazards'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('subscriptions.csv')\ndf_sorted = df.sort_values('days')\ngroups = df_sorted.groupby('days')\n\nsurvival_prob = 1.0\nat_risk = len(df_sorted)\nmedian_time = None\n\nfor day, group in groups:\n    events = group['cancelled'].sum()\n    survival_prob *= (1 - events / at_risk)\n    at_risk -= events\n    if survival_prob <= 0.5 and median_time is None:\n        median_time = day\n        break\n\nif median_time is None:\n    median_time = df_sorted['days'].iloc[-1]\n\nprint(f\"Estimated median: {median_time}\")",
+  "output": "Estimated median: 401\n"
+ }
+]

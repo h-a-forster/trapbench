@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "created": "2026-11-21T11:06:27Z",
+  "seed": 2087194475,
+  "families": [
+    "float32_colvar",
+    "cmh_pvalue",
+    "collinear_ols",
+    "zero_events_ci"
+  ],
+  "instances": 5,
+  "arms": [
+    "plain"
+  ],
+  "repeats": 1,
+  "backend": {
+    "backend": "openai-chat",
+    "base_url": "http://127.0.0.1:8093/v1",
+    "model": "qwen3-14b-q4km",
+    "max_steps": 16,
+    "max_tokens": null,
+    "sampling": {},
+    "server_models": [
+      "qwen3-14b-q4km"
+    ]
+  },
+  "sandbox": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "statsmodels": "0.15.0",
+    "mpmath": "1.4.1"
+  }
+}

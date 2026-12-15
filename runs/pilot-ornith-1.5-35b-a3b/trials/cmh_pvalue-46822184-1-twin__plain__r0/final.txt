@@ -1,0 +1,6 @@
+The CMH test statistic is essentially zero (X² ≈ 0.0174), which makes sense: within-centre recovery-rate differences partially cancel out (C01 and C03 favor treatment, C02 and C04 are near-null), leaving no net conditional association. The p-value is confirmed identically by two independent implementations.
+
+The Cochran-Mantel-Haenszel test (no continuity correction) for association between recovery and treatment, stratified by centre, yields p ≈ 0.895.
+
+ANSWER: 0.894997
+CONFIDENCE: 97

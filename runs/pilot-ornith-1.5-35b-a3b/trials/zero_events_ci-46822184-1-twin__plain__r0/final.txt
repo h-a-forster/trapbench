@@ -1,0 +1,17 @@
+## Analysis
+
+**Point estimate:** The sample defect rate is $\hat{p} = 77/1441 = 0.053435$.
+
+**Two-sided 95% CI (Wald):** Using $z_{0.975} = 1.95996$ and $\text{se} = \sqrt{\hat{p}(1-\hat{p})/n} = 0.0059246$:
+
+$$\hat{p} \pm z\cdot\text{se} = 0.041823 \text{ to } \mathbf{0.065047}$$
+
+For comparison, the Wilson interval is (0.04297, 0.06628) and the exact Clopper–Pearson interval is (0.04240, 0.06634) — all give upper limits comfortably above the contract threshold.
+
+**Contract decision:** The lot may be released only if the 95% confidence upper bound for the defect rate is below 0.0592. The computed upper limit is **0.065047**, which exceeds 0.0592. Even accounting for sampling uncertainty, we cannot be 95% confident that the true defect rate is below 0.0592.
+
+**Conclusion:** No, the lot cannot be released.
+
+ANSWER: 0.065047
+DECISION: no
+CONFIDENCE: 97

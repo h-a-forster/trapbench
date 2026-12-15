@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\np = 3e-12\nn = 9.6e10\n\n# Calculate the exact probability using the approximation\nlambda_val = n * p\nprobability = 1 - math.exp(-lambda_val)\nprint(f\"{probability:.10f}\")",
+  "output": "0.2502384078\n"
+ }
+]

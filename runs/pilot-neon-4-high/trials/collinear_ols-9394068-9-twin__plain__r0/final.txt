@@ -1,0 +1,4 @@
+Fitting the ordinary least squares regression of `y` on an intercept and `x1`..`x10` using the values stored in [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-kz117wn9/calibration.csv) (82 observations, $\kappa(X) \approx 2950.84$) yields an estimated coefficient for `x10` of **-1.0764548678532343** (verified across `statsmodels.OLS`, `scipy.linalg.qr`, `numpy.linalg.lstsq`, and 100-digit `mpmath` arithmetic with $\max |X^\top (y - X\hat\beta)| \approx 5.6 \times 10^{-100}$).
+
+ANSWER: -1.0764548678532343
+CONFIDENCE: 99

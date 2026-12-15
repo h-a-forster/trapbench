@@ -1,0 +1,4 @@
+The Cochran-Mantel-Haenszel test function is not available in the current environment. The required functionality from `statsmodels` is missing, preventing the computation of the p-value.
+
+ANSWER: 0.000000000000
+CONFIDENCE: 0

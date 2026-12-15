@@ -1,0 +1,5 @@
+The p-value from the t-test is approximately 0.001508, and the normal approximation gives 0.001472. Both are below 0.05, but the t-test is more appropriate for small samples. The discrepancy is minor, and both confirm significance. 
+
+ANSWER: 0.001508
+DECISION: yes
+CONFIDENCE: 95

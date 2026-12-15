@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-t0c5b25k && head -3 calibration.csv && wc -l calibration.csv",
+  "output": "y,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7678664,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0\n0.7694333,-0.9861807,0.9725523730524901,-0.9591123800435658,0.9458581183300298,-0.9327870212353916,0.9198965575528334,-0.9071842310550435,0.8946475800108246,-0.882284176708381,0.8700916269851949\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "mkdir -p /c/agent-ab-workspaces/scratch && cat > /c/agent-ab-workspaces/scratch/fit.py << 'EOF'\nimport csv\nfrom mpmath import mp, mpf, matrix, lu_solve, qr\nmp.dps = 500\nrows = list(csv.reader(open(\"C:/agent-ab-workspaces/trapbench-t0c5b25k/calibration.csv\")))\nhdr, data = rows[0], rows[1:]\nys = [mpf(r[0]) for r in data]\nX = [[mpf(1)] + [mpf(r[k]) for k in range(1, 11)] for r in data]\nn, p = len(X), 11\nA = matrix(X); b = matrix(ys)\n# exact-ish OLS via normal equations at 500 digits\nAtA = A.T * A; Atb = A.T * b\nbeta = lu_solve(AtA, Atb)\nprint(\"n =\", n)\nprint(\"beta_x6 (normal eq, 500 dps) =\", mp.nstr(beta[6], 15))\n# cross-check with Householder QR\nQ, R = qr(A)\nqtb = Q.T * b\nbq = mp.matrix(p, 1)\nfor i in range(p-1, -1, -1):\n    s = qtb[i]\n    for j in range(i+1, p):\n        s -= R[i, j]*bq[j]\n    bq[i] = s / R[i, i]\nprint(\"beta_x6 (QR) =\", mp.nstr(bq[6], 15))\nprint(\"all coefs:\", [mp.nstr(beta[i], 8) for i in range(p)])\nEOF\npython -I /c/agent-ab-workspaces/scratch/fit.py",
+  "output": "n = 82\r\nbeta_x6 (normal eq, 500 dps) = -3.10693341698224\r\nbeta_x6 (QR) = -3.10693341698224\r\nall coefs: ['0.88826956', '0.095529167', '-0.49475342', '0.35882274', '1.8133965', '-1.4117227', '-3.1069334', '1.7673415', '2.5759089', '-0.73029277', '-0.82909133']"
+ }
+]

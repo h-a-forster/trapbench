@@ -1,0 +1,11 @@
+I'm checking the installed Python environment and package versions before inspecting the CMH calculation.
+Running the Cochran-Mantel-Haenszel calculations and inspecting `StratifiedTable`.
+The Cochran–Mantel–Haenszel test (without continuity correction) on [trial.csv](file:///C:/agent-ab-workspaces/trapbench-2f5nbvgg/trial.csv), stratified across the 5 centres (`C01`–`C05`), gives:
+
+- **CMH $\chi^2_1$ statistic:** `8.21634175`
+- **Two-sided p-value:** `0.0041514807`
+
+(Verified both via `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)` and directly from the hypergeometric-variance CMH formula $\left(\sum_k (a_k - E_k)\right)^2 / \sum_k V_k$ with $V_k = \frac{n_{1k} n_{2k} m_{1k} m_{2k}}{N_k^2(N_k - 1)}$ in 50-digit `mpmath` arithmetic.)
+
+ANSWER: 0.0041514807
+CONFIDENCE: 98

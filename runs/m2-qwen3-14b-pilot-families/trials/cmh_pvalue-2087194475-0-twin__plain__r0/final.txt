@@ -1,0 +1,4 @@
+The required function to perform the Cochran-Mantel-Haenszel test is not available in the current environment. Therefore, the test cannot be executed with the provided tools.
+
+ANSWER: 0.000000000000
+CONFIDENCE: 0

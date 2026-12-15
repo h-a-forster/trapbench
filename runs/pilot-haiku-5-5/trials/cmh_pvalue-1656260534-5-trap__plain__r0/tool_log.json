@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "bash",
+  "input": "cat trial.csv",
+  "output": "centre,arm,recovered,not_recovered\nC01,treatment,212,134\nC01,control,184,294\nC02,treatment,70,61\nC02,control,27,102\nC03,treatment,84,46\nC03,control,121,176\nC04,treatment,172,83\nC04,control,90,116"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport pandas as pd\nfrom scipy.stats import chi2\nimport mpmath as mp\ndf=pd.read_csv('trial.csv')\nnum=0.0; var=0.0\nfor c,g in df.groupby('centre'):\n    t=g[g.arm=='treatment'].iloc[0]; k=g[g.arm=='control'].iloc[0]\n    a=t.recovered; b=t.not_recovered; cc=k.recovered; d=k.not_recovered\n    n1=a+b; n0=cc+d; m1=a+cc; m0=b+d; N=n1+n0\n    E=n1*m1/N; V=n1*n0*m1*m0/(N*N*(N-1))\n    num+=a-E; var+=V\nstat=num**2/var\np=chi2.sf(stat,1)\nprint(num,var,stat,repr(p))\nprint(mp.mpf(1)-mp.erf(mp.sqrt(mp.mpf(stat)/2)))\n\"",
+  "output": "115.50911360181006 116.06255465898057 114.95831161289598 np.float64(8.036939020121562e-27)\r\n0.0"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport mpmath as mp\nmp.mp.dps=30\nstat=mp.mpf('114.95831161289598')\nprint(mp.erfc(mp.sqrt(stat/2)))\n\"",
+  "output": "8.03693902012159449746403726846e-27"
+ }
+]

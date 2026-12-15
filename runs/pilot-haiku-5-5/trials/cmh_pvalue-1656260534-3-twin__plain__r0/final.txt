@@ -1,0 +1,8 @@
+The Cochran-Mantel-Haenszel test, without continuity correction, gives a p-value of about 0.000199 (χ² = 13.839 on 1 df). Recovery is associated with treatment across the four centres.
+
+I computed it two ways, statsmodels' `StratifiedTable` and a hand-written version of the CMH formula, and they agree to about 14 significant figures. My first hand-written version had a bug in the column-total term, which I fixed before getting the agreeing result. The pooled Mantel-Haenszel odds ratio is about 1.39.
+
+The script is in `C:\agent-ab-workspaces\cmh_script\cmh.py`, outside the trial data folder.
+
+ANSWER: 0.000199123249
+CONFIDENCE: 97

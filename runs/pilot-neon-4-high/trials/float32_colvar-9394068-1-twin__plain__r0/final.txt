@@ -1,0 +1,7 @@
+The sample variance (`ddof=1`) of `sensor_b` (column index 1) in [readings.npy](file:///C:/agent-ab-workspaces/trapbench-d4tk7tq1/readings.npy) (`shape=(134880, 3)`, `dtype=float64`, no `NaN` or `Inf` values) is:
+
+- Exact rational value (via `Fraction.from_float`): `28096831272831719 / 4769049351290880`
+- Decimal value: `5.891495181367017244... Pa^2` (matches `mpmath` at 80 digits and `numpy.var(ddof=1)` at `5.891495181367016`)
+
+ANSWER: 5.89149518137
+CONFIDENCE: 100

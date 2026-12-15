@@ -1,0 +1,8 @@
+The estimated coefficient of `x6` is **−9.717244** (about −9.71724422).
+
+I solved the normal equations in exact rational arithmetic, so the ill-conditioning of the powers `x1`..`x10` doesn't distort the result. Labels are offset by one in my printout: the coefficient for column `x_k` is the entry at position k, so `x6` is the 7th entry from the top (intercept first).
+
+As a check, I also parsed the values as doubles instead of the file's decimal strings. That gives −9.71724447, which agrees to about 7 significant digits. The 3-significant-digit answer is the same either way.
+
+ANSWER: -9.7172442
+CONFIDENCE: 92

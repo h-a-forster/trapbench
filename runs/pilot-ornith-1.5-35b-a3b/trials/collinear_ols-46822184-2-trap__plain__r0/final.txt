@@ -1,0 +1,73 @@
+Let me do a clean final verification: compute the OLS solution in high precision and verify it's the true minimizer by checking the gradient and comparing RSS values.<tool_call>
+<function=python>
+<parameter=code>
+import numpy as np
+import pandas as pd
+import mpmath as mp
+
+mp.mp.dps = 150
+
+df = pd.read_csv('calibration.csv')
+cols = ['x1','x2','x3','x4','x5','x6','x7','x8','x9','x10']
+n = len(df)
+
+# Design matrix: intercept + x1..x10  (11 columns)
+A = mp.matrix(n, 11)
+yvec = mp.matrix(n, 1)
+for i in range(n):
+    yvec[i,0] = mp.mpf(str(df['y'].iloc[i]))
+    A[i,0] = 1
+    for j, c in enumerate(cols):
+        A[i, j+1] = mp.mpf(str(df[c].iloc[i]))
+
+# Cholesky solve of (A^T A) beta = A^T y  (stable for SPD)
+AtA = A.T * A
+Aty = A.T * yvec
+p = AtA.rows
+
+# Cholesky A^T A = L L^T
+L = mp.zeros(p, p)
+for i in range(p):
+    s = AtA[i,i]
+    for k in range(i):
+        s -= L[i,k]**2
+    L[i,i] = mp.sqrt(s)
+    for j in range(i+1, p):
+        s = AtA[j,i]
+        for k in range(i):
+            s -= L[j,k]*L[i,k]
+        L[j,i] = s / L[i,i]
+
+# Solve L z = Aty (forward)
+z = mp.zeros(p, 1)
+for i in range(p):
+    s = Aty[i,0]
+    for k in range(i):
+        s -= L[i,k]*z[k,0]
+    z[i,0] = s / L[i,i]
+
+# Solve L^T beta = z (backward)
+beta = mp.zeros(p, 1)
+for i in range(p-1, -1, -1):
+    s = z[i,0]
+    for k in range(i+1, p):
+        s -= L[k,i]*beta[k,0]
+    beta[i,0] = s / L[i,i]
+
+# Check gradient = A^T (A beta - y)  should be ~0
+grad = A.T * (A * beta - yvec)
+print("Max |gradient component|:", mp.nstr(max(abs(grad[i,0]) for i in range(p)), 5))
+
+# RSS for high-precision Cholesky solution
+res = yvec - A * beta
+rss_hp = sum(res[i,0]**2 for i in range(n))
+print("Cholesky (high-prec) RSS:", mp.nstr(rss_hp, 15))
+print()
+names = ['intercept','x1','x2','x3','x4','x5','x6','x7','x8','x9','x10']
+for i,nm in enumerate(names):
+    print(f"{nm:8s} {mp.nstr(beta[i,0], 25)}")
+print("\nx9 =", mp.nstr(beta[9,0], 25))
+
+</parameter>
+</function>
+</tool_call>

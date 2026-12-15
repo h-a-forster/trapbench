@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "bash",
+  "input": "cat trial.csv",
+  "output": "centre,arm,recovered,not_recovered\nC01,treatment,108,58\nC01,control,161,211\nC02,treatment,183,175\nC02,control,130,290\nC03,treatment,208,109\nC03,control,195,193\nC04,treatment,140,142\nC04,control,120,295\nC05,treatment,183,87\nC05,control,193,252"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport pandas as pd\nfrom statsmodels.stats.contingency_tables import StratifiedTable\ndf=pd.read_csv('trial.csv')\ntabs=[]\nfor c,g in df.groupby('centre',sort=False):\n    t=g.set_index('arm')\n    a=t.loc['treatment','recovered']; b=t.loc['treatment','not_recovered']\n    cc=t.loc['control','recovered']; d=t.loc['control','not_recovered']\n    tabs.append([[a,b],[cc,d]])\nst=StratifiedTable(tabs)\nr=st.test_null_odds(correction=False)\nprint(r)\nprint(st.oddsratio_pooled, st.logodds_pooled)\n\"",
+  "output": "pvalue      0.0\r\nstatistic   139.20936553494695\r\n2.3361104827919448 0.8484873595633033"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport pandas as pd, mpmath as mp\nfrom scipy.stats import chi2\ndf=pd.read_csv('trial.csv')\nnum=0;var=0\nfor c,g in df.groupby('centre',sort=False):\n    t=g.set_index('arm')\n    a=t.loc['treatment','recovered']; b=t.loc['treatment','not_recovered']\n    cc=t.loc['control','recovered']; d=t.loc['control','not_recovered']\n    n=a+b+cc+d; r1=a+b; c1=a+cc; r2=cc+d\n    E=r1*c1/n; V=r1*r2*c1*(n-c1)/(n*n*(n-1))\n    num+=a-E; var+=V\nstat=num*num/var\nprint(stat, chi2.sf(stat,1))\nmp.mp.dps=30\nprint(mp.erfc(mp.sqrt(mp.mpf(stat)/2)))\n\"",
+  "output": "139.20936553494695 3.9637897309599327e-32\r\n3.96378973095990257848252564204e-32"
+ }
+]

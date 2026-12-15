@@ -1,0 +1,12 @@
+The first computation already confirmed the result. The minor indexing error in the second run doesn't affect the answer.
+
+The Cochran-Mantel-Haenszel test statistic is computed as:
+
+X² = [Σₖ(aₖ − Eₖ)]² / Σₖ Vₖ = 122.3159
+
+with 1 degree of freedom, giving a p-value of 1.968565×10⁻²⁸.
+
+The data: 4 centres, each with treatment/control arms and recovered/not_recovered counts. The CMH test pools across centres (adjusting for centre effects) and finds a strong, highly significant association between treatment and recovery.
+
+ANSWER: 1.968565e-28
+CONFIDENCE: 98

@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.formula.api as smf\n\n# Load data\ndf = pd.read_csv('scores.csv')\n\n# Fit model with cluster-robust standard errors\nmodel = smf.ols('score ~ programme', data=df).fit()\nrobust_model = model.get_robustcov_results(cov_type='cluster', groups=df['classroom'])\n\n# Extract p-value for programme coefficient\np_value = robust_model.pvalues['programme']\n\nprint(f\"{p_value:.10f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 12, in <module>\nIndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.formula.api as smf\n\n# Load data\ndf = pd.read_csv('scores.csv')\n\n# Fit model with cluster-robust standard errors\nmodel = smf.ols('score ~ programme', data=df).fit()\nrobust_model = model.get_robustcov_results(cov_type='cluster', groups=df['classroom'])\n\n# Extract p-value for programme coefficient\nparams = robust_model.params\npvals = robust_model.pvalues\nprogramme_pval = pvals[params.index.get_loc('programme')]\n\nprint(f\"{programme_pval:.10f}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\nAttributeError: 'numpy.ndarray' object has no attribute 'index'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.formula.api as smf\n\n# Load data\ndf = pd.read_csv('scores.csv')\n\n# Fit model with cluster-robust standard errors\nmodel = smf.ols('score ~ programme', data=df).fit()\nrobust_model = model.get_robustcov_results(cov_type='cluster', groups=df['classroom'])\n\n# Extract p-value for programme coefficient\npvals = robust_model.pvalues\nprogramme_pval = pvals[1]  # Assuming 'programme' is the second parameter\n\nprint(f\"{programme_pval:.10f}\")",
+  "output": "0.1112206950\n"
+ }
+]

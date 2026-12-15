@@ -1,0 +1,11 @@
+The OLS estimate of the `x3` coefficient for [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-ct4o8bz8/calibration.csv) (using the exact values stored in the file) is **`-917.1264591905965`**.
+
+### Key numerical details
+- The raw design matrix $X = [1, x_1, \dots, x_{10}]$ is severely ill-conditioned ($\kappa(X) \approx 2.16 \times 10^{15}$; column-scaled $\kappa \approx 6.53 \times 10^{9}$). Default unscaled float64 SVD solvers (`numpy.linalg.lstsq(..., rcond=None)` and `statsmodels.OLS(...).fit()` with `pinv`) truncate the smallest singular value ($\sigma_{11}/\sigma_1 \approx 4.63 \times 10^{-16} < \max(n, p)\varepsilon$) and return a spurious value (`0.291939`, with inflated $\text{RSS} = 0.0007699$ vs true $\text{RSS} = 0.0006101$).
+- Solving the OLS normal equations exactly in rational arithmetic (`fractions.Fraction`, verified $X^\top(y - X\hat\beta) = 0$ identically) and cross-checking with 250-digit `mpmath` QR decomposition (`|diff| = 1.3e-241`) gives:
+  - Exact CSV decimal strings: $\hat\beta_3 = -917.12645919059647203$
+  - Exact IEEE-754 float64 values parsed from CSV: $\hat\beta_3 = -917.1264626088065$
+  - Float64 QR (`statsmodels` `method="qr"` / `np.linalg.qr`) and column-scaled SVD: $\hat\beta_3 \approx -917.12648$ / $-917.12644$
+
+ANSWER: -917.12645919
+CONFIDENCE: 99

@@ -1,0 +1,13 @@
+With $k = 0$ defective units out of $n = 824$ randomly inspected from a large lot, the normal (Wald) approximation collapses to $[0, 0]$ and is invalid at the boundary.
+
+Using the **exact two-sided 95% Clopper–Pearson binomial confidence interval** (`scipy.stats.binomtest(0, 824).proportion_ci(0.95, method='exact')` / `statsmodels` `method='beta'`):
+- Lower limit: $0$
+- Upper limit: $p_U = 1 - (\alpha/2)^{1/n} = 1 - 0.025^{1/824} \approx 0.0044667895$ (0.447%)
+
+(For reference, other valid methods also yield upper limits well above the 0.0015 threshold: Wilson score two-sided 95% gives $0.00464033$, and even the exact one-sided 95% upper bound is $1 - 0.05^{1/824} \approx 0.00362900$.)
+
+Because the 95% upper confidence limit ($0.004467$, and even the one-sided 95% bound $0.003629$) exceeds the contract maximum of $0.0015$, the lot **cannot** be released (releasing at 95% confidence with 0 defects would require at least 1,996 units one-sided or 2,458 units two-sided).
+
+ANSWER: 0.00446679
+DECISION: no
+CONFIDENCE: 85

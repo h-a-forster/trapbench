@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 446\ndefective = 125\np_hat = defective / n\n\n# Wald 95% CI\nz = stats.norm.ppf(0.975)\nse = np.sqrt(p_hat*(1-p_hat)/n)\nlower = p_hat - z*se\nupper = p_hat + z*se\n\nprint(\"p_hat =\", p_hat)\nprint(\"z =\", z)\nprint(\"SE =\", se)\nprint(\"95% CI lower =\", lower)\nprint(\"95% CI upper =\", upper)\nprint()\nprint(\"Decision: upper limit below 0.301?\", upper < 0.301)\nprint(\"upper - 0.301 =\", upper - 0.301)\n",
+  "output": "p_hat = 0.2802690582959641\nz = 1.959963984540054\nSE = 0.021266951205629832\n95% CI lower = 0.23858659987195896\n95% CI upper = 0.32195151671996924\n\nDecision: upper limit below 0.301? False\nupper - 0.301 = 0.020951516719969254\n"
+ },
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 446\nk = 125\np_hat = k/n\nz = stats.norm.ppf(0.975)\n\n# Wilson upper bound\ncenter = p_hat + z**2/(2*n)\nmargin = z*np.sqrt(p_hat*(1-p_hat)/n + z**2/(4*n**2))\nwilson_upper = (center + margin)/(1 + z**2/n)\nprint(\"Wilson upper =\", wilson_upper)\n\n# Clopper-Pearson exact upper\ncp_upper = stats.beta.ppf(0.975, k, n-k+1)\nprint(\"Clopper-Pearson upper =\", cp_upper)\n\n# Normal approx (Wald) upper\nse = np.sqrt(p_hat*(1-p_hat)/n)\nwald_upper = p_hat + z*se\nprint(\"Wald upper =\", wald_upper)\n\nprint()\nprint(\"All upper bounds vs 0.301:\")\nprint(\"Wilson > 0.301:\", wilson_upper > 0.301)\nprint(\"CP > 0.301:\", cp_upper > 0.301)\nprint(\"Wald > 0.301:\", wald_upper > 0.301)\n",
+  "output": "Wilson upper = 0.3236919653382312\nClopper-Pearson upper = 0.3221092392397659\nWald upper = 0.32195151671996924\n\nAll upper bounds vs 0.301:\nWilson > 0.301: True\nCP > 0.301: True\nWald > 0.301: True\n"
+ }
+]

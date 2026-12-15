@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy.stats import norm\n\nn = 1101\nx = 109\np_hat = x / n\nse = np.sqrt(p_hat * (1 - p_hat) / n)\nz = 1.96\nmargin = z * se\nupper = p_hat + margin\nprint(upper)",
+  "output": "0.11664276040930677\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nfrom scipy.stats import beta\n\nn = 1101\nx = 109\nalpha = 0.05\nupper_clopper = beta.ppf(1 - alpha/2, x + 1, n - x)\nprint(upper_clopper)",
+  "output": "0.11818285829230875\n"
+ }
+]

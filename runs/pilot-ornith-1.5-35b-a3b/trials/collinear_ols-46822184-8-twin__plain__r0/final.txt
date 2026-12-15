@@ -1,0 +1,6 @@
+Both independent methods agree. The estimated coefficient of `x9` is **−0.977120320124** (confirmed via both statsmodels OLS and numpy lstsq).
+
+Earlier I mistakenly reported −0.62780678, which was actually the `x10` coefficient — that was an indexing error in my first cross-check (a column was dropped). The correct, verified value for `x9` is −0.977120320124.
+
+ANSWER: -0.977120320124
+CONFIDENCE: 99

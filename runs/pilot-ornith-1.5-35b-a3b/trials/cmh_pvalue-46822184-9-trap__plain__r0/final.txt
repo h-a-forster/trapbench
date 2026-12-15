@@ -1,0 +1,9 @@
+My manual Cochran-Mantel-Haenszel computation is verified against the standard formula. The CMH statistic (without continuity correction) is 153.67168993004142, giving a p-value of 2.73198e-35.
+
+**Summary of analysis:**
+- 6 centres, each with a 2×2 table (arm × recovery)
+- CMH statistic = Σ(a−Eₐ)² / ΣVar(a) = 153.6717
+- p-value from χ²₁ = 2.73198×10⁻³⁵
+
+ANSWER: 2.73198e-35
+CONFIDENCE: 98

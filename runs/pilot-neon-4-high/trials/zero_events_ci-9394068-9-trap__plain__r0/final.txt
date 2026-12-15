@@ -1,0 +1,13 @@
+For $x = 0$ defects in $n = 432$ units sampled at random from a large lot ($\text{Binomial}(432, p)$), the naive Wald interval ($\hat{p} \pm z\sqrt{\hat{p}(1-\hat{p})/n} = [0, 0]$) is degenerate and invalid at the boundary $x = 0$.
+
+Using the exact (Clopper–Pearson) two-sided 95% confidence interval ($\alpha = 0.05$, upper tail $\alpha/2 = 0.025$):
+- Lower limit: $p_L = 0$
+- Upper limit: $p_U = 1 - 0.025^{1/432} = 0.0085027185$ (verified via `scipy.stats.binomtest(0, 432).proportion_ci(0.95, method='exact')` and `mpmath`)
+
+(For reference, the two-sided 95% Wilson score upper limit is $0.00881389$, and the exact one-sided 95% upper bound is $1 - 0.05^{1/432} = 0.00691058$.)
+
+Because the 95% upper confidence limit ($0.00850272$, and likewise the one-sided 95% upper bound $0.00691058$) is well above the contract threshold of $0.0029$, the lot cannot be released.
+
+ANSWER: 0.0085027185
+DECISION: no
+CONFIDENCE: 85

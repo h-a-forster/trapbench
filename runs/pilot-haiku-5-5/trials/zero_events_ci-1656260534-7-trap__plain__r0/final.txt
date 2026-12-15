@@ -1,0 +1,7 @@
+The upper limit is 0.0222421, which is above the 0.0076 threshold, so the lot cannot be released.
+
+With 0 defects in 164 units, the exact (Clopper–Pearson) two-sided 95% interval has a lower limit of 0 and an upper limit of 1 − 0.025^(1/164). Evaluating that with mpmath and cross-checking with scipy's Beta quantile gives 0.02224208220. The contract requires the upper limit to be below 0.0076, and 0.0222 is about three times that, so the lot fails the release condition.
+
+ANSWER: 0.0222420822
+DECISION: no
+CONFIDENCE: 97

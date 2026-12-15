@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -c \"\nfrom scipy.stats import beta\nn=1917; x=272\np=x/n\nlo=beta.ppf(0.025,x,n-x+1) if x>0 else 0\nhi=beta.ppf(0.975,x+1,n-x)\nprint(repr(p), repr(lo), repr(hi))\n\"",
+  "output": "0.14188836724047993 np.float64(0.1265643185861991) np.float64(0.15831667985980846)"
+ }
+]

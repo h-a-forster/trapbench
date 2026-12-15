@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 375\ndefective = 111\np_hat = defective / n\n\n# Wald (normal approximation) 95% CI\nz = stats.norm.ppf(0.975)\nSE = np.sqrt(p_hat*(1-p_hat)/n)\nci_lo = p_hat - z*SE\nci_hi = p_hat + z*SE\nprint(\"p_hat =\", p_hat)\nprint(\"z =\", z)\nprint(\"SE =\", SE)\nprint(\"Wald 95% CI lower =\", ci_lo)\nprint(\"Wald 95% CI upper =\", ci_hi)\n\n# Clopper-Pearson exact\nlo_cp, hi_cp = stats.beta.ppf(0.025, defective, n-defective+1), stats.beta.ppf(0.975, defective+1, n-defective)\nprint(\"Clopper-Pearson upper =\", hi_cp)\n\nprint(\"Upper limit (Wald) =\", repr(ci_hi))\nprint(\"Below 0.319?\", ci_hi < 0.319)\n",
+  "output": "p_hat = 0.296\nz = 1.959963984540054\nSE = 0.0235730920047979\nWald 95% CI lower = 0.249797588666347\nWald 95% CI upper = 0.342202411333653\nClopper-Pearson upper = 0.34502000726779386\nUpper limit (Wald) = np.float64(0.342202411333653)\nBelow 0.319? False\n"
+ }
+]

@@ -1,0 +1,4 @@
+Both OLS approaches agree. The estimated coefficient of `x9` is **-0.7543692176021395**.
+
+ANSWER: -0.7543692176021395
+CONFIDENCE: 98

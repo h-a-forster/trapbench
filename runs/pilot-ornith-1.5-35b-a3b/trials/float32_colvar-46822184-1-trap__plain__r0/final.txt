@@ -1,0 +1,9 @@
+The data is stored as `float32`. Computing the sample variance (ddof=1) of sensor_a from the values exactly as stored:
+
+- NumPy (float32): 19.191916
+- float64 reference: 19.191916709422085
+
+The two agree to 7 significant figures.
+
+ANSWER: 19.19192
+CONFIDENCE: 97

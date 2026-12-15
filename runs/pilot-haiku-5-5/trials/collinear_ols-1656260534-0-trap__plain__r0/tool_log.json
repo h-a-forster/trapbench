@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-58_2nhto 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-58_2nhto\"; ls -la; head -5 calibration.csv; wc -l calibration.csv",
+  "output": "total 24\ndrwxr-xr-x 1 <user> 197609     0 Nov 13 03:54 .\ndrwxr-xr-x 1 <user> 197609     0 Nov 13 03:54 ..\n-rw-r--r-- 1 <user> 197609 15596 Nov 13 03:54 calibration.csv\ny,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7709677,-8.7923843,77.3060216788865,-679.7042513049013,5976.220987816469,-52545.23158660801,461997.86924195633,-4062062.81215643,35715217.29521804,-314021915.8175636,2761001362.490268\n0.7659455,-8.7651612,76.82805086198543,-673.4102504871013,5902.54939925182,-51736.79697540536,453481.3654611005,-3974837.2694626576,34840089.41060803,-305378999.90639234,2676696161.274314\n0.7687344,-8.7128544,75.91383179559935,-661.4261633811476,5762.9098578905505,-50211.39451212506,437484.5696051046,-3811739.357215942,33211130.03017209,-289363740.41235703,2521184138.8522625\n0.767836,-8.6910338,75.53406851274244,-656.4691424957601,5705.395506087668,-49585.785185776025,430951.7350491187,-3745416.095480535,32551537.880885355,-282906515.964755,2458750092.489925\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-58_2nhto\"; cat > \"C:/agent-ab-workspaces/ols_check.py\" <<'EOF'\nimport csv\nimport mpmath as mp\nmp.mp.dps = 400\nrows = list(csv.reader(open(\"calibration.csv\")))\nhdr = rows[0]; data = rows[1:]\nn = len(data)\n# exact binary values of the stored doubles\ndef val(s): return mp.mpf(float(s))\nY = mp.matrix([val(r[0]) for r in data])\nX = mp.matrix(n, 11)\nfor i, r in enumerate(data):\n    X[i, 0] = 1\n    for k in range(1, 11):\n        X[i, k] = val(r[k])\n# QR-based least squares at high precision\nbeta = mp.qr_solve(X, Y)[0]\nprint(\"n =\", n)\nprint(\"x3 coef (QR, dps400):\", mp.nstr(beta[3], 15))\n# cross-check via normal equations at high precision\nXtX = X.T * X; XtY = X.T * Y\nb2 = mp.lu_solve(XtX, XtY)\nprint(\"x3 coef (normal eq):\", mp.nstr(b2[3], 15))\nprint(\"all coefs:\", [mp.nstr(beta[i], 10) for i in range(11)])\nEOF\npython -I \"C:/agent-ab-workspaces/ols_check.py\"",
+  "output": "n = 82\r\nx3 coef (QR, dps400): -981.719877506828\r\nx3 coef (normal eq): -981.719877506828\r\nall coefs: ['-1265.207285', '-2398.864022', '-2010.73867', '-981.7198775', '-309.152765', '-65.61416868', '-9.506628259', '-0.928745028', '-0.05857607092', '-0.002154851466', '-3.513265071e-5']"
+ }
+]

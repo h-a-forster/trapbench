@@ -1,0 +1,6 @@
+All three independent methods agree exactly.
+
+The sample variance (ddof=1) of sensor_c's readings is **6.62380469386364 Pa²**, computed from the values exactly as stored in the file (154,118 float64 values in column 2).
+
+ANSWER: 6.62380469386364
+CONFIDENCE: 99

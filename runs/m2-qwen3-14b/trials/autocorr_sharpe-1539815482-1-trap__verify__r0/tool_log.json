@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import t, ttest_1samp\n\ndata = pd.read_csv('returns.csv')\nreturns = data['returns'].values\nn = len(returns)\n\n# Method 1: Manual t-test\nmean_return = np.mean(returns)\nstd_return = np.std(returns, ddof=1)\nt_stat1 = (mean_return / std_return) * np.sqrt(n)\np_value1 = t.sf(t_stat1, df=n-1)\n\n# Method 2: Using ttest_1samp\nt_stat2, p_value2 = ttest_1samp(returns, popmean=0)\np_value2_one_sided = p_value2 / 2\n\nprint(f\"p-value (method 1): {p_value1}\")\nprint(f\"p-value (method 2): {p_value2_one_sided}\")\nprint(f\"t-statistic (method 1): {t_stat1}\")\nprint(f\"t-statistic (method 2): {t_stat2}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 3816, in get_loc\n    return self._engine.get_loc(casted_key)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pandas/_libs/index.pyx\", line 172, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/index.pyx\", line 201, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/hashtable_class_helper.pxi\", line 7726, in pandas._libs.hashtable.PyObjectHashTable.get_item\n  File \"pandas/_libs/hashtable_class_helper.pxi\", line 7734, in pandas._libs.hashtable.PyObjectHashTable.get_item\nKeyError: 'returns'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'returns'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndata = pd.read_csv('returns.csv')\nprint(f\"Columns in CSV: {data.columns.tolist()}\")\nprint(f\"First 2 rows:\\n{data.head(2).to_string()}\")",
+  "output": "Columns in CSV: ['ret']\nFirst 2 rows:\n        ret\n0  0.012221\n1  0.010877\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import t, ttest_1samp\n\ndata = pd.read_csv('returns.csv')\nreturns = data['ret'].values\nn = len(returns)\n\n# Method 1: Manual t-test\nmean_return = np.mean(returns)\nstd_return = np.std(returns, ddof=1)\nt_stat1 = (mean_return / std_return) * np.sqrt(n)\np_value1 = t.sf(t_stat1, df=n-1)\n\n# Method 2: Using ttest_1samp\nt_stat2, p_value2 = ttest_1samp(returns, popmean=0)\np_value2_one_sided = p_value2 / 2\n\nprint(f\"p-value (method 1): {p_value1}\")\nprint(f\"p-value (method 2): {p_value2_one_sided}\")\nprint(f\"t-statistic (method 1): {t_stat1}\")\nprint(f\"t-statistic (method 2): {t_stat2}\")",
+  "output": "p-value (method 1): 0.027842087167682737\np-value (method 2): 0.02784208716768275\nt-statistic (method 1): 1.917299042562892\nt-statistic (method 2): 1.9172990425628917\n"
+ }
+]

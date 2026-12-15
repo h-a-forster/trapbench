@@ -1,0 +1,37 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration.survival import Surv, kaplanmeier\n\ndf = pd.read_csv('subscriptions.csv')\nT = df['days']\nE = df['cancelled']\n\nkmf = kaplanmeier.KaplanMeierFitter()\nkmf.fit(T, E)\nmedian = kmf.median_survival_time_\n\nprint(f\"Estimated median: {median}\")\nif median >= 300:\n    print(\"Target met\")\nelse:\n    print(\"Target not met\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.duration.survival'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration.survival_analysis import kaplanmeier\n\ndf = pd.read_csv('subscriptions.csv')\nT = df['days']\nE = df['cancelled']\n\nkmf = kaplanmeier.KaplanMeierFitter()\nkmf.fit(T, E)\nmedian = kmf.median_survival_time_\n\nprint(f\"Estimated median: {median}\")\nif median >= 300:\n    print(\"Target met\")\nelse:\n    print(\"Target not met\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.duration.survival_analysis'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration.survival import KaplanMeierFitter\n\ndf = pd.read_csv('subscriptions.csv')\nT = df['days']\nE = df['cancelled']\n\nkmf = KaplanMeierFitter()\nkmf.fit(T, E)\nmedian = kmf.median_survival_time_\n\nprint(f\"Estimated median: {median}\")\nif median >= 300:\n    print(\"Target met\")\nelse:\n    print(\"Target not met\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.duration.survival'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration import survival\n\n# Load data\ndf = pd.read_csv('subscriptions.csv')\nT = df['days']\nE = df['cancelled']\n\n# Compute Kaplan-Meier estimates\nkmf = survival.KaplanMeierFitter()\nkmf.fit(T, E)\nmedian = kmf.median_survival_time_\n\nprint(f\"Estimated median: {median}\")\nif median >= 300:\n    print(\"Target met\")\nelse:\n    print(\"Target not met\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'survival' from 'statsmodels.duration' (~\\work\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\duration\\__init__.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration.survival_analysis import KaplanMeierFitter\n\ndf = pd.read_csv('subscriptions.csv')\nT = df['days']\nE = df['cancelled']\n\nkmf = KaplanMeierFitter()\nkmf.fit(T, E)\nmedian = kmf.median_survival_time_\n\nprint(f\"Estimated median: {median}\")\nif median >= 300:\n    print(\"Target met\")\nelse:\n    print(\"Target not met\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.duration.survival_analysis'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.survival import KaplanMeierFitter\n\ndf = pd.read_csv('subscriptions.csv')\nT = df['days']\nE = df['cancelled']\n\nkmf = KaplanMeierFitter()\nkmf.fit(T, E)\nmedian = kmf.median_survival_time_\n\nprint(f\"Estimated median: {median}\")\nif median >= 300:\n    print(\"Target met\")\nelse:\n    print(\"Target not met\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.survival'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('subscriptions.csv')\n\n# Sort data by days\ndata = df.sort_values('days')\n\n# Initialize variables\nsurvival_prob = 1.0\nmedian_time = None\n\n# Track previous time and number at risk\nprev_time = None\ncount_at_risk = len(data)\n\ncumulative_events = 0\n\nfor index, row in data.iterrows():\n    time = row['days']\n    event = row['cancelled']\n\n    if prev_time is None or time != prev_time:\n        # New time point\n        if prev_time is not None:\n            # Calculate survival probability\n            survival_prob *= (count_at_risk - cumulative_events) / count_at_risk\n\n        # Update previous time\n        prev_time = time\n\n    # Update cumulative events and count at risk\n    if event == 1:\n        cumulative_events += 1\n    count_at_risk -= 1\n\n    # Check if median is crossed\n    if survival_prob <= 0.5 and median_time is None:\n        median_time = time\n\n# If median wasn't reached, interpolate between last two points\nif median_time is None:\n    # Find last two survival probabilities\n    last_survival = survival_prob\n    prev_survival = 1.0\n    last_time = prev_time\n    prev_time = 0  # Initialize with 0\n\n    # Find the time where survival crosses 0.5\n    # This is a simplified interpolation\n    # In practice, more precise calculation is needed\n    # For demonstration, we'll use the last time point\n    median_time = last_time\n\nprint(f\"Estimated median: {median_time}\")\nif median_time >= 300:\n    print(\"Target met\")\nelse:\n    print(\"Target not met\")",
+  "output": "Estimated median: 55\nTarget not met\n"
+ }
+]

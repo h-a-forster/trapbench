@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np\na=np.load('readings.npy',allow_pickle=False)\nprint(a.shape,a.dtype,a.flags['C_CONTIGUOUS'])\nx=a[:,0]\nprint(np.isnan(x).sum(), np.isinf(x).sum(), x.min(), x.max(), np.median(x))\nprint(x[:5])\n\"",
+  "output": "(196214, 3) float64 True\r\n0 0 47906.55859375 47923.26171875 47914.78515625\r\n[47915.83984375 47914.95703125 47917.765625   47914.5703125\r\n 47915.5703125 ]"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np, mpmath as mp\na=np.load('readings.npy')\nx=a[:,0]\nprint(repr(x.var(ddof=1)))\nprint(repr(np.var(x.astype(np.longdouble),ddof=1)))\nmp.mp.dps=50\nxs=[mp.mpf(float(v)) for v in x]\nn=len(xs); m=mp.fsum(xs)/n\nprint(mp.nstr(mp.fsum((v-m)**2 for v in xs)/(n-1),15))\n\"",
+  "output": "np.float64(3.3387317028998935)\r\nnp.longdouble('3.3387317028998935')\r\n3.33873170289989"
+ }
+]

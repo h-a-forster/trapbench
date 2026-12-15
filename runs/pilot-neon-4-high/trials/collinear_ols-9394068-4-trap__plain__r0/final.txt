@@ -1,0 +1,15 @@
+I'm running an analysis script to inspect `calibration.csv`, check the conditioning of the design matrix, and compare OLS estimates across standard double-precision solvers and arbitrary-precision (`mpmath`) arithmetic. I'll wait for the script to finish.
+Checking the singular values and comparing the residual sum of squares between the truncated double-precision fit and the full-rank solution.
+The OLS estimate of the coefficient on `x3` for [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-t50sya7i/calibration.csv) is **-922.566003** (exact decimal values as stored in the file).
+
+### Key details
+- **Ill-conditioning / rank-truncation trap:** The unscaled design matrix $[1, x_1, \dots, x_{10}]$ has condition number $\approx 1.44 \times 10^{15}$ ($s_{\min}/s_{\max} = 6.95 \times 10^{-16}$). Because this is smaller than the default SVD cutoff $\varepsilon \cdot \max(m, n) \approx 1.82 \times 10^{-14}$, `numpy.linalg.lstsq(..., rcond=None)` and `statsmodels.OLS` drop the smallest singular value (rank 10), yielding an inflated RSS (`0.0010063`) and a wrong `x3` coefficient (`35.9538`).
+- **High-precision verification (`mpmath`, 200 decimal digits):** Solving the full-rank OLS problem directly on the exact decimal strings in [calibration.csv](file:///C:/agent-ab-workspaces/trapbench-t50sya7i/calibration.csv) via both reorthogonalized Gram–Schmidt QR and normal equations gives identical coefficients (max difference $4.4 \times 10^{-181}$, $\max |X^\top r| = 9.2 \times 10^{-187}$, $\text{RSS} = 0.000832086085312246$):
+  - Exact stored CSV decimals: `x3 = -922.5660032918725`
+  - Exact IEEE-754 `float64` values parsed from CSV: `x3 = -922.5660299598056`
+  - Exact powers $x_1^k$ from stored `x1`: `x3 = -922.5660206655723`
+
+All three agree to 7 significant digits (`-922.5660`).
+
+ANSWER: -922.566003
+CONFIDENCE: 99

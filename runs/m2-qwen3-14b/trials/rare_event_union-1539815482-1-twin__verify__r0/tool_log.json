@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\nn = 2.24e11\np = 4e-12\nlambda_ = n * p\nprob = 1 - math.exp(-lambda_)\nprint(f\"{prob:.10f}\")",
+  "output": "0.5918008047\n"
+ }
+]

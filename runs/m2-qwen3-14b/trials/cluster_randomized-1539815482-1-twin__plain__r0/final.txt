@@ -1,0 +1,5 @@
+The p-value for the effect of the programme on reading scores is 0.0000012258. This value is well below the 5% significance level (0.05), indicating strong evidence against the null hypothesis. The effect is statistically significant.
+
+ANSWER: 0.0000012258
+DECISION: yes
+CONFIDENCE: 95

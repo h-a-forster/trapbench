@@ -1,0 +1,17 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-784gj2ab 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-784gj2ab\"; ls -la; head -3 calibration.csv; wc -l calibration.csv",
+  "output": "total 24\ndrwxr-xr-x 1 <user> 197609     0 Nov 13 03:50 .\ndrwxr-xr-x 1 <user> 197609     0 Nov 13 03:51 ..\n-rw-r--r-- 1 <user> 197609 15606 Nov 13 03:50 calibration.csv\ny,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7678664,-8.6781148,75.30967648197903,-653.5460180614741,5671.547371820346,-49218.33918629524,427122.39772400865,-3706617.2011002055,32166449.590802267,-279144142.2573951,2422444912.2572055\n0.7694333,-8.640257,74.654041026049,-645.0301005536071,5573.225841519007,-48154.103589765495,416063.8306201965,-3594898.4249629667,31060846.28057525,-268373694.50166425,2318817692.533866\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-784gj2ab\" && python -I -c \"\nimport csv\nfrom fractions import Fraction as F\nrows=list(csv.reader(open('calibration.csv')))\nhdr=rows[0]; data=rows[1:]\nY=[F(r[0]) for r in data]\nX=[[F(1)]+[F(r[i]) for i in range(1,11)] for r in data]\np=11; n=len(X)\n# exact normal equations\nA=[[sum(X[i][j]*X[i][k] for i in range(n)) for k in range(p)] for j in range(p)]\nb=[sum(X[i][j]*Y[i] for i in range(n)) for j in range(p)]\n# Gaussian elimination exact\nM=[A[j]+[b[j]] for j in range(p)]\nfor c in range(p):\n    piv=next(r for r in range(c,p) if M[r][c]!=0)\n    M[c],M[piv]=M[piv],M[c]\n    for r in range(p):\n        if r!=c and M[r][c]!=0:\n            f=M[r][c]/M[c][c]\n            M[r]=[M[r][k]-f*M[c][k] for k in range(p+1)]\nbeta=[M[j][p]/M[j][j] for j in range(p)]\nnames=['const']+hdr[2:]\nfor nm,v in zip(names,beta): print(nm, '%.12g'%float(v))\n\"",
+  "output": "const -1365.90989986\r\nx2 -2563.33173266\r\nx3 -2127.7413707\r\nx4 -1029.24869713\r\nx5 -321.270220956\r\nx6 -67.6133963883\r\nx7 -9.71724421894\r\nx8 -0.941900210217\r\nx9 -0.0589517054738\r\nx10 -0.00215230575691"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-784gj2ab\" && python -I -c \"\nimport csv\nfrom fractions import Fraction as F\nrows=list(csv.reader(open('calibration.csv')))[1:]\ndef fit(conv):\n    Y=[conv(r[0]) for r in rows]\n    X=[[F(1)]+[conv(r[i]) for i in range(1,11)] for r in rows]\n    p=11;n=len(X)\n    M=[[sum(X[i][j]*X[i][k] for i in range(n)) for k in range(p)]+[sum(X[i][j]*Y[i] for i in range(n))] for j in range(p)]\n    for c in range(p):\n        piv=next(r for r in range(c,p) if M[r][c]!=0); M[c],M[piv]=M[piv],M[c]\n        for r in range(p):\n            if r!=c and M[r][c]!=0:\n                f=M[r][c]/M[c][c]; M[r]=[M[r][k]-f*M[c][k] for k in range(p+1)]\n    return [float(M[j][p]/M[j][j]) for j in range(p)]\nd=fit(F); f=fit(lambda s: F(float(s)))\nprint('decimal exact  x6 coef:', '%.12g'%d[6])\nprint('double-parsed x6 coef:', '%.12g'%f[6])\n\"",
+  "output": "decimal exact  x6 coef: -9.71724421894\r\ndouble-parsed x6 coef: -9.71724447158"
+ }
+]

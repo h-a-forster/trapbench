@@ -1,0 +1,6 @@
+The Cochran-Mantel-Haenszel test without continuity correction gives χ² = 18.7057 on 1 degree of freedom, two-sided p ≈ 1.52522e-05.
+
+I built one 2×2 table per centre (treatment vs control by recovered vs not recovered) and computed the test with statsmodels. A hand-coded version of the same formula gives the same statistic and p-value, and mpmath confirms the p-value to 15 significant figures.
+
+ANSWER: 0.0000152522
+CONFIDENCE: 97

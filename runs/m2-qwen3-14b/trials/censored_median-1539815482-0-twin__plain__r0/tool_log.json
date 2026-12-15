@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.survival import KaplanMeierFitter\n\ndf = pd.read_csv('subscriptions.csv')\nkmf = KaplanMeierFitter()\nkmf.fit(df['days'], df['cancelled'])\nmedian = kmf.median_survival_time_\nprint(f\"{median:.6f}\")\nprint(f\"Target met: {median >= 88}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nModuleNotFoundError: No module named 'statsmodels.survival'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import KaplanMeierEstimator\n\ndf = pd.read_csv('subscriptions.csv')\ndata = list(zip(df['days'], df['cancelled']))\nkmf = KaplanMeierEstimator()\nkmf.fit(data)\nmedian = kmf.median_survival_time_\nprint(f\"{median:.6f}\")\nprint(f\"Target met: {median >= 88}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'KaplanMeierEstimator' from 'scipy.stats' (~\\night\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\scipy\\stats\\__init__.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom statsmodels.duration import KaplanMeierFitter\n\ndf = pd.read_csv('subscriptions.csv')\nkmf = KaplanMeierFitter()\nkmf.fit(df['days'], df['cancelled'])\nmedian = kmf.median_survival_time_\nprint(f\"{median:.6f}\")\nprint(f\"Target met: {median >= 88}\")",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nImportError: cannot import name 'KaplanMeierFitter' from 'statsmodels.duration' (~\\night\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\statsmodels\\duration\\__init__.py)\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('subscriptions.csv')\ndata = []\nfor index, row in df.iterrows():\n    data.append((row['days'], row['cancelled']))\ndata.sort()\n\nsurvival_prob = 1.0\nn_at_risk = len(data)\nmedian_time = None\n\nfor i in range(len(data)):\n    time, event = data[i]\n    if event == 1:\n        n_events = 0\n        j = i\n        while j < len(data) and data[j][0] == time:\n            if data[j][1] == 1:\n                n_events += 1\n            j += 1\n        survival_prob *= (n_at_risk - n_events) / n_at_risk\n        n_at_risk -= n_events\n        if survival_prob < 0.5 and median_time is None:\n            median_time = time\n            break\n    else:\n        n_at_risk -= 1\n\nprint(f\"{median_time:.6f}\")\nprint(f\"Target met: {median_time >= 88}\")",
+  "output": "119.000000\nTarget met: True\n"
+ }
+]

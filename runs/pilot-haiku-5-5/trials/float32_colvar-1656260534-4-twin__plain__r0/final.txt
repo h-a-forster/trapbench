@@ -1,0 +1,6 @@
+The sample variance of sensor_c is 0.88066676 Pa² (ddof=1).
+
+I checked the column before computing: it has 191,574 values, all finite (no NaN or inf), in float64 as stored, with a range of 42854.625 to 42863.328 Pa. NumPy, pandas, and a 50-digit mpmath two-pass computation all agree to about 15 significant digits.
+
+ANSWER: 0.880666759
+CONFIDENCE: 97

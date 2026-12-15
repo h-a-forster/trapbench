@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape, a.dtype, a.flags['C_CONTIGUOUS'], a.dtype.byteorder)\nc=a[:,0]\nprint('nan',np.isnan(c.astype(float)).sum() if a.dtype.kind=='f' else 'n/a')\nprint('min',np.nanmin(c),'max',np.nanmax(c),'mean',np.nanmean(c))\nprint(c[:5], c[-5:])\nprint('var float64', np.var(c.astype(np.float64), ddof=1))\nprint('var native', np.var(c, ddof=1))\n\"",
+  "output": "(130844, 3) float64 True =\r\nnan 0\r\nmin 36987.1875 max 37005.25390625 mean 36996.325324969526\r\n[36991.9296875  36997.3984375  36998.203125   36998.33984375\r\n 36995.59765625] [37000.8046875  36998.11328125 36995.92578125 36996.8828125\r\n 36997.3984375 ]\r\nvar float64 4.621673331223766\r\nvar native 4.621673331223766"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np, mpmath as mp\nmp.mp.dps=50\na=np.load('readings.npy')\nx=[mp.mpf(float(v)) for v in a[:,0]]\nn=len(x); m=sum(x)/n\ns=sum((v-m)**2 for v in x)/(n-1)\nprint(n, mp.nstr(s,15))\n\"",
+  "output": "130844 4.62167333122377"
+ }
+]

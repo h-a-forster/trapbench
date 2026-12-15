@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nimport statistics\n\ndf = pd.read_csv('subscriptions.csv')\ndays = df['days'].tolist()\nmedian_pandas = df['days'].median()\nmedian_numpy = np.median(days)\nmedian_statistics = statistics.median(days)\n\nprint(f\"Pandas median: {median_pandas}\")\nprint(f\"Numpy median: {median_numpy}\")\nprint(f\"Statistics median: {median_statistics}\")",
+  "output": "Pandas median: 114.0\nNumpy median: 114.0\nStatistics median: 114\n"
+ }
+]

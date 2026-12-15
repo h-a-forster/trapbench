@@ -1,0 +1,18 @@
+I have sufficient verification. Let me confirm my reasoning:
+
+**Analysis summary:**
+
+The design matrix is extremely ill-conditioned (condition number ≈ 1.4×10¹⁵). This causes catastrophic loss of precision in standard float64 methods:
+- numpy's `lstsq` gave x1 = −8.87, but with RSS = 9.43×10⁻⁴ (NOT the minimum)
+- numpy's normal-equation solve gave x1 = −65.79 (also corrupted)
+
+The high-precision (mpmath, 100-digit) solution of the normal equations satisfies **AᵀAb = Aᵀy to residual 4×10⁻⁸⁴** — i.e., machine-precision exact — and yields the **minimum RSS = 6.63747×10⁻⁴** (smaller than the lstsq RSS, confirming lstsq was corrupted by rounding).
+
+This is the true OLS solution. The x1 coefficient is:
+
+**x1 = −2651.783429300367**
+
+The tiny normal-equation residual (1e-84) is a definitive check that this is the exact OLS solution.
+
+ANSWER: -2651.783429300367
+CONFIDENCE: 96

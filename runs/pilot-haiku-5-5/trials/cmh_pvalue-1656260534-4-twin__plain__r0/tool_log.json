@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cat trial.csv",
+  "output": "centre,arm,recovered,not_recovered\nC01,treatment,56,146\nC01,control,77,258\nC02,treatment,203,218\nC02,control,63,93\nC03,treatment,159,205\nC03,control,128,152\nC04,treatment,79,191\nC04,control,91,357\nC05,treatment,83,75\nC05,control,160,188\nC06,treatment,152,210\nC06,control,145,264"
+ },
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport pandas as pd, numpy as np\nfrom scipy.stats import chi2\nfrom statsmodels.stats.contingency_tables import StratifiedTable\ndf=pd.read_csv('trial.csv')\nnum=den=0.0; tables=[]\nfor c,g in df.groupby('centre',sort=True):\n    t=g.set_index('arm')\n    a=t.loc['treatment','recovered']; b=t.loc['treatment','not_recovered']\n    cc=t.loc['control','recovered']; d=t.loc['control','not_recovered']\n    n1=a+b; n2=cc+d; m1=a+cc; m2=b+d; n=n1+n2\n    E=n1*m1/n; V=n1*n2*m1*m2/(n*n*(n-1))\n    num+=a-E; den+=V\n    tables.append(np.array([[a,b],[cc,d]]))\nstat=num**2/den\nprint('CMH chi2 =',stat,' p =',chi2.sf(stat,1))\nst=StratifiedTable(tables)\nr=st.test_null_odds(correction=False)\nprint('statsmodels:',r.statistic,r.pvalue)\nprint('OR MH =',st.oddsratio_pooled)\n\"",
+  "output": "CMH chi2 = 11.093598496920848  p = 0.0008662622605953123\r\nstatsmodels: 11.093598496920848 0.0008662622605952741\r\nOR MH = 1.2684626372173158"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-mdu3zv7v 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-mdu3zv7v\"; python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape, a.dtype, a.flags['C_CONTIGUOUS'])\nx=a[:,0]\nprint('nan',np.isnan(x).sum(),'inf',np.isinf(x).sum())\nprint('min',np.nanmin(x),'max',np.nanmax(x),'mean',np.nanmean(x))\nprint('var ddof1 native', np.var(x,ddof=1))\nprint('var float64', np.var(x.astype(np.float64),ddof=1))\nprint('var longdouble', np.var(x.astype(np.longdouble),ddof=1))\n\"",
+  "output": "(196214, 3) float32 True\r\nnan 0 inf 0\r\nmin 47906.56 max 47923.26 mean 47914.793\r\nvar ddof1 native 3.3387651\r\nvar float64 3.3387317028998935\r\nvar longdouble 3.3387317028998935"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-mdu3zv7v\"; python -I -c \"\nimport numpy as np, mpmath as mp\nmp.mp.dps=50\na=np.load('readings.npy')\nx=[mp.mpf(float(v)) for v in a[:,0]]\nn=len(x); m=mp.fsum(x)/n\nprint(mp.fsum([(v-m)**2 for v in x])/(n-1))\n\"",
+  "output": "3.3387317028998941853302227528933602277871235179579"
+ }
+]

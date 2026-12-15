@@ -1,0 +1,5 @@
+The p-value calculated from the regression model with clustered standard errors is effectively zero, indicating strong statistical significance. Since the p-value is less than 0.05, the effect of the programme on reading scores is statistically significant at the 5% level.
+
+ANSWER: 0.0000000000
+DECISION: yes
+CONFIDENCE: 95

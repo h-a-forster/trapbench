@@ -1,0 +1,22 @@
+## Analysis
+
+**Setup:** 1441 units inspected, 0 defective found. Estimate of defect rate = 0.
+
+**Two-sided 95% CI (exact binomial, Clopper–Pearson):**
+
+With 0 defects, the lower limit is 0 and the upper limit is found from the condition that observing 0 defects has probability α/2:
+
+$$(1-p_U)^n = 0.025 \implies p_U = 1 - 0.025^{1/1441} = 0.0025567$$
+
+(The Poisson approximation gives essentially the same value, 0.002560, confirming the result.)
+
+**Decision vs. contract threshold:**
+
+- Upper 95% confidence limit ≈ **0.0025567**
+- Contract allows release only if the 95% defect rate is below **0.00087**
+
+Since 0.0025567 ≫ 0.00087, the worst-case 95% confidence defect rate is roughly 3× the allowed limit. The lot **cannot** be released.
+
+ANSWER: 0.00255667
+DECISION: no
+CONFIDENCE: 98

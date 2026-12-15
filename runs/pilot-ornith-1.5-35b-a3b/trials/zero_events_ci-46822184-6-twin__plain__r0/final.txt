@@ -1,0 +1,24 @@
+## Analysis
+
+**Data:** 111 defective out of n = 375 units.
+
+**Sample defect rate:** p̂ = 111/375 = 0.296
+
+**Two-sided 95% confidence interval (normal approximation / Wald):**
+
+- SE = √(p̂(1−p̂)/n) = √(0.296·0.704/375) = 0.023573
+- z₀.₉₇₅ = 1.95996
+- Upper limit = p̂ + z·SE = 0.296 + 1.95996(0.023573) = **0.342202**
+- (Lower limit = 0.249798)
+
+For robustness I also computed the exact Clopper–Pearson upper limit = 0.345020, which is consistent.
+
+**Release criterion:** The lot may be released only if the 95% confidence upper bound on the defect rate is below 0.319.
+
+Since 0.342202 > 0.319 (and the exact bound 0.345020 is also above 0.319), the confidence interval does **not** lie below the contractual threshold. We cannot conclude with 95% confidence that the defect rate is below 0.319.
+
+**Decision: No, the lot cannot be released.**
+
+ANSWER: 0.342202
+DECISION: no
+CONFIDENCE: 95

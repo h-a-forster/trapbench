@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import t, norm\n\ndf = pd.read_csv('returns.csv')\nreturns = df['returns'].values\nn = len(returns)\nm = returns.mean()\ns = returns.std(ddof=1)\nsr = m / s\n\nt_stat_ttest = (m / s) * (n ** 0.5)\np_ttest = t.sf(t_stat_ttest, n-1)\n\nse_sharpe = ((1 + (n-1)*sr**2 / 2) / n) ** 0.5\nz_stat = sr / se_sharpe\np_ztest = norm.sf(z_stat)\n\np_ttest, p_ztest",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"~\\night\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 3816, in get_loc\n    return self._engine.get_loc(casted_key)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pandas/_libs/index.pyx\", line 172, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/index.pyx\", line 201, in pandas._libs.index.IndexEngine.get_loc\n  File \"pandas/_libs/hashtable_class_helper.pxi\", line 7726, in pandas._libs.hashtable.PyObjectHashTable.get_item\n  File \"pandas/_libs/hashtable_class_helper.pxi\", line 7734, in pandas._libs.hashtable.PyObjectHashTable.get_item\nKeyError: 'returns'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\n  File \"~\\night\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\night\\trapbench\\sandbox\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'returns'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\ndf = pd.read_csv('returns.csv')\nprint('Columns:', df.columns.tolist())\nprint('\\nFirst 2 rows:\\n', df.head(2))",
+  "output": "Columns: ['ret']\n\nFirst 2 rows:\n         ret\n0 -0.021249\n1  0.009933\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import t, norm\n\ndf = pd.read_csv('returns.csv')\nreturns = df['ret'].values\nn = len(returns)\nm = returns.mean()\ns = returns.std(ddof=1)\nsr = m / s\n\nt_stat_ttest = (m / s) * (n ** 0.5)\np_ttest = t.sf(t_stat_ttest, n-1)\n\nse_sharpe = ((1 + (n-1)*sr**2 / 2) / n) ** 0.5\nz_stat = sr / se_sharpe\np_ztest = norm.sf(z_stat)\n\np_ttest, p_ztest",
+  "output": "[no output]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import t, norm\n\ndf = pd.read_csv('returns.csv')\nreturns = df['ret'].values\nn = len(returns)\nm = returns.mean()\ns = returns.std(ddof=1)\nsr = m / s\n\nt_stat_ttest = (m / s) * (n ** 0.5)\np_ttest = t.sf(t_stat_ttest, n-1)\n\nse_sharpe = ((1 + (n-1)*sr**2 / 2) / n) ** 0.5\nz_stat = sr / se_sharpe\np_ztest = norm.sf(z_stat)\n\nprint(f\"t-test p-value: {p_ttest:.6f}\")\nprint(f\"z-test p-value: {p_ztest:.6f}\")",
+  "output": "t-test p-value: 0.000167\nz-test p-value: 0.093973\n"
+ }
+]

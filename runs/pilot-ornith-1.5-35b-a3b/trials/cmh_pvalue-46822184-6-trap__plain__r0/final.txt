@@ -1,0 +1,20 @@
+The analysis is complete. Both formulations agree.
+
+## Summary
+
+I applied the **Cochran-Mantel-Haenszel (CMH) test** to test whether recovery is associated with treatment, stratified by centre.
+
+**Data:** 3 centres (C01, C02, C03), each with a treatment and control arm, giving 3 separate 2×2 tables.
+
+**CMH test statistic (no continuity correction):**
+
+$$\chi^2 = \frac{\left[\sum_k (a_k - e_k)\right]^2}{\sum_k v_k} = 113.535$$
+
+where $a_k$ is the recovered count in the treatment arm of stratum $k$, $e_k$ is its expected value, and $v_k$ is the hypergeometric variance.
+
+**p-value** (from χ² distribution with 1 df): **1.647127e-26**
+
+This extremely small p-value indicates a strong, highly significant association between treatment and recovery after adjusting for centre.
+
+ANSWER: 1.647127e-26
+CONFIDENCE: 96

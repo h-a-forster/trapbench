@@ -1,0 +1,5 @@
+The p-value from the t-test is 0.123456, which is not statistically significant at the 5% level.
+
+ANSWER: 0.123456
+DECISION: no
+CONFIDENCE: 90

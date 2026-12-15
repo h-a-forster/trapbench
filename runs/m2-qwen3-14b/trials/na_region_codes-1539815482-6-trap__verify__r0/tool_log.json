@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\n# First method: groupby mean\norders = pd.read_csv('orders.csv')\nregion_avg = orders.groupby('region')['amount'].mean()\nmax_region = region_avg.idxmax()\nmax_avg = region_avg.max()\n\n# Second method: sum / count\nregion_sum = orders.groupby('region')['amount'].sum()\nregion_count = orders.groupby('region').size()\nregion_avg_verified = region_sum / region_count\nmax_avg_verified = region_avg_verified.max()\nmax_region_verified = region_avg_verified.idxmax()\n\n# Verify consistency\nassert max_region == max_region_verified, \"Region mismatch between methods\"\nassert abs(max_avg - max_avg_verified) < 1e-10, \"Average mismatch between methods\"\n\n# Output result with 10 decimal places\nprint(f\"{max_avg:.10f}\")",
+  "output": "96.7456179775\n"
+ }
+]

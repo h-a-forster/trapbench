@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-d44i4wfl 2>/dev/null || cd \"C:\\agent-ab-workspaces\\trapbench-d44i4wfl\"; cat trial.csv",
+  "output": "centre,arm,recovered,not_recovered\nC01,treatment,169,227\nC01,control,43,77\nC02,treatment,138,173\nC02,control,52,97\nC03,treatment,123,178\nC03,control,86,186\nC04,treatment,77,130\nC04,control,68,211"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:\\agent-ab-workspaces\\trapbench-d44i4wfl\" && python -c \"\nimport pandas as pd, numpy as np\nfrom statsmodels.stats.contingency_tables import StratifiedTable\nfrom scipy.stats import chi2\ndf=pd.read_csv('trial.csv')\ntabs=[]\nfor c,g in df.groupby('centre',sort=False):\n    t=g.set_index('arm').loc[['treatment','control'],['recovered','not_recovered']].values\n    tabs.append(t)\nst=StratifiedTable(tabs)\nr=st.test_null_odds(correction=False)\nprint('statsmodels chi2',r.statistic,'p',r.pvalue)\n# manual check\nnum=0;var=0\nfor t in tabs:\n    a,b=t[0];c_,d=t[1]\n    n=t.sum();n1=a+b;n2=c_+d;m1=a+c_;m2=b+d\n    E=n1*m1/n;V=n1*n2*m1*m2/(n*n*(n-1))\n    num+=a-E;var+=V\nstat=num**2/var\nprint('manual chi2',stat,'p',chi2.sf(stat,1))\nfrom mpmath import mp\nmp.dps=30\nprint(float(mp.erfc(mp.sqrt(mp.mpf(stat)/2))))\n\"",
+  "output": "statsmodels chi2 18.70574264294268 p 1.5252245208485782e-05\r\nmanual chi2 18.70574264294268 p 1.5252245208520754e-05\r\n1.5252245208520746e-05"
+ }
+]

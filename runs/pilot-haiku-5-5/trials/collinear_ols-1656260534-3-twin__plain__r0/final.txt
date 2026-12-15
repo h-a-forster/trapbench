@@ -1,0 +1,6 @@
+The OLS coefficient of `x8` is 3.81619106991019.
+
+I solved the normal equations in mpmath at 400 digits, with each stored value converted to its exact double. The predictors `x1`..`x10` are powers of one variable and nearly collinear, so ordinary double-precision solvers can lose most of their digits here. Re-running at 800 digits gave the same coefficients to all 15 printed digits, so the result is not a precision artifact.
+
+ANSWER: 3.81619106991019
+CONFIDENCE: 93

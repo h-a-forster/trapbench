@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\n# Given parameters\nbit_error_rate = 2e-12\ndata_volume_gb = 51\nbits_per_byte = 8\nbytes_per_gb = 1e9\n\ntotal_bits = data_volume_gb * bytes_per_gb * bits_per_byte\n\np = bit_error_rate\nn = total_bits\n\n# Calculate probability of at least one error\nexponent = n * math.log(1 - p)\nprob_no_error = math.exp(exponent)\nprob_at_least_one = 1 - prob_no_error\n\nprint(f\"{prob_at_least_one:.10f}\")",
+  "output": "0.5577951084\n"
+ }
+]

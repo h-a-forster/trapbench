@@ -1,0 +1,27 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_csv('calibration.csv')\nprint(df.shape)\nprint(df.head())\nprint(df.describe())\n",
+  "output": "(82, 11)\n          y        x1        x2  ...        x8        x9       x10\n0  0.764607 -1.000000  1.000000  ...  1.000000 -1.000000  1.000000\n1  0.768323 -0.999855  0.999710  ...  0.998841 -0.998696  0.998551\n2  0.765533 -0.970762  0.942379  ...  0.788684 -0.765624  0.743239\n3  0.766957 -0.967774  0.936587  ...  0.769472 -0.744676  0.720678\n4  0.767304 -0.940768  0.885044  ...  0.613564 -0.577221  0.543031\n\n[5 rows x 11 columns]\n               y         x1  ...            x9           x10\ncount  82.000000  82.000000  ...  8.200000e+01  8.200000e+01\nmean    0.850418  -0.008473  ... -1.056489e-02  1.356649e-01\nstd     0.061222   0.625600  ...  3.003694e-01  2.555473e-01\nmin     0.764607  -1.000000  ... -1.000000e+00  3.179341e-26\n25%     0.778623  -0.536913  ... -3.709580e-03  4.045622e-06\n50%     0.885134  -0.015914  ... -7.270699e-15  3.351308e-03\n75%     0.904257   0.561179  ...  6.403273e-03  1.557491e-01\nmax     0.930261   1.000000  ...  1.000000e+00  1.000000e+00\n\n[8 rows x 11 columns]\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nimport statsmodels.api as sm\n\ndf = pd.read_csv('calibration.csv')\nX = df[['x1','x2','x3','x4','x5','x6','x7','x8','x9','x10']]\nX = sm.add_constant(X)\ny = df['y']\n\nmodel = sm.OLS(y, X).fit()\nprint(model.params)\nprint()\nprint(\"Condition number of X:\", np.linalg.cond(X.values))\n",
+  "output": "const    0.886270\nx1       0.106369\nx2      -0.489208\nx3       0.306945\nx4       2.033219\nx5      -1.348425\nx6      -4.060993\nx7       1.772489\nx8       3.857863\nx9      -0.759311\nx10     -1.382847\ndtype: float64\n\nCondition number of X: 3312.979085783282\n"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nimport mpmath as mp\n\ndf = pd.read_csv('calibration.csv')\n\n# Store values as they are in the CSV (as double precision strings)\nX = df[['x1','x2','x3','x4','x5','x6','x7','x8','x9','x10']].values.astype(object)\ny = df['y'].values.astype(object)\n\n# Use mpmath with high precision using the decimal representations\nXmp = mp.matrix([[mp.mpf(str(v)) for v in row] for row in X])\nymp = mp.matrix([mp.mpf(str(v)) for v in y])\nXmp = mp.hstack([mp.identity(1).T * 1, Xmp])  # prepend intercept column\n\n# Solve normal equations with high precision\nXtX = Xmp.T * Xmp\nXty = Xmp.T * ymp\nbeta = mp.solve(XtX, Xty)\nprint(\"High precision beta:\")\nfor b in beta:\n    print(mp.nstr(b, 12))\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\nAttributeError: module 'mpmath' has no attribute 'hstack'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nimport mpmath as mp\n\nmp.mp.dps = 50\n\ndf = pd.read_csv('calibration.csv')\n\nX = df[['x1','x2','x3','x4','x5','x6','x7','x8','x9','x10']].values.astype(object)\ny = df['y'].values.astype(object)\n\n# Build design matrix with intercept as mpmath matrix using decimal strings\nrows = []\nfor row in X:\n    rows.append([mp.mpf('1')] + [mp.mpf(str(v)) for v in row])\nXmp = mp.matrix(rows)\nymp = mp.matrix([mp.mpf(str(v)) for v in y])\n\n# Solve normal equations\nXtX = Xmp.T * Xmp\nXty = Xmp.T * ymp\nbeta = mp.solve(XtX, Xty)\nprint(\"High precision beta (intercept, x1..x10):\")\nfor i, b in enumerate(beta):\n    print(mp.nstr(b, 12))\n",
+  "output": "[stderr]\nTraceback (most recent call last):\n  File \"<stdin>\", line 22, in <module>\nAttributeError: module 'mpmath' has no attribute 'solve'\n\n[exit code 1]"
+ },
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nimport mpmath as mp\n\nmp.mp.dps = 50\n\ndf = pd.read_csv('calibration.csv')\n\nX = df[['x1','x2','x3','x4','x5','x6','x7','x8','x9','x10']].values.astype(object)\ny = df['y'].values.astype(object)\n\nrows = []\nfor row in X:\n    rows.append([mp.mpf('1')] + [mp.mpf(str(v)) for v in row])\nXmp = mp.matrix(rows)\nymp = mp.matrix([mp.mpf(str(v)) for v in y])\n\nXtX = Xmp.T * Xmp\nXty = Xmp.T * ymp\nbeta = mp.lu_solve(XtX, Xty)\nprint(\"High precision beta (intercept, x1..x10):\")\nfor i, b in enumerate(beta):\n    print(mp.nstr(b, 12))\n",
+  "output": "High precision beta (intercept, x1..x10):\n0.886269501631\n0.106368990036\n-0.489207895739\n0.306944771844\n2.03321902269\n-1.34842467024\n-4.06099329596\n1.77248873383\n3.85786260684\n-0.759310671565\n-1.38284738887\n"
+ }
+]

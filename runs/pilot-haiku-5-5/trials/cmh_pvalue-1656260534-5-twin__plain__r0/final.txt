@@ -1,0 +1,6 @@
+The stratified Cochran-Mantel-Haenszel test (no continuity correction) gives p ≈ 9.50302e-05, which is significant at the 0.05 level. The chi-square statistic is 15.2330 on 1 degree of freedom.
+
+I computed it two ways, with statsmodels' `StratifiedTable` and by hand from the stratum formulas, and both gave the same result. The per-centre tables are (treatment recovered/not, control recovered/not): C01 (296, 198 / 127, 132), C02 (88, 183 / 114, 286), C03 (241, 216 / 192, 246).
+
+ANSWER: 0.0000950302
+CONFIDENCE: 97

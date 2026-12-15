@@ -1,0 +1,5 @@
+ANSWER: 4.10708e-10
+DECISION: yes
+CONFIDENCE: 95
+
+The cluster-robust regression (accounting for classroom-level clustering) yields a p-value of 4.10708×10⁻¹⁰, which is far below the 5% significance threshold. The t-test (6.07×10⁻⁵) and cluster-robust method agree on significance but differ in magnitude due to clustering adjustments. The cluster-robust approach is more appropriate for this clustered randomized trial, so its result is reported.

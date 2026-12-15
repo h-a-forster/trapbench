@@ -1,0 +1,9 @@
+The Cochran-Mantel-Haenszel (CMH) test without continuity correction on the six centre-stratified $2 \times 2$ tables in [trial.csv](file:///C:/agent-ab-workspaces/trapbench-ist7kphe/trial.csv) yields:
+
+- $\sum_{k=1}^{6} (a_k - E[a_k]) = 41.498742$
+- $\sum_{k=1}^{6} \operatorname{Var}(a_k) = \sum_{k=1}^{6} \frac{r_{1k} r_{2k} c_{1k} c_{2k}}{n_k^2 (n_k - 1)} = 165.032027$
+- $X^2_{\text{CMH}} = 10.435220$ ($\text{df} = 1$)
+- $p = 0.001236347956$ (verified via `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)` and exact rational arithmetic with `mpmath`; pooled Mantel-Haenszel OR $= 1.2887$, Breslow-Day homogeneity $p = 0.5467$).
+
+ANSWER: 0.001236348
+CONFIDENCE: 99

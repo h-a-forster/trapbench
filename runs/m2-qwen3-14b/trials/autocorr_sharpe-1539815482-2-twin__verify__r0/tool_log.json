@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport scipy.stats as stats\n\n# Load data\ndf = pd.read_csv('returns.csv')\nreturns = df.values.flatten()\nn = len(returns)\nmean = returns.mean()\nstd = returns.std(ddof=1)  # sample standard deviation\n\n# Compute t-statistic\nt_stat = (mean * (n**0.5)) / std\n\n# p-value using t-test\np_value_t = stats.t.sf(t_stat, df=n-1)\n\n# p-value using normal approximation\np_value_normal = stats.norm.sf(t_stat)\n\nprint(f\"t-test p-value: {p_value_t}\")\nprint(f\"Normal approximation p-value: {p_value_normal}\")",
+  "output": "t-test p-value: 0.0015078717656560841\nNormal approximation p-value: 0.001471579874165975\n"
+ }
+]

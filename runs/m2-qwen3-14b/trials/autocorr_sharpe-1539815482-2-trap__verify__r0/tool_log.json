@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import norm, t\n\ndf = pd.read_csv('returns.csv')\nreturns = df.iloc[:, 0].values\nn = len(returns)\nm = np.mean(returns)\ns = np.std(returns, ddof=1)\nsharpe = m / s\nz = sharpe * np.sqrt(n)\np_normal = norm.sf(z)\nt_stat = sharpe * np.sqrt(n)\np_t = t.sf(t_stat, df=n-1)\nprint(f\"p-value (normal): {p_normal}\")\nprint(f\"p-value (t): {p_t}\")\nprint(f\"Decision: {'yes' if p_normal < 0.05 else 'no'}\")",
+  "output": "p-value (normal): 0.011707528570683287\np-value (t): 0.011816949424748771\nDecision: yes\n"
+ }
+]

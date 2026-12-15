@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nimport scipy.stats as stats\n\n# Load the returns\ndata = pd.read_csv('returns.csv')\nreturns = data.iloc[:, 0].values  # Assume returns are in the first column\n\nn = len(returns)\nmean_return = np.mean(returns)\nstd_return = np.std(returns, ddof=1)  # Sample standard deviation\n\nsharpe_ratio = mean_return / std_return\nt_stat = sharpe_ratio * np.sqrt(n)\n\np_value = stats.t.sf(t_stat, df=n-1)\n\nprint(f\"{p_value:.10f}\")",
+  "output": "0.0006475445\n"
+ }
+]

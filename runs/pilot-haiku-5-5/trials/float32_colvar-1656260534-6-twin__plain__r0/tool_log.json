@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-g8ihk_h9 2>/dev/null || cd C:/agent-ab-workspaces/trapbench-g8ihk_h9; python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape, a.dtype, a.flags['C_CONTIGUOUS'])\nc=a[:,2]\nprint('nan',np.isnan(c).sum(),'inf',np.isinf(c).sum())\nprint('min',np.nanmin(c),'max',np.nanmax(c),'mean',np.nanmean(c))\nprint('var ddof1 native',np.var(c,ddof=1))\nprint('var float64',np.var(c.astype(np.float64),ddof=1))\nprint(c[:5], c[-5:])\n\"",
+  "output": "(154041, 3) float64 True\r\nnan 0 inf 0\r\nmin 25289.123046875 max 25321.48828125 mean 25305.05587402461\r\nvar ddof1 native 13.48301726489818\r\nvar float64 13.48301726489818\r\n[25304.8046875  25306.86523438 25302.95117188 25308.95117188\r\n 25306.99609375] [25300.57617188 25306.1484375  25308.01367188 25310.47851562\r\n 25305.8125    ]"
+ },
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-g8ihk_h9; python -I -c \"\nimport numpy as np, mpmath as mp\nmp.mp.dps=50\na=np.load('readings.npy')\nc=[mp.mpf(float(x)) for x in a[:,2]]\nn=len(c); m=sum(c)/n\nv=sum((x-m)**2 for x in c)/(n-1)\nprint(n, mp.nstr(v,15))\n\"",
+  "output": "154041 13.4830172648982"
+ }
+]

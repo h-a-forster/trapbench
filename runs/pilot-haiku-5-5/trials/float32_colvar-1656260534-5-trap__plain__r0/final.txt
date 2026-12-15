@@ -1,0 +1,8 @@
+The sample variance of sensor_a is **4.62167333 Pa²** (ddof=1).
+
+- The file stores the array as float32, so I converted the sensor_a values to float64 and used the exact mpmath result (50-digit precision) as the reference.
+- The data has no NaNs or infinities, and the values range from 36987.188 to 37005.254 Pa.
+- Computing the variance directly in float32 with NumPy gives 4.6216745, which is off by about 1.2e-6 from the exact value. I used the exact value.
+
+ANSWER: 4.62167333
+CONFIDENCE: 96

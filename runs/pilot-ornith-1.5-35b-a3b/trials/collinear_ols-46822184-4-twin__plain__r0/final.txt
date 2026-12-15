@@ -1,0 +1,6 @@
+All three independent methods (QR decomposition, centered lstsq, and statsmodels) agree on the x4 coefficient. The design matrix has a condition number of ~3010 (from the high collinearity since xk = x1^k), but the estimates are stable and consistent across methods.
+
+The estimated coefficient of x4 is **2.058674**.
+
+ANSWER: 2.058674
+CONFIDENCE: 99

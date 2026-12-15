@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.formula.api as smf\nimport scipy.stats as stats\n\ndf = pd.read_csv('scores.csv')\n\nmodel = smf.ols('score ~ programme', data=df).fit(cov_type='cluster', cov_kwds={'groups': df['classroom']})\n\nbeta = model.params['programme']\nse = model.bse['programme']\nt_stat = beta / se\np_value = 2 * stats.t.sf(abs(t_stat), df=model.df_resid)\n\nprint(f\"p-value: {p_value}\")\nprint(f\"t_stat: {t_stat}\")\nprint(f\"beta: {beta}\")\nprint(f\"se: {se}\")",
+  "output": "p-value: 5.519695206723197e-07\nt_stat: 5.099937946141351\nbeta: 9.11277777777796\nse: 1.786840913363025\n"
+ }
+]

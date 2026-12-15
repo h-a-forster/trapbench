@@ -1,0 +1,8 @@
+The OLS coefficient of `x2` is **−0.550309136708**.
+
+The predictors are powers of `x1`, so the design matrix is badly ill-conditioned. I fit it by QR decomposition at 400-digit precision rather than with a standard double-precision solver, which would lose most of its accuracy here. Parsing the stored values as exact doubles and as the file's decimal strings gives −0.550309136708006 and −0.550309136708005, so the result is stable to about 14 digits.
+
+The full coefficient vector (intercept, x1..x10) is approximately: 0.889567, 0.090282, −0.550309, 0.476750, 2.382896, −1.950274, −4.958260, 2.612526, 4.898627, −1.158402, −1.820198.
+
+ANSWER: -0.550309136708
+CONFIDENCE: 90

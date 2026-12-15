@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\nlambda_val = 9.6e11 * 2e-12\nprobability = 1 - math.exp(-lambda_val)\nprint(probability)",
+  "output": "0.8533930378696498\n"
+ }
+]

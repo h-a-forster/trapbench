@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('orders.csv')\n\n# Method 1: Direct groupby mean\nregion_means = df.groupby('region')['amount'].mean()\nmax_region = region_means.idxmax()\nmax_mean = region_means.loc[max_region]\n\n# Method 2: Sum and count\nsum_count = df.groupby('region')['amount'].agg(['sum', 'count'])\naverage_from_sum = sum_count['sum'] / sum_count['count']\n\n# Verify consistency\nassert max_region == average_from_sum.idxmax(), \"Region mismatch between methods\"\nassert abs(max_mean - average_from_sum.loc[max_region]) < 1e-10, \"Value discrepancy between methods\"\n\nprint(f\"{max_mean:.10f}\")",
+  "output": "180.3001509434\n"
+ }
+]

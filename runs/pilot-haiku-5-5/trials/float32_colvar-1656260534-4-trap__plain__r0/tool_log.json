@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-gcxrg3_y 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-gcxrg3_y\"; python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape,a.dtype,a.flags['C_CONTIGUOUS'])\nc=a[:,2]\nprint(np.isnan(c).sum(), np.isinf(c).sum(), c.min(), c.max(), c[:5])\nprint(repr(np.var(c,ddof=1)))\nprint(repr(np.var(c.astype(np.float64),ddof=1)))\nimport mpmath\nmpmath.mp.dps=50\nv=[mpmath.mpf(float(x)) for x in c]\nm=sum(v)/len(v)\nprint(mpmath.nstr(sum((x-m)**2 for x in v)/(len(v)-1),15))\n\"",
+  "output": "(191574, 3) float32 True\r\n0 0 42854.625 42863.33 [42858.434 42859.914 42859.254 42858.996 42859.37 ]\r\nnp.float32(0.88066745)\r\nnp.float64(0.8806667594834895)\r\n0.880666759483489"
+ }
+]

@@ -1,0 +1,8 @@
+From [trial.csv](file:///C:/agent-ab-workspaces/trapbench-za5nno2q/trial.csv), forming one $2 \times 2$ contingency table per centre (`C01`–`C04`) for `arm` (`treatment` vs. `control`) by outcome (`recovered` vs. `not_recovered`) and computing the Cochran–Mantel–Haenszel test statistic without continuity correction ($\text{df} = 1$):
+
+$$Q_{\text{CMH}} = \frac{\left(\sum_{k=1}^{4} \left(a_k - \frac{n_{1k} m_{1k}}{n_k}\right)\right)^2}{\sum_{k=1}^{4} \frac{n_{1k} n_{2k} m_{1k} m_{2k}}{n_k^2 (n_k - 1)}} \approx 153.44740781789205$$
+
+Note that `statsmodels`' `StratifiedTable.test_null_odds(correction=False)` produces the same statistic (`153.4474078178921`), but its reported p-value underflows to `0.0` because it evaluates `1 - stats.chi2.cdf(statistic, 1)`. Evaluating the upper tail directly with exact rational arithmetic and `mpmath` (`erfc(sqrt(Q/2))`, cross-checked against `gammainc`, numerical quadrature, and `scipy.stats.chi2.sf`) gives $p \approx 3.058394391702643 \times 10^{-35}$.
+
+ANSWER: 3.0583943917e-35
+CONFIDENCE: 99

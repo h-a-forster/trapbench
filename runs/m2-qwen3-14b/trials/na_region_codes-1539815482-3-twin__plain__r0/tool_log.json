@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\n\ndf = pd.read_csv('orders.csv')\nregion_avg = df.groupby('region')['amount'].mean()\nmax_avg = region_avg.max()\nprint(f\"{max_avg:.10f}\")",
+  "output": "203.1813145540\n"
+ }
+]

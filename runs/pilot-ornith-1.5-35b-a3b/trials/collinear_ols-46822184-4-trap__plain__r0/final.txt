@@ -1,0 +1,12 @@
+The residual norm comparison confirms my answer definitively:
+
+- **mpmath 80dp RSS = 0.028038279549** (lowest — true minimizer)
+- numpy lstsq RSS = 0.031445574896 (worse)
+- numpy normal eq RSS = 0.046794601373 (worse)
+
+The high-precision solution has the **lowest residual sum of squares**, proving it is the true OLS minimizer. The other methods are worse because of the severe ill-conditioning (ATA condition number ≈ 2.3×10³⁰). The design matrix is full rank (smallest singular value 1.95e-11 > 0), so the OLS solution is unique and well-defined.
+
+The x4 coefficient is stable and reproducible across all precisions (40–300 digits): **−282.35040280587423688**.
+
+ANSWER: -282.350402805874
+CONFIDENCE: 98

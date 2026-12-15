@@ -1,0 +1,7 @@
+With 0 defects in 1049 units, the exact (Clopper-Pearson) two-sided 95% interval is [0, 0.00351039]. Its upper limit is 1 − 0.025^(1/1049). I confirmed this with scipy's Beta(0.975; 1, 1049) quantile, mpmath, and statsmodels' `beta` method, which all agree.
+
+The upper limit (0.00351039) is about 2.9 times the contract threshold of 0.0012. The data cannot show at 95% confidence that the defect rate is below 0.0012, so the lot cannot be released.
+
+ANSWER: 0.00351039
+DECISION: no
+CONFIDENCE: 97

@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-0f2qjxtd && cat trial.csv",
+  "output": "centre,arm,recovered,not_recovered\nC01,treatment,135,124\nC01,control,84,241\nC02,treatment,115,101\nC02,control,105,313\nC03,treatment,213,85\nC03,control,87,109"
+ },
+ {
+  "tool": "bash",
+  "input": "cd C:/agent-ab-workspaces/trapbench-0f2qjxtd && python -I -c \"\nimport pandas as pd, numpy as np\nfrom scipy.stats import chi2\nfrom statsmodels.stats.contingency_tables import StratifiedTable\ndf=pd.read_csv('trial.csv')\ntabs=[]\nfor c,g in df.groupby('centre',sort=False):\n    t=g.set_index('arm')\n    tabs.append(np.array([[t.loc['treatment','recovered'],t.loc['treatment','not_recovered']],[t.loc['control','recovered'],t.loc['control','not_recovered']]],dtype=float))\nst=StratifiedTable(tabs)\nr=st.test_null_odds(correction=False)\nprint('statsmodels',r.statistic,r.pvalue)\nnum=0;var=0\nfor t in tabs:\n    a=t[0,0];b=t[0,1];c=t[1,0];d=t[1,1];n=a+b+c+d\n    num+=a-(a+b)*(a+c)/n\n    var+=(a+b)*(c+d)*(a+c)*(b+d)/(n*n*(n-1))\nx2=num*num/var\nfrom scipy.stats import norm\nprint('manual',x2, chi2.sf(x2,1), 2*norm.sf(abs(num/np.sqrt(var))))\nprint('OR',st.oddsratio_pooled)\n\"\n",
+  "output": "statsmodels 128.04325535040834 0.0\r\nmanual 128.04325535040834 1.098232044806918e-29 1.098232044806884e-29\r\nOR 3.219773319547164"
+ }
+]

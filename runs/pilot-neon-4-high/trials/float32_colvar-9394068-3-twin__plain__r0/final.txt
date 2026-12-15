@@ -1,0 +1,4 @@
+The sample variance (`ddof=1`) of `sensor_c` (column index `2`, 154,599 finite `float64` readings) in [readings.npy](file:///C:/agent-ab-workspaces/trapbench-5lnyyh0v/readings.npy), computed exactly via rational arithmetic (`fractions.Fraction` / `statistics.variance`) and confirmed with `numpy.var(..., ddof=1)`, is **11.131466879556754 Pa²**.
+
+ANSWER: 11.131466879556754
+CONFIDENCE: 100

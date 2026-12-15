@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\nlambda_val = 3e-16 * 4.8e15\nresult = 1 - math.exp(-lambda_val)\nprint(f\"{result:.15f}\")",
+  "output": "0.763072241317878\n"
+ }
+]

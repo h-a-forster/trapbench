@@ -1,0 +1,16 @@
+Using the 4 centre-stratified $2 \times 2$ tables from [trial.csv](file:///C:/agent-ab-workspaces/trapbench-1utkjdo3/trial.csv):
+
+- **Stratum summary**:
+  - `C01`: treatment 133/343 (38.8%) vs control 144/459 (31.4%), OR = 1.385
+  - `C02`: treatment 247/492 (50.2%) vs control 138/332 (41.6%), OR = 1.417
+  - `C03`: treatment 66/135 (48.9%) vs control 61/158 (38.6%), OR = 1.521
+  - `C04`: treatment 145/299 (48.5%) vs control 164/404 (40.6%), OR = 1.378
+- **Cochran–Mantel–Haenszel test (no continuity correction)** via `statsmodels.stats.contingency_tables.StratifiedTable.test_null_odds(correction=False)` and verified with exact rational + `mpmath` arithmetic:
+  - $\sum_k (a_k - E_k) = 52.714522232352$
+  - $\sum_k V_k = 154.172460896459$
+  - $\chi^2_{\text{CMH}} = 18.024106497537$ ($\text{df} = 1$)
+  - Pooled Mantel–Haenszel OR = $1.409$ (homogeneity test $p = 0.987$)
+  - Two-sided $p = 2.181252704867 \times 10^{-5}$
+
+ANSWER: 2.1812527e-05
+CONFIDENCE: 98

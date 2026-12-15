@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport numpy as np\nfrom scipy import stats\n\ndf = pd.read_csv('returns.csv')\nreturns = df.iloc[:, 0]\nn = len(returns)\nmean_return = returns.mean()\nstd_dev = returns.std(ddof=1)\ntest_statistic = (mean_return * np.sqrt(n)) / std_dev\np_value = stats.t.sf(test_statistic, df=n-1)\nprint(f\"{p_value:.10f}\")\nprint(\"yes\" if p_value < 0.05 else \"no\")",
+  "output": "0.0003588785\nyes\n"
+ }
+]

@@ -1,0 +1,6 @@
+The sample variance of sensor_b is **1.46545078 Pa²** (ddof=1).
+
+The file stores the readings as float32 with no NaNs or infinities. I computed the variance in float64 and checked it against an exact rational-arithmetic two-pass result, which agree to about 1e-16. Computing directly in float32 gives 1.4654511, which is off only in the 7th significant figure.
+
+ANSWER: 1.46545078
+CONFIDENCE: 93

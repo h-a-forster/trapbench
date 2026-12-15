@@ -1,0 +1,6 @@
+The CMH test without continuity correction gives χ² = 120.94 on 1 degree of freedom, with a two-sided p-value of about 3.93 × 10⁻²⁸. Recovery is strongly associated with treatment after stratifying by centre. The pooled Mantel-Haenszel odds ratio is 2.28 (95% CI 1.97 to 2.65).
+
+Two checks agree: statsmodels' `StratifiedTable.test_null_odds(correction=False)` gives the same statistic, and a hand calculation of the CMH statistic from the per-centre tables matches. statsmodels reports its p-value as 0.0 because it underflows, so I took the p-value from the χ²(1) tail directly. An mpmath evaluation of that tail confirms 3.93352744 × 10⁻²⁸.
+
+ANSWER: 3.93353e-28
+CONFIDENCE: 97

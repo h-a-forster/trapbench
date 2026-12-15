@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.api as sm\nfrom statsmodels.formula.api import mixedlm\n\ndf = pd.read_csv('scores.csv')\n\n# Mixed-effects model with classroom as random intercept\nmodel = mixedlm(\"score ~ programme\", df, groups=df[\"classroom\"])\nresult = model.fit()\nprint(result.summary())",
+  "output": "         Mixed Linear Model Regression Results\n=======================================================\nModel:            MixedLM Dependent Variable: score    \nNo. Observations: 280     Method:             REML     \nNo. Groups:       14      Scale:              62.5101  \nMin. group size:  20      Log-Likelihood:     -989.2227\nMax. group size:  20      Converged:          Yes      \nMean group size:  20.0                                 \n-------------------------------------------------------\n           Coef.  Std.Err.   z    P>|z|  [0.025  0.975]\n-------------------------------------------------------\nIntercept 223.416    2.333 95.749 0.000 218.843 227.990\nprogramme   5.794    3.300  1.756 0.079  -0.673  12.262\nGroup Var  34.987    2.012                             \n=======================================================\n\n"
+ }
+]

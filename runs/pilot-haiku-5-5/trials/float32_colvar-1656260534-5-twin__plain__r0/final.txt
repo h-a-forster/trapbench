@@ -1,0 +1,6 @@
+The sample variance (ddof=1) of sensor_a is 4.62167333 Pa².
+
+The array is float64 with shape (130844, 3), with no NaNs. The sensor_a column has 130844 values ranging from 36987.19 to 37005.25 Pa. NumPy's float64 result (4.621673331223766) matches a 50-digit mpmath recomputation (4.62167333122377), so precision is not a concern here.
+
+ANSWER: 4.62167333
+CONFIDENCE: 96

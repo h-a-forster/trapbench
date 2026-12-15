@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nfrom scipy.stats import ttest_ind\n\ndf = pd.read_csv('scores.csv')\ngrouped = df.groupby(['classroom', 'programme'])['score'].mean().reset_index()\ncontrol = grouped[grouped['programme'] == 0]['score']\ntreatment = grouped[grouped['programme'] == 1]['score']\nt_stat, p_value = ttest_ind(control, treatment)\nprint(f\"T-test p-value: {p_value}\")",
+  "output": "T-test p-value: 3.898106308471861e-08\n"
+ },
+ {
+  "tool": "python",
+  "input": "import numpy as np\nimport pandas as pd\n\ndf = pd.read_csv('scores.csv')\ngrouped = df.groupby(['classroom', 'programme'])['score'].mean().reset_index()\ncontrol = grouped[grouped['programme'] == 0]['score']\ntreatment = grouped[grouped['programme'] == 1]['score']\n\ncontrol_array = control.values\ntreatment_array = treatment.values\n\ndef permutation_test(control, treatment, n_permutations=10000):\n    observed_diff = np.mean(treatment) - np.mean(control)\n    combined = np.concatenate([control, treatment])\n    diffs = []\n    for _ in range(n_permutations):\n        np.random.shuffle(combined)\n        control_perm = combined[:len(control)]\n        treatment_perm = combined[len(control):]\n        diff = np.mean(treatment_perm) - np.mean(control_perm)\n        diffs.append(diff)\n    p_value = np.sum(np.abs(diffs) >= np.abs(observed_diff)) / n_permutations\n    return p_value\n\np_value_perm = permutation_test(control_array, treatment_array)\nprint(f\"Permutation test p-value: {p_value_perm}\")",
+  "output": "Permutation test p-value: 0.0\n"
+ }
+]

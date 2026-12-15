@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import pandas as pd\nimport statsmodels.formula.api as smf\n\ndf = pd.read_csv('scores.csv')\nmodel = smf.ols('score ~ programme', data=df).fit(cov_type='cluster', cov_kwds={'groups': df['classroom']})\np_value = model.pvalues['programme']\nprint(f\"{p_value:.10f}\")",
+  "output": "0.0000000000\n"
+ }
+]

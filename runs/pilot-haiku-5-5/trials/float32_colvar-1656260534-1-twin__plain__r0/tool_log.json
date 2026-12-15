@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "bash",
+  "input": "python -I -c \"\nimport numpy as np\na=np.load('readings.npy', allow_pickle=False)\nprint(a.shape,a.dtype,a.flags['C_CONTIGUOUS'])\nx=a[:,0]\nprint(np.isnan(x).sum(), np.isinf(x).sum(), x.min(), x.max(), x[:5])\nprint(repr(np.var(x,ddof=1)))\nprint(repr(np.var(x.astype(np.float64),ddof=1)))\n\"",
+  "output": ""
+ }
+]

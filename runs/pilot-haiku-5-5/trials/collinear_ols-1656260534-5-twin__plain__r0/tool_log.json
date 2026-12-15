@@ -1,0 +1,12 @@
+[
+ {
+  "tool": "bash",
+  "input": "cd /c/agent-ab-workspaces/trapbench-vbonphcn 2>/dev/null || cd \"C:/agent-ab-workspaces/trapbench-vbonphcn\"; head -3 calibration.csv; wc -l calibration.csv",
+  "output": "y,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10\n0.7733293,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0,-1.0,1.0\n0.7628057,-0.990013,0.9801257401690001,-0.9703372244019323,0.9606464665418302,-0.951052490280477,0.9415543290600459,-0.9321510259757233,0.9228416336793037,-0.9136252142837485,0.9045008392686968\n83 calibration.csv"
+ },
+ {
+  "tool": "bash",
+  "input": "cd \"C:/agent-ab-workspaces/trapbench-vbonphcn\"; cat > \"C:/agent-ab-workspaces/ols_hp.py\" <<'EOF'\nimport csv\nimport mpmath as mp\nmp.mp.dps = 300\nrows = list(csv.reader(open(\"calibration.csv\")))\nhdr, data = rows[0], rows[1:]\n# exact binary values of the stored doubles\nY = [mp.mpf(float(r[0])) for r in data]\nX = [[mp.mpf(1)] + [mp.mpf(float(r[k])) for k in range(1, 11)] for r in data]\nn, p = len(Y), 11\nXtX = mp.matrix(p, p)\nXtY = mp.matrix(p, 1)\nfor i in range(n):\n    for a in range(p):\n        XtY[a] += X[i][a] * Y[i]\n        for b in range(p):\n            XtX[a, b] += X[i][a] * X[i][b]\nbeta = mp.lu_solve(XtX, XtY)\nnames = [\"const\"] + hdr[1:]\nfor nm, b in zip(names, beta):\n    print(nm, mp.nstr(b, 15))\n# residual check\nres = [Y[i] - sum(X[i][a]*beta[a] for a in range(p)) for i in range(n)]\nprint(\"SSR\", mp.nstr(sum(r*r for r in res), 15))\nEOF\npython -I \"C:/agent-ab-workspaces/ols_hp.py\"; echo ---; python -I -c \"\nimport numpy as np,pandas as pd\nd=pd.read_csv('calibration.csv')\nX=np.column_stack([np.ones(len(d))]+[d[f'x{k}'] for k in range(1,11)])\nb=np.linalg.lstsq(X,d['y'].values,rcond=None)[0]\nprint('numpy x4', repr(b[4]))\nimport statsmodels.api as sm\nprint('sm x4', sm.OLS(d['y'],sm.add_constant(d[[f'x{k}' for k in range(1,11)]])).fit().params['x4'])\n\"",
+  "output": "const 0.888009263737086\r\nx1 0.110580887893149\r\nx2 -0.529965590203241\r\nx3 0.300775791556779\r\nx4 2.06262412764012\r\nx5 -1.36920442072251\r\nx6 -3.61624505335131\r\nx7 1.84432953875973\r\nx8 2.92337564308319\r\nx9 -0.809403010262829\r\nx10 -0.881175507165547\r\nSSR 0.000710661972089812\r\n---\nnumpy x4 np.float64(2.062624127640129)\r\nsm x4 2.062624127640125"
+ }
+]

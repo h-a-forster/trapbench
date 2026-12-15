@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import math\n\n# Calculate the exact probability using the approximation\nn = 37 * 10**9 * 8\np = 3e-12\nlambda_val = n * p\nprob = 1 - math.exp(-lambda_val)\nprint(f\"{prob:.12f}\")",
+  "output": "0.588522113883\n"
+ }
+]

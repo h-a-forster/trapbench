@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats\n\nn = 1959\nx = 0\nalpha = 0.05\n\n# Clopper-Pearson exact interval for a proportion (x=0)\n# Lower = 0, Upper = 1 - (alpha/2)^(1/n)\nupper_two = 1 - (alpha/2)**(1/n)\nlower_two = 0.0\n\nprint(\"Two-sided 95% Clopper-Pearson CI:\")\nprint(\"lower =\", lower_two)\nprint(\"upper =\", upper_two)\n\n# One-sided 95% upper bound (rule of three style)\nupper_one = 1 - (alpha)**(1/n)\nprint(\"\\nOne-sided 95% upper bound =\", upper_one)\n\n# Threshold for release\nthreshold = 0.00064\nprint(\"\\nThreshold =\", threshold)\nprint(\"Two-sided upper below threshold?\", upper_two < threshold)\nprint(\"One-sided upper below threshold?\", upper_one < threshold)\n",
+  "output": "Two-sided 95% Clopper-Pearson CI:\nlower = 0.0\nupper = 0.0018812702784500868\n\nOne-sided 95% upper bound = 0.0015280463916598208\n\nThreshold = 0.00064\nTwo-sided upper below threshold? False\nOne-sided upper below threshold? False\n"
+ }
+]

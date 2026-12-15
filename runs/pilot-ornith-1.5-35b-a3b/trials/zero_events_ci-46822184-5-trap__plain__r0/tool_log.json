@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "\nimport numpy as np\nfrom scipy import stats, optimize\n\nn = 577\nx = 0\nalpha = 0.05\n\n# ---- Exact (Clopper-Pearson) two-sided 95% CI for a proportion ----\n# For x=0: lower = 0, upper = 1 - (alpha/2)^(1/n)\nU_two_sided = 1 - (alpha/2)**(1/n)\nL_two_sided = 0.0\nprint(\"Clopper-Pearson two-sided 95% CI:\")\nprint(\"  lower =\", L_two_sided)\nprint(\"  upper =\", U_two_sided)\n\n# Verify via beta quantile (upper = (1-alpha/2)-quantile of Beta(1,n))\nU_beta = stats.beta.ppf(1-alpha/2, 1, n)\nprint(\"  upper (via beta quantile) =\", U_beta)\n\n# ---- One-sided 95% upper bound (rule of three style) for the decision ----\nU_one_sided = 1 - (alpha)**(1/n)\nprint(\"\\nOne-sided 95% upper bound =\", U_one_sided)\n\n# ---- Decision threshold ----\nthreshold = 0.0022\nprint(\"\\nThreshold = \", threshold)\nprint(\"Two-sided upper > threshold?\", U_two_sided > threshold)\nprint(\"One-sided upper > threshold?\", U_one_sided > threshold)\n\n# cross-check the exact binomial tail: find p where P(X<=0)=alpha/2\nf = lambda p: (1-p)**n - alpha/2\np_sol = optimize.brentq(f, 1e-12, 1)\nprint(\"\\nRoot where (1-p)^n = 0.025 ->\", p_sol)\n",
+  "output": "Clopper-Pearson two-sided 95% CI:\n  lower = 0.0\n  upper = 0.0063728122382709085\n  upper (via beta quantile) = 0.006372812238270926\n\nOne-sided 95% upper bound = 0.005178455681444372\n\nThreshold =  0.0022\nTwo-sided upper > threshold? True\nOne-sided upper > threshold? True\n\nRoot where (1-p)^n = 0.025 -> 0.006372812238270887\n"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "python",
+  "input": "import scipy.stats as stats\n\nn = 674\nalpha = 0.975  # 97.5th percentile for 95% CI\nupper_limit = stats.beta.ppf(alpha, 1, n)\nprint(f\"{upper_limit:.10f}\")",
+  "output": "0.0054581647\n"
+ }
+]
