@@ -110,11 +110,19 @@ llama-server --model Qwen3-14B-Q4_K_M.gguf --alias qwen3-14b-q4km --n-gpu-layers
 ```
 
 The first 55 trials of `runs/m2-qwen3-14b` ran with `--ctx-size 32768`. On a 12 GB card
-whose desktop holds about 1 GB of VRAM, that context does not fit in dedicated memory:
-Windows places the excess in shared system memory and decoding drops from about 47 to
-16 tokens/s per slot. The largest context any request had used was 9,683 tokens (none
-truncated), so 24,576 tokens hold two such requests at once; see the PREREG amendment of
-2026-11-21 (second entry).
+whose desktop holds about 1 GB of VRAM, that context does not fit in dedicated memory
+(8.6 GiB weights + ~2.7 GiB `q8_0` KV cache + ~0.8–1.0 GiB CUDA/compute buffers):
+Windows WDDM places the excess in shared system memory over PCIe and decoding drops from
+about 47 to 16 tokens/s per slot. In `runs/m2-qwen3-14b/trials.jsonl`, wall-clock output
+throughput per slot rose from 18.45 tok/s median (p10 13.58, p90 23.13; median trial
+270.8 s) across scored trials 1–55 to 39.67 tok/s median (p10 37.23, p90 41.51; median
+trial 127.2 s, a 2.15x speedup) across trials 56–224 at `--ctx-size 24576` (~680 MiB less
+KV cache), and 41.47 tok/s median (p90 44.07) in `runs/m2-qwen3-14b-pilot-families`. The
+largest context any request had used was 9,683 tokens (none truncated), so 24,576 tokens
+hold two such requests at once; see the PREREG amendment of 2026-11-21 (second entry). For
+future 12 GB local runs, verify with `nvidia-smi` after server startup that dedicated VRAM
+is not saturated (newer `llama-server` builds also support `--fit on` to prevent silent
+shared-memory spill).
 
 Then, each wrapped in the same retry loop as above:
 
