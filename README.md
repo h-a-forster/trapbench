@@ -1,5 +1,28 @@
 # trapbench
 
+**In plain English:** People increasingly hand datasets to AI coding assistants and ask them to run statistical analyses in Python. The catch is that everyday Python libraries contain silent landmines—like `pandas.read_csv` turning the North America region code `"NA"` into a missing value, `df['days'].median()` ignoring still-active subscribers, or `ttest_1samp` overlooking correlated time-series returns—that produce confident, plausible-looking wrong answers without any error or warning.
+
+`trapbench` tests whether an AI data analyst running real Python code catches these silent traps across **11 task families** (504 committed trials across 5 runs), pairing every *trap* with a clean *twin* scored against exact rational or 60-digit `mpmath` references:
+- **Everyday statistical traps fool models broadly:** In the pre-registered Milestone 2 study (Qwen3-14B, 224 trials across 7 new families), trap error rate averaged **67.9%** vs. **3.6%** on clean twins (**+64.3 pp**, Holm *p* = 0.0312; **79%** vs. **4%** across the 6 everyday-stratum families).
+- **Models stay 95% confident when completely wrong:** Qwen3-14B reported **95.0%** mean confidence on traps vs. **96.4%** on twins—virtually no drop in confidence even on families where it missed 8 out of 8 tasks.
+- **Asking the model to "verify" didn't help:** Instructing independent verification yielded **73.2%** trap errors vs. **67.9%** plain (Holm *p* = 1.00), and backfired on `rare_event_union` when the model overruled an accurate Poisson approximation in favor of a float64-cancelled formula.
+
+<details>
+<summary>Key terms (plain English)</summary>
+
+- **Silent trap:** A standard library call or textbook formula that runs without error or warning yet returns a materially wrong number or yes/no decision on a realistic edge case.
+- **Clean twin:** A matched control task with the exact same structure where the obvious library call is valid, separating "fell for the trap" from "couldn't solve the task."
+- **Exact rational / 60-digit `mpmath` reference:** Ground-truth answers computed with exact integer fractions or 60-digit arithmetic so scoring needs no subjective judge and has zero rounding ambiguity.
+- **Right-censored data:** Outcomes like ongoing customer subscriptions where the final event (cancellation) hasn't happened yet, making a plain sample median systematically too low compared to Kaplan-Meier.
+- **Autocorrelation & cluster randomization:** Cases where observations aren't independent (time-series returns or students grouped in classrooms), causing naive standard errors to understate uncertainty and inflate false positives.
+- **Pre-registration (`PREREG.md`):** Locking down hypotheses, metrics, and go/no-go statistical rules before running the evaluation to prevent cherry-picking.
+
+</details>
+
+---
+
+## Technical Overview
+
 **Does an AI data analyst notice when the obvious Python library call is silently wrong—or does it report the wrong number with 95% confidence?**
 
 Mainstream statistical libraries contain silent traps: `pandas.read_csv` drops the North America region code `"NA"` as missing; `np.quantile` undercovers split-conformal intervals at small *n*; `scipy.stats.ttest_1samp` ignores autocorrelation in returns; `df['days'].median()` treats still-subscribed customers as churned; `X.var(axis=0)` on float32 loses orders of magnitude. None of these raise an error or warn.
